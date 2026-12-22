@@ -504,199 +504,199 @@
   "frames": 6
  },
  "art/heroes/hero_voltrunner_idle.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. idle. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. idle. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_walk.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. walk. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. walk. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_voltrunner_jump_up.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. jump up. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. jump up. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_voltrunner_jump_down.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. jump down. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. jump down. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_voltrunner_swapout.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. swap-out (0.5 s). Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. swap-out (0.5 s). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_voltrunner_ko.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. knocked out. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. knocked out. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_recover.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. recovery pose on swap-in. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. recovery pose on swap-in. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_pinned.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. pinned by goo. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. pinned by goo. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_voltrunner_punch1.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. ground punch 1. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. ground punch 1. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_punch2.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. ground punch 2. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. ground punch 2. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_kick.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. ground kick. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. ground kick. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_zip.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. energy grapple zip to enemy. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. energy grapple zip to enemy. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_air_hit.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. air medium hit. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. air medium hit. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_air_punch.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. air punch. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. air punch. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_tap.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. shoulder-tap electric shock. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. shoulder-tap electric shock. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_voltrunner_caged.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. caged in energy cage. Side view, facing right.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. caged in energy cage. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_portrait.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. Square portrait for squad bar and hero select.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. Square portrait for squad bar and hero select.",
   "frameW": 48,
   "frameH": 48,
   "frames": 1
  },
  "art/heroes/hero_voltrunner_silhouette.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. Solid black silhouette for unlock reveal.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. Solid black silhouette for unlock reveal.",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/heroes/hero_voltrunner_dark.png": {
-  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_vox_idle.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. idle. Side view, facing right.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. idle. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_vox_walk.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. walk. Side view, facing right.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. walk. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_vox_jump_up.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. jump up. Side view, facing right.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. jump up. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_vox_jump_down.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. jump down. Side view, facing right.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. jump down. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_vox_swapout.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. swap-out (0.5 s). Side view, facing right.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. swap-out (0.5 s). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_vox_ko.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. knocked out. Side view, facing right.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. knocked out. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_vox_recover.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. recovery pose on swap-in. Side view, facing right.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. recovery pose on swap-in. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_vox_pinned.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. pinned by goo. Side view, facing right.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. pinned by goo. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_vox_burst.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. quick sound burst into microphone. Side view, facing right.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. quick sound burst into microphone. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_vox_blast.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. long-range sound blast. Side view, facing right.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. long-range sound blast. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_vox_locked.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. locked-out pose (choked by Zorbo). Side view, facing right.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. locked-out pose (choked by Zorbo). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_vox_portrait.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. Square portrait for squad bar and hero select.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. Square portrait for squad bar and hero select.",
   "frameW": 48,
   "frameH": 48,
   "frames": 1
  },
  "art/heroes/hero_vox_silhouette.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. Solid black silhouette for unlock reveal.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. Solid black silhouette for unlock reveal.",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/heroes/hero_vox_dark.png": {
-  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6

@@ -106,5 +106,89 @@
     "frameW": 640,
     "frameH": 360,
     "status": "done"
+  },
+  "art/heroes/hero_glowfist_silhouette.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_dark.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_silhouette.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_dark.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_voltrunner_silhouette.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_voltrunner_dark.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_vox_silhouette.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_vox_dark.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_mike_silhouette.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_mike_dark.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_silhouette.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_dark.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_silhouette.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_silhouette.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
   }
 }

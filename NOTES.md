@@ -110,3 +110,9 @@ Re-read design_doc.txt and coding_prompt.txt and checked them against data.js an
 - Bosses now stand 150 px from the screen edge, clear of the joystick on the left and the buttons on the right.
 - Neo City Easy: modes.easy.worldSize.neocity 0.7. Bot wins 90-100% with four different squads.
 - Checked in-world: the new Volt Runner and Chompy sheets and portraits, and the Neo City title card. They draw at the right size and on the ground line.
+
+## Backgrounds and redrawn heroes (Dec 22, late)
+- All 18 world backgrounds are delivered and wired in. Each background is scaled to cover the screen, then lined up so the image's floor row (physics.bgFloor 312 by default; worlds.<id>.bgFloor overrides it) sits on the ground line at any phone width. Overrides: office 333, djayz 322, starfield 304.
+- Checked at 560 and 779 wide: starfield, girders, amazon, djayz, maze, jersey and office. The ground line and HUD read fine in all of them. Known quirk: the Girders background paints its own girders; the game's jumpable platforms are still drawn as bars over it.
+- Boomer Vox and Volt Runner looks were updated to cast.md. Every hero's look text now lives in js/data.js (heroes.<id>.look); tools/build_manifest.js reads it and manifest.json was regenerated. Vox's placeholder color is now charcoal.
+- Committed the redrawn Vox and Volt Runner sheets and the script agent's silhouette and dark variants (including the new Vox and Volt Runner ones).

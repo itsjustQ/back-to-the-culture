@@ -25,7 +25,8 @@ window.DATA = {
   staggerTime: 3,            // swatted enemy stays away
   stunTyrant: 3,
   knockout: { bulletsTier2: 1, bulletsTier3: 3 },
-  physics: { gravity: 1500, groundY: 312, viewH: 360, minW: 560, maxW: 820 },
+  physics: { gravity: 1500, groundY: 312, bgFloor: 312, // bgFloor: the floor row in a 640x360 background (worlds.<id>.bgFloor overrides)
+             viewH: 360, minW: 560, maxW: 820 },
   // ---------- unlocks ----------
   starters: ['hauler', 'ace', 'commando'],
   unlocks: [ // lifetime collectible totals (cartridge 1, VHS 5)
@@ -68,29 +69,29 @@ window.DATA = {
   // ---------- heroes ----------
   // weight: body-block tier. jump: px height. range in px. Attack logic lives in js/heroes.js keyed by id.
   heroes: {
-    hauler: { name: 'Haulbot Max', sprite: 'hero_hauler', main: 'shot1', words: ['Haulbot', 'Max'], weight: 4, jump: 80, speed: 130, color: '#2e8b3a',
+    hauler: { name: 'Haulbot Max', look: "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder", sprite: 'hero_hauler', main: 'shot1', words: ['Haulbot', 'Max'], weight: 4, jump: 80, speed: 130, color: '#2e8b3a',
       shotRange: 230, shotTier: 'light', spinTier: 'medium', spinRange: 170, stepTime: 0.28 },
-    ace: { name: 'Ace Calloway', sprite: 'hero_ace', main: 'callin', words: ['Ace', 'Calloway'], weight: 2, jump: 90, speed: 150, color: '#f08a24',
+    ace: { name: 'Ace Calloway', look: "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet", sprite: 'hero_ace', main: 'callin', words: ['Ace', 'Calloway'], weight: 2, jump: 90, speed: 150, color: '#f08a24',
       flybyTier: 'heavy', cooldown: 20 },
-    commando: { name: 'Sgt. Brick Stone', sprite: 'hero_commando', main: 'gun', words: ['Sgt.', 'Brick', 'Stone'], weight: 3, jump: 85, speed: 140, color: '#a88a55',
+    commando: { name: 'Sgt. Brick Stone', look: "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow", sprite: 'hero_commando', main: 'gun', words: ['Sgt.', 'Brick', 'Stone'], weight: 3, jump: 85, speed: 140, color: '#a88a55',
       range: 320, fireRate: 9, bulletTier: 'superlight', arrowAfter: 18, arrowTier: 'heavy', arrowRange: 520, arrowBlast: 40, heliKillRange: 130 },
-    glowfist: { name: 'Golden Dee', sprite: 'hero_glowfist', main: 'hit1', words: ['Golden', 'Dee'], weight: 3, jump: 95, speed: 160, color: '#ffd23f',
+    glowfist: { name: 'Golden Dee', look: "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura", sprite: 'hero_glowfist', main: 'hit1', words: ['Golden', 'Dee'], weight: 3, jump: 95, speed: 160, color: '#ffd23f',
       range: 56, hitTier: 'medium', kickTier: 'heavy', stepTime: 0.22, catchesBullets: true },
-    chompy: { name: 'Chompy', sprite: 'hero_chompy', main: 'hit1', words: ['Chompy'], weight: 2, poweredWeight: 4, jump: 85, speed: 150, color: '#9b4dff',
+    chompy: { name: 'Chompy', look: "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms", sprite: 'hero_chompy', main: 'hit1', words: ['Chompy'], weight: 2, poweredWeight: 4, jump: 85, speed: 150, color: '#9b4dff',
       range: 54, poweredRange: 80, stepTime: 0.24, windup: 0.35, goodPowered: ['monster'] },
-    voltrunner: { name: 'Volt Runner', sprite: 'hero_voltrunner', main: 'punch1', words: ['Volt', 'Runner'], weight: 2, jump: 210, speed: 175, color: '#14c8c8',
+    voltrunner: { name: 'Volt Runner', look: "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves", sprite: 'hero_voltrunner', main: 'punch1', words: ['Volt', 'Runner'], weight: 2, jump: 210, speed: 175, color: '#14c8c8',
       range: 54, zipRange: 400, stepTime: 0.2 },
-    vox: { name: 'Boomer Vox', sprite: 'hero_vox', main: 'burst', words: ['Boomer', 'Vox'], weight: 2, jump: 85, speed: 145, color: '#8b3fbf',
+    vox: { name: 'Boomer Vox', look: "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions", sprite: 'hero_vox', main: 'burst', words: ['Boomer', 'Vox'], weight: 2, jump: 85, speed: 145, color: '#3a3a44',
       range: 130, blastRange: 240, burstTime: 0.12, blastTime: 0.4 },
-    mike: { name: 'Manager Mike', sprite: 'hero_mike', main: 'joke', words: ['Manager', 'Mike'], weight: 2, jump: 80, speed: 135, color: '#e0c020',
+    mike: { name: 'Manager Mike', look: "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug", sprite: 'hero_mike', main: 'joke', words: ['Manager', 'Mike'], weight: 2, jump: 80, speed: 135, color: '#e0c020',
       jokeTier: 'light', jokeRange: 260, cooldown: 5, beatTier: 'superlight', beatMin: 0.6, beatMax: 4, beatPerPx: 0.012,
       jokes: ['Ho ho ho, pimp', "That's what she said", 'Well, well, well, how the turntables', 'No, God, no! Please no!'] },
-    djbooboo: { name: 'DJ Boo Boo', sprite: 'hero_djbooboo', main: 'shout', words: ['DJ', 'Boo', 'Boo'], weight: 2, jump: 85, speed: 145, color: '#3060ff',
+    djbooboo: { name: 'DJ Boo Boo', look: "DJ Boo Boo: as in the design doc and his reference pictures", sprite: 'hero_djbooboo', main: 'shout', words: ['DJ', 'Boo', 'Boo'], weight: 2, jump: 85, speed: 145, color: '#3060ff',
       cooldown: 8, shoutTier: 'light', bannerChance: 0.05, crossfade: 3, lockLow: 51, lockHigh: 80, good: ['human'],
       shouts: ['Boo boo, boo boo', 'Are you not entertained?', 'Black in America'] },
-    dad: { name: 'Michael Scott Winslow', sprite: 'hero_dad', main: 'swat', words: ['Michael', 'Scott', 'Winslow'], weight: 2, jump: 85, speed: 150, color: '#d04040',
+    dad: { name: 'Michael Scott Winslow', look: "Michael Scott Winslow (Dad): as in the design doc and his reference pictures", sprite: 'hero_dad', main: 'swat', words: ['Michael', 'Scott', 'Winslow'], weight: 2, jump: 85, speed: 150, color: '#d04040',
       swatRange: 64, swatTier: 'light', swatGood: ['animal'], maxAgents: 5, agentLife: 10, agentEvery: 2, agentTier: 'light', agentRobotTier: 'medium' },
-    claude: { name: 'Claude', sprite: 'hero_claude', main: 'hit', words: ['Claude'], weight: 3, jump: 90, speed: 140, color: '#e07a3a',
+    claude: { name: 'Claude', look: "Claude: rolling orange starburst blob with stretchy tendrils", sprite: 'hero_claude', main: 'hit', words: ['Claude'], weight: 3, jump: 90, speed: 140, color: '#e07a3a',
       grabRange: 200, range: 70, slamRange: 110, pullRange: 170, windup: 0.6, good: ['robot'], reprogramChance: 0.2, glitchAfter: 15 }
   },
   heroOrder: ['hauler', 'ace', 'commando', 'glowfist', 'chompy', 'voltrunner', 'vox', 'mike', 'claude', 'djbooboo', 'dad'],
@@ -165,8 +166,8 @@ window.DATA = {
     forest:    { name: 'Pine forest', card: 'Cascade forest, Washington, 1982', type: 'military', owner: 'commando', cast: ['deputy', 'soldier', 'heli'], sky: '#9cc4b0', ground: '#3a5a2a', debris: ['knife', 'boonie'] },
     harlem:    { name: 'Harlem rooftops', card: 'Harlem, 1985', type: 'street', owner: 'glowfist', cast: ['kane_fighter'], boss: 'shogun', sky: '#402050', ground: '#554', debris: ['strawhat', 'fortune'], labelAdj: 0 },
     neocity:   { name: 'Neo City 2099', card: 'Neo City, 2099', type: 'anim', owner: 'voltrunner', cast: ['leaper', 'goo_gunner'], boss: 'overseer', sky: '#102040', ground: '#334', platforms: [[0.15, 220, 0.2], [0.65, 220, 0.2], [0.4, 150, 0.2]], debris: ['portal', 'goo'] },
-    office:    { name: 'Drab office', card: 'Scranton, Pennsylvania, 2005', type: 'street', owner: 'mike', cast: ['dale', 'jen'], sky: '#b8b8a0', ground: '#6a6a5a', debris: ['cubicle', 'dumpster'] },
-    djayz:     { name: 'D-JAYZ app', card: 'D-JAYZ, 2006', type: 'real', owner: 'djbooboo', cast: ['popsinger', 'cuprobot'], sky: '#101830', ground: '#203050', debris: ['turntable', 'headphones'] },
+    office:    { name: 'Drab office', bgFloor: 333, card: 'Scranton, Pennsylvania, 2005', type: 'street', owner: 'mike', cast: ['dale', 'jen'], sky: '#b8b8a0', ground: '#6a6a5a', debris: ['cubicle', 'dumpster'] },
+    djayz:     { name: 'D-JAYZ app', bgFloor: 322, card: 'D-JAYZ, 2006', type: 'real', owner: 'djbooboo', cast: ['popsinger', 'cuprobot'], sky: '#101830', ground: '#203050', debris: ['turntable', 'headphones'] },
     jersey:    { name: 'South Jersey', card: 'South Jersey, 1980s', type: 'real', owner: 'dad', closed: true, endgame: true, cast: ['bikethief'], boss: 'brothersean', summoner: true, sky: '#a0b8d0', ground: '#5a7040', debris: ['devilstatue', 'husky'] },
     jls:       { name: 'Jack London Square', card: 'Jack London Square, Oakland, 2024', type: 'real', owner: 'dad', closed: true, endgame: true, cast: ['pigeon', 'cuprobot'], boss: 'bosspigeon', sky: '#90b0d8', ground: '#7a6a5a', debris: ['ferry', 'cobblestone'] },
     amazon:    { name: 'Amazon offices', card: 'Amazon offices, San Francisco, 2025', type: 'real', owner: 'dad', closed: true, endgame: true, cast: ['popsinger', 'engineer'], boss: 'bosssean', sky: '#c0d8f0', ground: '#8090a0', debris: [] },
@@ -177,7 +178,7 @@ window.DATA = {
     factory:   { name: 'Robot factory', card: 'Robot Factory, 1988', type: 'anim', owner: null, cast: ['floatbot', 'fanbot', 'bubbler'], boss: 'splat', sky: '#284858', ground: '#3a4a5a', platforms: [[0.12, 230, 0.16], [0.72, 230, 0.16]], debris: ['console', 'armblaster'] },
     maze:      { name: 'Maze arcade', card: 'Maze Arcade, 1980', type: 'arcade', owner: 'chompy', cast: ['spook_red', 'spook_pink', 'spook_cyan', 'spook_orange'], sky: '#000010', ground: '#1a1aa0', debris: ['cab_maze', 'cherries'] },
     girders:   { name: 'Girder yard arcade', card: 'Girder Yard, 1981', type: 'arcade', owner: null, cast: ['bear', 'ember'], sky: '#000', ground: '#c03050', platforms: [[0.05, 235, 0.25], [0.7, 235, 0.25]], debris: ['cab_girders', 'girder'] },
-    starfield: { name: 'Starfield arcade', card: 'Starfield, 1981', type: 'arcade', owner: null, cast: ['bug_diver', 'bug_shooter'], sky: '#000008', ground: '#222', debris: ['cab_starfield', 'ship'] }
+    starfield: { name: 'Starfield arcade', bgFloor: 304, card: 'Starfield, 1981', type: 'arcade', owner: null, cast: ['bug_diver', 'bug_shooter'], sky: '#000008', ground: '#222', debris: ['cab_starfield', 'ship'] }
   },
   startWorld: 'desert',
   bossWorlds: ['harlem', 'worldeater', 'valewick', 'hexmoor', 'neocity', 'factory'], // sentry crash picks from these

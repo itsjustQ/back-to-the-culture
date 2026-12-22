@@ -1,7 +1,7 @@
 # Art progress
 
-Current batch: B (world backgrounds)
-Current asset: bg_carrier
+Current batch: C (bosses + Brother Sean)
+Current asset: boss_shogun (raw downloaded, to process)
 
 ## Done
 - Batch 1: hero_hauler_idle, hero_hauler_walk
@@ -23,3 +23,5 @@ Current asset: bg_carrier
 - Batch 7: 6 enemy_gangster_* + 7 enemy_policecar_* ; 2 images (total ~19)
 - Batch 8: all 34 effects/fx_* + runner pickups, portal, whiteout, crash, sentry, parked (ChatGPT) and road, speedlines (procedural script); 5 images (total ~24)
 - Batch A: 8 unlockable heroes (glowfist, chompy, voltrunner, vox, mike, claude, djbooboo, dad): idle, walk, main attack, jump_up/down, ko, portrait each (56 files); 8 images (total ~32). Also fx_digits.png drawn by script.
+- Batch B: 17 world backgrounds 640x360 (carrier, forest, harlem, neocity, office, jersey, jls, amazon, gearhold, worldeater, hexmoor, valewick, factory, maze, girders, starfield, djayz), made as two per image and split (9 images, total ~41). D-JAYZ is built from the app screenshots, with blank album tiles and no text.
+- REDO (coordinator priority): vox and voltrunner redrawn from the new cast.md looks in fresh chats (no old sheets uploaded). idle, walk, attack, jump_up, jump_down, ko and portrait were replaced and re-recorded, and the old raws were deleted (2 images, total ~44). Warlord Kane boss raw saved as raw/cg_boss_shogun.png, not processed yet.

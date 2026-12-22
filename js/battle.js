@@ -16,7 +16,7 @@ window.Battle = (function () {
     B.car = { x: W / 2, w: D.car.width, h: D.car.height, cond: D.car.start, slows: [], freeze: 0, flash: 0, dmgFlash: 0 };
     B.enemies = []; B.projs = []; B.agents = []; B.echoes = []; B.cage = 0; B.bossDefs = [];
     B.shake = 0; B.hitStop = 0; B.carNums = [];
-    B.platforms = []; B.carTop = { x1: 0, x2: 0, y: 0 }; B.bgGrad = null;
+    B.platforms = []; B.carTop = { x1: 0, x2: 0, y: 0 }; B.bgGrad = null; B.bgFloor = null;
     for (const p of (B.wd.platforms || [])) B.platforms.push({ x1: p[0] * W, x2: (p[0] + p[2]) * W, y: p[1] });
     B.squadIds = (opts.squad || P.squad).slice(0, 3);
     B.squad = B.squadIds.map(id => B.makeHero(id));
@@ -494,15 +494,16 @@ window.Battle = (function () {
   // background: either bg_<world> (one image) or bg_<world>_far/_mid/_near layers with parallax on the hero's position
   function drawBg(ctx) {
     const base = 'bg_' + B.world, h = B.hero(), off = h ? (h.x - B.W / 2) / B.W : 0;
+    const fl = B.bgFloor || (B.bgFloor = [B.wd.bgFloor || D.physics.bgFloor, B.gy]); // background's floor row lines up with the ground
     const far = Assets.has(base + '_far'), mid = Assets.has(base + '_mid'), near = Assets.has(base + '_near');
     if (far || mid || near) {
-      if (far) Assets.drawFull(ctx, base + '_far', B.W, G.H, null, -off * 8, 0.03);
-      else if (!Assets.drawFull(ctx, base, B.W, G.H)) { ctx.fillStyle = B.wd.sky; ctx.fillRect(0, 0, B.W, G.H); }
-      if (mid) Assets.drawFull(ctx, base + '_mid', B.W, G.H, null, -off * 20, 0.07);
-      if (near) Assets.drawFull(ctx, base + '_near', B.W, G.H, null, -off * 36, 0.12);
+      if (far) Assets.drawFull(ctx, base + '_far', B.W, G.H, null, -off * 8, 0.03, null, fl);
+      else if (!Assets.drawFull(ctx, base, B.W, G.H, null, 0, 0, null, fl)) { ctx.fillStyle = B.wd.sky; ctx.fillRect(0, 0, B.W, G.H); }
+      if (mid) Assets.drawFull(ctx, base + '_mid', B.W, G.H, null, -off * 20, 0.07, null, fl);
+      if (near) Assets.drawFull(ctx, base + '_near', B.W, G.H, null, -off * 36, 0.12, null, fl);
       return true;
     }
-    return Assets.drawFull(ctx, base, B.W, G.H);
+    return Assets.drawFull(ctx, base, B.W, G.H, null, 0, 0, null, fl);
   }
   function drawCar(ctx) {
     const c = B.car, gy = B.gy;

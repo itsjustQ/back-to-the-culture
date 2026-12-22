@@ -126,7 +126,8 @@ window.Assets = (function () {
     return !!(a && a.ok);
   }
   // full-screen image (backgrounds, cards). Returns false if not delivered.
-  function drawFull(ctx, key, W, H, alpha, ox, pad, fit) {
+  // floor = [srcY, screenY]: line up the image's floor row (source px) with the screen's ground line
+  function drawFull(ctx, key, W, H, alpha, ox, pad, fit, floor) {
     const a = byKey[key];
     if (a && a.delivered && !a.p) load(a);
     if (!(a && a.ok)) return false;
@@ -134,7 +135,9 @@ window.Assets = (function () {
     // fit = 'contain': whole image visible, centered, black bars (title cards); default covers the screen, anchored at the bottom
     const s = (fit === 'contain' ? Math.min(W / a.frameW, H / a.frameH) : Math.max(W / a.frameW, H / a.frameH) * (1 + (pad || 0))), w = a.frameW * s, h = a.frameH * s;
     if (fit === 'contain') { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
-    ctx.drawImage(a.img, 0, 0, a.frameW, a.frameH, Math.round((W - w) / 2 + (ox || 0)), Math.round(fit === 'contain' ? (H - h) / 2 : H - h), Math.round(w), Math.round(h));
+    let y = fit === 'contain' ? (H - h) / 2 : H - h;
+    if (floor) y = Math.min(0, Math.max(H - h, floor[1] - floor[0] * h / a.frameH));
+    ctx.drawImage(a.img, 0, 0, a.frameW, a.frameH, Math.round((W - w) / 2 + (ox || 0)), Math.round(y), Math.round(w), Math.round(h));
     ctx.restore();
     return true;
   }

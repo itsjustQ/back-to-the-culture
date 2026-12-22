@@ -8,19 +8,8 @@ const out = {};
 function add(file, description, frameW, frameH, frames) { out[file] = { description, frameW, frameH, frames }; }
 
 // ---- heroes ----
-const heroLooks = {
-  hauler: 'Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder',
-  ace: 'Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet',
-  commando: 'Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow',
-  glowfist: 'Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura',
-  chompy: 'Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms',
-  voltrunner: 'Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves',
-  vox: 'Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone',
-  mike: "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug",
-  djbooboo: 'DJ Boo Boo: as in the design doc and his reference pictures',
-  dad: 'Michael Scott Winslow (Dad): as in the design doc and his reference pictures',
-  claude: 'Claude: rolling orange starburst blob with stretchy tendrils'
-};
+// each hero's look lives in js/data.js (heroes.<id>.look)
+const heroLooks = {}; for (const id in D.heroes) heroLooks[id] = D.heroes[id].look;
 const heroMoves = {
   hauler: [['shot1', 'blaster shot pose 1', 4], ['shot2', 'blaster shot pose 2', 4], ['shot3', 'blaster shot pose 3', 4], ['transform', 'transform into green semi-truck cab', 6], ['truck', 'truck form driving', 4], ['spin', 'truck spin-out hit', 6], ['transform_back', 'transform back to robot', 6]],
   ace: [['callin', 'call-in pose (radio to jet)', 6], ['ready', 'cooldown ready glow', 4]],

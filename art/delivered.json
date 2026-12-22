@@ -1042,5 +1042,155 @@
     "frameW": 48,
     "frameH": 48,
     "status": "done"
+  },
+  "art/backgrounds/bg_carrier.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_forest.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_harlem.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_neocity.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_office.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_jersey.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_jls.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_amazon.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_gearhold.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_worldeater.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_hexmoor.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_valewick.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_factory.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_maze.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_girders.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_starfield.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/backgrounds/bg_djayz.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/bosses/boss_shogun_idle.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_shogun_move.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_shogun_attack.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_shogun_hurt.png": {
+    "frames": 2,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_hexking_idle.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_hexking_move.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_hexking_attack.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_hexking_hurt.png": {
+    "frames": 2,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
   }
 }
