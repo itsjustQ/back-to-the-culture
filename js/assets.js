@@ -41,7 +41,7 @@ window.Assets = (function () {
   // re-read delivered.json (new art shows up without a reload, e.g. between rounds)
   // art/delivered.json (Art agent) and art/delivered_script.json (script art agent: title cards, silhouette/dark/echo variants), same format
   async function refresh() {
-    const lists = await Promise.all([getJSON('art/delivered.json'), getJSON('art/delivered_script.json')]);
+    const lists = await Promise.all([getJSON('art/delivered.json'), getJSON('art/delivered_script.json'), getJSON('art/delivered_art2.json')]);
     for (const delivered of lists) for (const file in (delivered || {})) {
       const k = keyOf(file), a = byKey[k];
       if (a && a.delivered) continue;

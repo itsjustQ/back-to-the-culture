@@ -1,7 +1,7 @@
 // node tools/check_art.js -> checks every delivered sheet: file exists, width = frames x frameW, height = frameH
 const fs = require('fs'), path = require('path'); const root = path.join(__dirname, '..');
 let bad = 0, n = 0;
-for (const list of ['art/delivered.json', 'art/delivered_script.json']) {
+for (const list of ['art/delivered.json', 'art/delivered_script.json', 'art/delivered_art2.json']) {
   let d = {}; try { d = JSON.parse(fs.readFileSync(path.join(root, list), 'utf8')); } catch (e) { continue; }
   for (const f in d) {
     n++; const p = path.join(root, f);
