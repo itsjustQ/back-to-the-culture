@@ -61,3 +61,10 @@ Bot results (tools/balance.js, starters, 60 runs, total 0): Easy desert 100%, ca
 - Cache: index.html stamps ?v=<build> on every script/css (run node tools/bump.js before pushing), .nojekyll added, service worker fetches with no-cache.
 - Bot sweep (sh tools/sweep.sh <mode> 30, owner hero in squad at its unlock total): Easy >= 83% on every world (most 100%). Medium: most worlds 70-100%; Valewick ~50%, Neo City ~50%, Jack London Square ~40-60%.
 - Bug 5 (bosses die fast): not changed. Boss health is a confirmed number (250 etc.); fight length comes from hero damage. Easy to lengthen by raising DATA.bossHp if the user wants.
+
+## QA round 2 balance (bugs 3, 4, 9, 10)
+- modes.<mode>.pace stretches every enemy's attack/rest timers (rate, burstRest, every, spawnEvery, passWait, restTime, zapWait); bossPace does the same for bosses only. Easy pace 1.3. Medium pace 0.8, bossPace 1.3.
+- Medium: sizeMult 0.8, gapAdd 4, plus modes.medium.worldSize (bigger waves in the worlds the bot found too easy).
+- Pop singer: at most 3 alive on Easy (4 Medium, 6 Hard). Crimson Leaper rests 4 s. Overseer rests 9 s. Pigeon attacks every 3 s.
+- Bot now stands between Mordrel/the wizard and the car during his potion combo, as the doc intends a player to.
+- Sweep (30 runs): Easy 93-100% everywhere except Neo City ~77%. Medium: most worlds 50-100%, JLS ~30%.

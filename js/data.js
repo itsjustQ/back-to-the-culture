@@ -6,8 +6,9 @@ window.DATA = {
   tierOrder: ['superlight', 'light', 'medium', 'heavy'],
   hpTiers: { 1: 9, 2: 18, 3: 30, 4: 60, 5: 120 },
   modes: {
-    easy:   { name: 'Easy',   carMult: 0.5,  stars: [0, 4], runnerStart: 260, firstWave: 12, walkMult: 0.6, gapAdd: 3, sizeMult: 0.6 },
-    medium: { name: 'Medium', carMult: 0.75, stars: [2, 5], runnerStart: 320, firstWave: 12, walkMult: 0.6, gapAdd: 5, sizeMult: 0.6 },
+    easy:   { name: 'Easy',   carMult: 0.5,  stars: [0, 4], runnerStart: 260, firstWave: 12, walkMult: 0.6, gapAdd: 3, sizeMult: 0.6, pace: 1.3 },
+    medium: { name: 'Medium', carMult: 0.75, stars: [2, 5], runnerStart: 320, firstWave: 12, walkMult: 0.6, gapAdd: 4, sizeMult: 0.8, pace: 0.8, bossPace: 1.3,
+              worldSize: { desert: 1.5, worldeater: 1.4, hexmoor: 1.4, factory: 1.4, girders: 1.6, starfield: 1.6, harlem: 1.5, maze: 1.6, office: 1.3, jersey: 1.4 } },
     hard:   { name: 'Hard',   carMult: 1.0,  stars: [3, 6], runnerStart: 380, firstWave: 10, walkMult: 0.85, gapAdd: 2, sizeMult: 0.85 }
   },
   meterFullAt: 355,          // lifetime total where the star meter reaches the mode ceiling
@@ -109,7 +110,7 @@ window.DATA = {
     dale:       { name: 'Dale from Sales', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'office', guest: ['street'], follows: 'mike', beh: 'melee', tier: 'medium', reach: 40, rate: 2.5, speed: 120, immuneTo: ['mike'], hops: true, color: '#c9a227' },
     jen:        { name: 'Jen from Reception', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'office', guest: ['street'], follows: 'mike', beh: 'melee', tier: 'light', rate: 2.2, speed: 130, color: '#a0708a' },
     kane_fighter: { name: 'Kane Fighter', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'harlem', guest: ['street'], follows: 'glowfist', beh: 'melee', tier: 'medium', rate: 2.5, speed: 105, color: '#222' },
-    leaper:     { name: 'Crimson Leaper', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'neocity', guest: ['anim', 'street'], follows: 'voltrunner', beh: 'hitrun', tier: 'medium', speed: 170, restTime: 2.5, hops: true, color: '#c02020' },
+    leaper:     { name: 'Crimson Leaper', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'neocity', guest: ['anim', 'street'], follows: 'voltrunner', beh: 'hitrun', tier: 'medium', speed: 170, restTime: 4, hops: true, color: '#c02020' },
     goo_gunner: { name: 'Goo Gunner', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'neocity', guest: ['anim', 'street'], follows: 'voltrunner', beh: 'shooter', tier: 'light', proj: 'goo', range: 230, rate: 3, speed: 60, color: '#5a8a2a' },
     spook_red:    { name: 'Spookling', family: 'spook', kinds: ['monster'], hp: 2, weight: 3, group: 'squad', home: 'maze', guest: ['arcade'], follows: 'chompy', beh: 'ghost', tier: 'medium', rate: 2.5, speed: 70, color: '#f33' },
     spook_pink:   { name: 'Spookling', family: 'spook', kinds: ['monster'], hp: 2, weight: 3, group: 'squad', home: 'maze', guest: ['arcade'], follows: 'chompy', beh: 'ghost', tier: 'medium', rate: 2.5, speed: 70, color: '#f9c' },
@@ -121,7 +122,7 @@ window.DATA = {
     bug_diver:  { name: 'Diver Bug', kinds: ['monster'], hp: 2, weight: 1, group: 'squad', home: 'starfield', guest: ['arcade'], beh: 'diver', tier: 'medium', alt: 190, speed: 110, w: 30, h: 26, color: '#3c3' },
     bug_shooter:{ name: 'Shooter Bug', kinds: ['monster'], hp: 1, weight: 1, group: 'swarm', home: 'starfield', guest: ['arcade'], beh: 'hovershooter', tier: 'light', proj: 'bullet', alt: 200, rate: 3.5, speed: 100, w: 28, h: 24, color: '#e33' },
     squirrel:   { name: 'Squirrel', kinds: ['animal'], hp: 1, weight: 1, group: 'swarm', home: 'valewick', guest: ['anim'], beh: 'melee', tier: 'superlight', rate: 1.6, speed: 190, w: 26, h: 20, color: '#8a5a3a' },
-    pigeon:     { name: 'Pigeon', kinds: ['animal'], hp: 1, weight: 1, group: 'swarm', home: 'jls', guest: [], follows: 'dad', beh: 'flyer', tier: 'superlight', rate: 2, alt: 60, speed: 150, w: 24, h: 18, color: '#889' },
+    pigeon:     { name: 'Pigeon', kinds: ['animal'], hp: 1, weight: 1, group: 'swarm', home: 'jls', guest: [], follows: 'dad', beh: 'flyer', tier: 'superlight', rate: 3, alt: 60, speed: 150, w: 24, h: 18, color: '#889' },
     cuprobot:   { name: 'Cup Robot', kinds: ['robot'], hp: 2, weight: 1, group: 'squad', home: 'jls', guest: [], beh: 'hacker', tier: 'light', range: 170, rate: 5, alt: 70, speed: 70, w: 26, h: 28, color: '#ccc' },
     floatbot:   { name: 'Floatbot', kinds: ['robot'], hp: 1, weight: 1, group: 'swarm', home: 'factory', guest: ['anim'], beh: 'melee', tier: 'superlight', rate: 2, alt: 30, speed: 45, w: 26, h: 26, color: '#4af' },
     fanbot:     { name: 'Fanbot', kinds: ['robot'], hp: 2, weight: 2, group: 'squad', home: 'factory', guest: ['anim'], beh: 'fan', tier: 'light', range: 170, pinEvery: 0.5, push: 140, speed: 60, color: '#58a' },
@@ -139,7 +140,7 @@ window.DATA = {
     rivet:      { name: 'Rivet', kinds: ['human', 'robot'], hp: 2, weight: 2, group: 'elite', home: 'hexmoor', guest: ['anim'], guestRare: true, beh: 'rivet', tier: 'light', closeTier: 'heavy', proj: 'bullet', range: 190, rate: 2.2, speed: 55, color: '#556' },
     husky:      { name: 'Husky', kinds: ['animal'], hp: 2, weight: 1, group: 'spawned', beh: 'melee', tier: 'light', rate: 2.2, speed: 170, mauls: 'dad', w: 40, h: 28, color: '#bbc' },
     bikethief:  { name: 'Bike Thief', kinds: ['human'], hp: 2, weight: 2, group: 'elite', home: 'jersey', guest: [], beh: 'melee', tier: 'light', rate: 2.2, speed: 200, slowAfterHop: 90, color: '#3a6' },
-    popsinger:  { name: 'Pop Singer', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'singer', tier: 'medium', range: 330, windup: 3, rate: 7, speed: 55, line: "it's now live on Amazon Music", color: '#f6c' },
+    popsinger:  { name: 'Pop Singer', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'singer', tier: 'medium', range: 330, windup: 3, rate: 7, maxAlive: { easy: 3, medium: 4, hard: 6 }, speed: 55, line: "it's now live on Amazon Music", color: '#f6c' },
     engineer:   { name: 'Software Engineer', kinds: ['human', 'robot'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'shooter', tier: 'light', proj: 'hotfix', range: 220, rate: 3, speed: 55, color: '#48c' },
     // ---- bosses (group boss; own health; never guest or follow) ----
     shogun:      { name: 'Warlord Kane', kinds: ['human'], hpRaw: 250, weight: 4, group: 'boss', beh: 'shogun', tier: 'medium', speed: 70, w: 50, h: 76, color: '#b01010' },
@@ -150,7 +151,7 @@ window.DATA = {
     eaterpiece:  { name: 'Gear Chunk', kinds: ['robot'], hp: 3, weight: 4, group: 'spawned', beh: 'piece', tier: 'medium', speed: 50, w: 44, h: 44, color: '#a050ff' },
     wizard:      { name: 'Wizard Mordrel', kinds: ['human'], hpRaw: 200, weight: 3, group: 'boss', beh: 'wizard', tier: 'medium', zapWait: 8, w: 44, h: 70, color: '#222' },
     hexking:     { name: 'Vexmoor the Hex King', kinds: ['human'], hpRaw: 200, weight: 3, group: 'boss', beh: 'hexking', tier: 'medium', w: 48, h: 80, color: '#7020a0' },
-    overseer:    { name: 'Overseer 2099', kinds: ['human'], hpRaw: 250, weight: 3, group: 'boss', beh: 'overseer', speed: 220, restTime: 6, w: 46, h: 72, color: '#9ab' },
+    overseer:    { name: 'Overseer 2099', kinds: ['human'], hpRaw: 250, weight: 3, group: 'boss', beh: 'overseer', speed: 220, restTime: 9, w: 46, h: 72, color: '#9ab' },
     splat:       { name: 'Splat Titan', kinds: ['robot'], hpRaw: 200, weight: 4, group: 'boss', beh: 'splat', tier: 'light', w: 90, h: 110, color: '#f80' }
   },
   // ---------- worlds ----------

@@ -85,7 +85,7 @@ window.Battle = (function () {
   B.spawnWave = function () {
     const halves = B.wd.summoner ? 1 : 2, wv = D.waves, s = B.stars;
     const hs = [];
-    for (let i = 0; i < halves; i++) { const g = rollGroup(); if (g) hs.push({ g, size: (wv.halfBase[g] + wv.halfGrowth[g] * s) * (g === 'mini' ? 1 : (B.mode.sizeMult || 1)) }); }
+    for (let i = 0; i < halves; i++) { const g = rollGroup(); if (g) hs.push({ g, size: (wv.halfBase[g] + wv.halfGrowth[g] * s) * (g === 'mini' ? 1 : (B.mode.sizeMult || 1) * ((B.mode.worldSize && B.mode.worldSize[B.world]) || 1)) }); }
     // mini boss halves are summed then rounded down
     let miniSum = 0; for (const h of hs) if (h.g === 'mini') miniSum += h.size;
     let miniDone = false;
@@ -119,8 +119,18 @@ window.Battle = (function () {
     B.waveN++;
   };
   // ---------------- enemies ----------------
+  // per-mode copy of an enemy's numbers: the waits between attacks stretch by modes.<mode>.pace (Easy slower, Hard quicker)
+  const PACE_KEYS = ['rate', 'burstRest', 'every', 'spawnEvery', 'passWait', 'restTime', 'zapWait'];
+  function modeDef(id) {
+    const base = D.enemies[id]; if (!base) return null;
+    const pace = (base.group === 'boss' && B.mode.bossPace) || B.mode.pace || 1; if (pace === 1) return base;
+    B.defCache = B.defCache || {};
+    const key = B.P.mode + ':' + id;
+    if (!B.defCache[key]) { const d = Object.assign({}, base); for (const k of PACE_KEYS) if (typeof d[k] === 'number') d[k] *= pace; B.defCache[key] = d; }
+    return B.defCache[key];
+  }
   B.spawnEnemy = function (id, side, idx, opts) {
-    const def = D.enemies[id]; if (!def) return null;
+    const def = modeDef(id); if (!def) return null;
     opts = opts || {};
     const hp = def.hpRaw || (typeof def.hp === 'number' ? D.hpTiers[def.hp] : 18);
     const e = { id, def, side, x: opts.x != null ? opts.x : (side < 0 ? -30 - (idx || 0) * 30 : B.W + 30 + (idx || 0) * 30),
