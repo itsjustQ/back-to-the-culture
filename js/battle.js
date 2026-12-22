@@ -566,13 +566,15 @@ window.Battle = (function () {
     // condition bar
     const bw = 170, bx = W / 2 - bw / 2, by = 8;
     ctx.fillStyle = '#000'; ctx.fillRect(bx - 2, by - 2, bw + 4, 14);
+    B.barFrame = Assets.has('ui_bar_frame');
     const col = c.cond > 60 ? '#3c3' : c.cond > 30 ? '#fc3' : '#f33';
     ctx.fillStyle = col; ctx.fillRect(bx, by, bw * c.cond / 100, 10);
     if (c.freeze > 0) { ctx.fillStyle = 'rgba(120,180,255,.6)'; ctx.fillRect(bx, by, bw, 10); }
     // DJ lockout band 51-80
     if (B.squadIds.includes('djbooboo')) { ctx.fillStyle = 'rgba(255,0,0,.25)'; ctx.fillRect(bx + bw * 0.51, by, bw * 0.29, 10); }
     ctx.fillStyle = '#fff'; ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center';
-    ctx.fillText('COUPE ' + Math.floor(c.cond) + '%' + (B.bossWorld ? '' : ''), W / 2, by + 8);
+    if (B.barFrame) Assets.draw(ctx, 'ui_bar_frame', W / 2, by + 13, 18, 0, { });
+    ctx.fillText('COUPE ' + Math.floor(c.cond) + '%', W / 2, by + 8);
     if (c.slows.length) { ctx.fillStyle = '#8f8'; ctx.textAlign = 'left'; ctx.fillText('drag x' + c.slows.length, bx + bw + 6, by + 8); }
     if (c.freeze > 0) { ctx.fillStyle = '#9cf'; ctx.textAlign = 'right'; ctx.fillText('FROZEN', bx - 6, by + 8); }
     // stars label
@@ -605,11 +607,15 @@ window.Battle = (function () {
         ctx.fillStyle = '#000'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center'; ctx.fillText(b.label, b.x, b.y + 4);
       }
     }
-    if (Input.joy) {
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(Input.joy.bx, Input.joy.by, 40, 0, 7); ctx.fill();
-      ctx.globalAlpha = 0.8; ctx.fillStyle = '#aaa';
-      const dx = Math.max(-40, Math.min(40, Input.joy.x - Input.joy.bx)), dy = Math.max(-40, Math.min(40, Input.joy.y - Input.joy.by));
-      ctx.beginPath(); ctx.arc(Input.joy.bx + dx, Input.joy.by + dy, 18, 0, 7); ctx.fill();
+    const jx = Input.joy ? Input.joy.bx : 80, jy = Input.joy ? Input.joy.by : G.H - 70;
+    const jdx = Input.joy ? Math.max(-40, Math.min(40, Input.joy.x - Input.joy.bx)) : 0, jdy = Input.joy ? Math.max(-40, Math.min(40, Input.joy.y - Input.joy.by)) : 0;
+    if (Assets.has('ui_joystick_base')) {
+      ctx.globalAlpha = Input.joy ? 0.7 : 0.35;
+      Assets.draw(ctx, 'ui_joystick_base', jx, jy + 42, 84, 0, {});
+      if (Assets.has('ui_joystick_knob')) Assets.draw(ctx, 'ui_joystick_knob', jx + jdx, jy + jdy + 20, 40, 0, {});
+    } else if (Input.joy) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(jx, jy, 40, 0, 7); ctx.fill();
+      ctx.globalAlpha = 0.8; ctx.fillStyle = '#aaa'; ctx.beginPath(); ctx.arc(jx + jdx, jy + jdy, 18, 0, 7); ctx.fill();
     } else { ctx.globalAlpha = 0.25; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(80, G.H - 70, 40, 0, 7); ctx.stroke(); }
     ctx.restore();
     // pause button
