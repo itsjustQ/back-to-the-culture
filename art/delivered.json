@@ -1792,5 +1792,1307 @@
     "frameW": 128,
     "frameH": 96,
     "status": "done"
+  },
+  "art/enemies/enemy_tapedeck_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_tapedeck_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_tapedeck_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_tapedeck_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_cassette_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_cassette_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_cassette_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_cassette_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/bosses/boss_splat_piece.png": {
+    "frames": 4,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/enemies/enemy_reborn_move.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_reborn_attack.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_reborn_hurt.png": {
+    "frames": 2,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_reborn_defeated.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_husk_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_husk_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_husk_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_husk_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_zorbo_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_zorbo_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_zorbo_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_zorbo_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_sorcerer_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_sorcerer_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_sorcerer_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_sorcerer_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_fangor_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_fangor_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_fangor_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_fangor_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_ogrok_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_ogrok_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_ogrok_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_ogrok_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_rivet_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_rivet_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_rivet_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_rivet_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_squirrel_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_squirrel_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_squirrel_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_squirrel_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_floatbot_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_floatbot_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_floatbot_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_floatbot_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_fanbot_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_fanbot_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_fanbot_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_fanbot_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bubbler_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bubbler_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bubbler_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bubbler_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_cuprobot_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_cuprobot_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_cuprobot_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_cuprobot_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_eaterpiece_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_eaterpiece_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_eaterpiece_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_eaterpiece_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_pigeon_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_pigeon_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_pigeon_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_pigeon_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_dale_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_dale_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_dale_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_dale_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_jen_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_jen_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_jen_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_jen_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bikethief_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bikethief_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bikethief_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bikethief_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_popsinger_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_popsinger_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_popsinger_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_popsinger_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_engineer_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_engineer_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_engineer_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_engineer_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_husky_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_husky_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_husky_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_husky_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_deputy_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_soldier_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_heli_arrive.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_jet_arrive.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_dale_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_jen_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_kane_fighter_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_leaper_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_goo_gunner_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_spook_red_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_spook_pink_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_spook_cyan_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_spook_orange_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bear_arrive.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_barrel_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_ember_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bug_diver_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bug_shooter_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_squirrel_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_pigeon_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_cuprobot_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_floatbot_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_fanbot_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bubbler_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_tyrant_arrive.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_skyshriek_arrive.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_tapedeck_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_cassette_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_reborn_arrive.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_husk_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_zorbo_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_sorcerer_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_fangor_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_ogrok_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_rivet_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_husky_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bikethief_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_popsinger_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_engineer_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_eaterpiece_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_deputy_pistol.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_soldier_gun.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_heli_shoot.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_jet_bombpass.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_dale_shotgun.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_dale_vault.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_jen_sprint.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_jen_swing.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_kane_fighter_rush.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_kane_fighter_kick.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_leaper_dart.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_goo_gunner_shot.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bear_throw.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_bear_intro.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_bug_diver_dive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bug_shooter_shot.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_pigeon_fly.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_pigeon_peck.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_cuprobot_hover.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_cuprobot_connect.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_fanbot_wind.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bubbler_bubble.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bubbler_intro.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_tyrant_cannon.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_tyrant_intro.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_skyshriek_strafe.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_tapedeck_eject.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_tapedeck_intro.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_reborn_cannon.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_reborn_intro.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_zorbo_swing.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_zorbo_intro.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_sorcerer_ringfire.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_sorcerer_intro.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_rivet_shot.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_rivet_melee.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_husky_run.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_husky_maul.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bikethief_ride.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bikethief_hop.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bikethief_punch.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_popsinger_sing.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_popsinger_blast.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_engineer_hotfix.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_eaterpiece_break.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_leaper_retreat.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_husky_flee.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_pigeon_staggered.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_tyrant_stunned.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_spook_red_blue.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_spook_red_eyes.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_jet_bomb.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_heli_pilot_fall.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_zorbo_choke.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_bikethief_bike.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_sorcerer_winged.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_sorcerer_cobra.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_sorcerer_dragon.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_sorcerer_dragon_fire.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/bosses/boss_shogun_intro.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_shogun_defeated.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_brothersean_intro.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_brothersean_defeated.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_intro.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_defeated.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosssean_intro.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosssean_defeated.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_worldeater_intro.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_worldeater_defeated.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_wizard_intro.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_wizard_defeated.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_hexking_intro.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_hexking_defeated.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_overseer_intro.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_overseer_defeated.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_splat_intro.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_splat_defeated.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_shogun_punch_windup.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_shogun_punch.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_brothersean_grab_windup.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_brothersean_slam.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_slap_windup.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_slap.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_wizard_zap.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_wizard_potion_windup.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_hexking_bolt_charge.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_hexking_bolt.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_overseer_swing.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
   }
 }

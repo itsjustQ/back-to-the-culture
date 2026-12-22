@@ -544,7 +544,13 @@ window.Battle = (function () {
     const isBoss = e.def.group === 'boss';
     let anim = e.dead ? 'defeated' : e.hitFlash > 0 ? 'hurt' : e.anim || 'move';
     if (!isBoss && anim === 'idle') anim = 'move';
-    const res = Assets.resolve(e.def.sprite || 'enemy_' + e.id, anim, e.def.main);
+    const spr = e.def.sprite || 'enemy_' + e.id;
+    // spawn-in from the screen edge (design doc: every enemy needs an arrival; bosses an intro pose)
+    if (!e.dead && e.hitFlash <= 0 && e.t < D.entrance.intro) {
+      if (Assets.has(spr + '_intro')) anim = 'intro';
+      else if (e.t < D.entrance.arrive && Assets.has(spr + '_arrive')) anim = 'arrive';
+    }
+    const res = Assets.resolve(spr, anim, e.def.main);
     let key = res.key;
     let col = e.def.color, label = e.def.name;
     if (e.def.family === 'spook' && B.spooksScared) { col = '#2233aa'; key = D.enemies.spook_red.sprite + '_blue'; }

@@ -19,7 +19,8 @@ window.DATA = {
     slowPerStack: 0.2, slowMaxStacks: 5, slowDuration: 3,
     freezeDuration: 5, width: 112, height: 42
   },
-  juice: { shake: 4, hitStop: 0.06 }, // heavy hits: screen shake (px) and hit-stop (s)
+  juice: { shake: 4, hitStop: 0.06 },
+  entrance: { arrive: 0.6, intro: 1.0 }, // s: enemies play their _arrive (or mini boss _intro) sheet this long after spawning, when one is delivered // heavy hits: screen shake (px) and hit-stop (s)
   swapOut: 0.5,              // seconds
   comboWindow: 0.5,          // seconds between presses before a combo resets
   staggerTime: 3,            // swatted enemy stays away

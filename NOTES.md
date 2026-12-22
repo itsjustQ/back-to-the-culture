@@ -120,3 +120,8 @@ Re-read design_doc.txt and coding_prompt.txt and checked them against data.js an
 - Checked the other 11 worlds in battle at 844x390 (desert, carrier, forest, harlem, neocity, jls, gearhold, worldeater, hexmoor, valewick, factory). Heroes and the car stand on each painted floor, and the HUD reads clearly. No floor values needed changing.
 - Boss art (idle, move, attack, hurt for the 9 bosses incl. Brother Sean) wired. 128 px sheets draw at enemies.<id>.drawH (hitboxes unchanged): Warlord Kane 96, Brother Sean 80, Giant Boss Pigeon 140, Boss Sean 90, Wizard Mordrel 90, Vexmoor 110, Overseer 96, Splat Titan 140. Missing intro/defeated/special sheets use the fallback chain (windup -> base move -> attack -> idle; defeated -> idle rotated). Checked each boss fight at 844x390: on the ground line, clear of the HUD once parked (they walk in past the controls).
 - platformAlpha 0.3 also for neocity, gearhold and factory.
+
+## Batch D enemies + entrances (Dec 22)
+- Every enemy now has move/attack/hurt/defeated sheets; they resolve directly (no fallback needed). Bosses still fall back to idle + KO rotate for defeated until their sheets land.
+- Design doc 805: "every enemy needs a spawn-in or arrival from the screen edge". Enemies play `<sprite>_intro` (mini bosses) for `DATA.entrance.intro` s, else `<sprite>_arrive` for `DATA.entrance.arrive` s after spawning, when delivered. Hurt/defeated override it.
+- `boss_splat_piece` replaces the placeholder circles for Splat Titan's flying pieces.
