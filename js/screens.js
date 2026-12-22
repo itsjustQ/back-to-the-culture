@@ -91,7 +91,7 @@ window.Screens = (function () {
   // ---------- squad select (between rounds; save here) ----------
   S.squad = {
     enter() {
-      const P = G.P; Input.mode = 'menu';
+      const P = G.P; Input.mode = 'menu'; Assets.refresh();
       const fixed = S.fixedSquad(P);
       S.squad.sel = fixed || P.squad.filter(id => P.unlocked.includes(id)).slice(0, 3);
       if (P.unlocked.includes('dad') && !S.squad.sel.includes('dad')) S.squad.sel = ['dad'].concat(S.squad.sel).slice(0, 3);
@@ -130,12 +130,23 @@ window.Screens = (function () {
       else { const nx = D.unlocks.find(u => !P.unlocked.includes(u.hero)); if (nx) txt(ctx, 'Next hero at ' + nx.at + ' collected', G.W / 2, 216, 9, '#9cf'); }
       const ready = S.squad.sel.length === 3 || (S.squad.sel.length > 0 && S.squad.sel.length === P.unlocked.length);
       if (btn(ctx, G.W - 170, G.H - 46, 150, 34, 'START \u25b6', { disabled: !ready, col: '#2a6a2a', size: 13 })) {
-        P.squad = S.squad.sel.slice(); persist(); go('card');
+        P.squad = S.squad.sel.slice(); persist(); S.preloadRound(P, S.fixedSquad(P) || P.squad); go('card');
       }
       if (btn(ctx, 20, G.H - 46, 90, 34, 'SAVE')) go('slots', { mode: 'save', back: 'squad' });
       if (btn(ctx, 120, G.H - 46, 90, 34, 'TITLE')) go('title');
       if (S.toast) { txt(ctx, S.toast, G.W / 2, G.H - 60, 10, '#6f6'); S.toastT = (S.toastT || 0) + dt; if (S.toastT > 2) { S.toast = null; S.toastT = 0; } }
     }
+  };
+  // load only what the next round needs: its card and background, the squad, the world's cast and boss, then the runner
+  S.preloadRound = function (P, squad) {
+    const w = P.world, wd = D.worlds[w], pre = ['titlecard_' + w, 'bg_' + w];
+    for (const id of squad) pre.push('hero_' + id + '_');
+    for (const id of wd.cast) pre.push('enemy_' + id + '_');
+    if (wd.cast.some(id => id.startsWith('spook_'))) pre.push('enemy_spook_');
+    if (wd.boss) pre.push('boss_' + wd.boss + '_', 'enemy_' + wd.boss + '_');
+    if (squad.includes('dad')) pre.push('agent');
+    if (squad.some(id => id === 'chompy')) pre.push('enemy_spook_');
+    Assets.preload(pre).then(() => Assets.preload(['pickup_', 'sentry', 'portal', 'parked', 'road', 'speedlines', 'whiteout', 'crash', 'debris_']));
   };
   S.fixedSquad = function (P) { return P.world === 'amazon' ? ['dad', 'djbooboo', 'claude'] : null; };
   // ---------- title card ----------

@@ -15,33 +15,50 @@ window.Assets = (function () {
       const k = keyOf(file);
       byKey[k] = Object.assign(byKey[k] || { file }, delivered[file], { file, delivered: true });
     }
-    const loads = [];
-    for (const k in byKey) {
-      const a = byKey[k];
-      if (!a.delivered) continue;
-      loads.push(new Promise(res => {
-        const img = new Image();
-        img.onload = () => {
-          a.img = img; a.ok = true;
-          a.frames = Math.max(1, a.frames || 1);
-          if (!a.frameW) a.frameW = Math.floor(img.width / a.frames);
-          if (!a.frameH) a.frameH = img.height;
-          res();
-        };
-        img.onerror = () => { a.ok = false; res(); };
-        img.src = a.file;
-      }));
-    }
-    await Promise.all(loads);
+    // only the menu/HUD/effects/car art up front; everything else loads per round (preload) or on first use (lazy)
+    await preload(k => /^(ui_|fx_|car_|hero_\w+_portrait|hero_\w+_silhouette)/.test(k));
     ready = true;
   }
-  function has(key) { const a = byKey[key]; return !!(a && a.ok); }
+  function load(a) {
+    if (a.p) return a.p;
+    a.p = new Promise(res => {
+      const img = new Image();
+      img.onload = () => {
+        a.img = img; a.ok = true;
+        a.frames = Math.max(1, a.frames || 1);
+        if (!a.frameW) a.frameW = Math.floor(img.width / a.frames);
+        if (!a.frameH) a.frameH = img.height;
+        res();
+      };
+      img.onerror = () => { a.ok = false; res(); };
+      img.src = a.file;
+    });
+    return a.p;
+  }
+  // preload every delivered asset whose key passes test (a function or an array of key prefixes)
+  function preload(test) {
+    const fn = typeof test === 'function' ? test : (k => test.some(p => k.startsWith(p)));
+    const ps = [];
+    for (const k in byKey) if (byKey[k].delivered && fn(k)) ps.push(load(byKey[k]));
+    return Promise.all(ps);
+  }
+  // re-read delivered.json (new art shows up without a reload, e.g. between rounds)
+  async function refresh() {
+    const delivered = (await getJSON('art/delivered.json')) || {};
+    for (const file in delivered) {
+      const k = keyOf(file), a = byKey[k];
+      if (a && a.delivered) continue;
+      byKey[k] = Object.assign(a || { file }, delivered[file], { file, delivered: true });
+    }
+  }
+  function has(key) { const a = byKey[key]; if (a && a.delivered && !a.p) load(a); return !!(a && a.ok); }
   function info(key) { return byKey[key]; }
   // draw anchored at bottom-center (x, y). h = target height in game px. t = time (s) for animation. fps default 8.
   // opts: flip, alpha, fps, frame (explicit), color, label, w (placeholder width), tint
   function draw(ctx, key, x, y, h, t, opts) {
     opts = opts || {};
     const a = byKey[key];
+    if (a && a.delivered && !a.p) load(a);
     ctx.save();
     if (opts.alpha != null) ctx.globalAlpha *= opts.alpha;
     if (a && a.ok) {
@@ -73,14 +90,15 @@ window.Assets = (function () {
     return !!(a && a.ok);
   }
   // full-screen image (backgrounds, cards). Returns false if not delivered.
-  function drawFull(ctx, key, W, H, alpha) {
+  function drawFull(ctx, key, W, H, alpha, ox, pad) {
     const a = byKey[key];
+    if (a && a.delivered && !a.p) load(a);
     if (!(a && a.ok)) return false;
     ctx.save(); if (alpha != null) ctx.globalAlpha = alpha;
-    const s = Math.max(W / a.frameW, H / a.frameH), w = a.frameW * s, h = a.frameH * s;
-    ctx.drawImage(a.img, 0, 0, a.frameW, a.frameH, (W - w) / 2, H - h, w, h);
+    const s = Math.max(W / a.frameW, H / a.frameH) * (1 + (pad || 0)), w = a.frameW * s, h = a.frameH * s;
+    ctx.drawImage(a.img, 0, 0, a.frameW, a.frameH, Math.round((W - w) / 2 + (ox || 0)), Math.round(H - h), Math.round(w), Math.round(h));
     ctx.restore();
     return true;
   }
-  return { init, has, info, draw, drawFull, get ready() { return ready; }, byKey };
+  return { init, has, info, draw, drawFull, preload, refresh, get ready() { return ready; }, byKey };
 })();

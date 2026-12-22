@@ -1,7 +1,7 @@
 # Art progress
 
-Current batch: 5 (Chrono Coupe)
-Current asset: car_intact etc.
+Current batch: 6 (bg_desert + HUD)
+Current asset: bg_desert
 
 ## Done
 - Batch 1: hero_hauler_idle, hero_hauler_walk
@@ -18,3 +18,4 @@ Current asset: car_intact etc.
 - Batch 3: all 13 hero_ace_* + effects/fx_flyby_jet.png (afterburner baked into jet frames)
 - Batch 4: all 14 hero_commando_*
 - Images generated through batch 4: 13
+- Batch 5: 7 Chrono Coupe runner sheets (car_intact/damaged/heavy/explode/repaired/drive/wrecked); 1 image (total 14)

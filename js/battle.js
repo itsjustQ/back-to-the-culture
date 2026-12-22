@@ -15,7 +15,7 @@ window.Battle = (function () {
     B.W = W; B.gy = gy; B.t = 0; B.result = null; B.endT = 0; B.paused = false;
     B.car = { x: W / 2, w: D.car.width, h: D.car.height, cond: D.car.start, slows: [], freeze: 0, flash: 0, dmgFlash: 0 };
     B.enemies = []; B.projs = []; B.agents = []; B.echoes = []; B.cage = 0; B.bossDefs = [];
-    B.platforms = [];
+    B.platforms = []; B.carTop = { x1: 0, x2: 0, y: 0 }; B.bgGrad = null;
     for (const p of (B.wd.platforms || [])) B.platforms.push({ x1: p[0] * W, x2: (p[0] + p[2]) * W, y: p[1] });
     B.squadIds = (opts.squad || P.squad).slice(0, 3);
     B.squad = B.squadIds.map(id => B.makeHero(id));
@@ -222,8 +222,8 @@ window.Battle = (function () {
     h.onGround = false;
     if (h.y >= B.gy) { h.y = B.gy; h.vy = 0; h.onGround = true; }
     else if (h.vy >= 0) {
-      const tops = B.platforms.concat([{ x1: B.car.x - B.car.w / 2 + 6, x2: B.car.x + B.car.w / 2 - 6, y: B.gy - B.car.h }]);
-      for (const p of tops) if (h.x > p.x1 && h.x < p.x2 && prevY <= p.y + 1 && h.y >= p.y) { h.y = p.y; h.vy = 0; h.onGround = true; break; }
+      const ct = B.carTop; ct.x1 = B.car.x - B.car.w / 2 + 6; ct.x2 = B.car.x + B.car.w / 2 - 6; ct.y = B.gy - B.car.h;
+      for (let i = 0; i <= B.platforms.length; i++) { const p = i < B.platforms.length ? B.platforms[i] : ct; if (h.x > p.x1 && h.x < p.x2 && prevY <= p.y + 1 && h.y >= p.y) { h.y = p.y; h.vy = 0; h.onGround = true; break; } }
     }
   }
   // ---------------- update ----------------
@@ -424,8 +424,9 @@ window.Battle = (function () {
   B.draw = function (ctx) {
     const W = B.W, gy = B.gy, wd = B.wd;
     // background
-    if (!Assets.drawFull(ctx, 'bg_' + B.world, W, G.H)) {
-      const g = ctx.createLinearGradient(0, 0, 0, gy); g.addColorStop(0, wd.sky); g.addColorStop(1, '#000'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, gy);
+    if (!drawBg(ctx)) {
+      if (!B.bgGrad) { B.bgGrad = ctx.createLinearGradient(0, 0, 0, gy); B.bgGrad.addColorStop(0, wd.sky); B.bgGrad.addColorStop(1, '#000'); }
+      ctx.fillStyle = B.bgGrad; ctx.fillRect(0, 0, W, gy);
       ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.font = 'bold 28px monospace'; ctx.textAlign = 'center'; ctx.fillText(wd.name.toUpperCase(), W / 2, 120);
       if (wd.type === 'arcade' || B.world === 'starfield') { ctx.fillStyle = '#fff'; for (let i = 0; i < 50; i++) ctx.fillRect((i * 97 + Math.floor(B.t * (i % 3 + 1) * 8)) % W, (i * 53) % gy, 1, 1); }
       ctx.fillStyle = wd.ground; ctx.fillRect(0, gy, W, G.H - gy);
@@ -454,6 +455,19 @@ window.Battle = (function () {
     if (B.result === 'lose') { ctx.fillStyle = 'rgba(0,0,0,' + Math.min(0.6, B.endT * 0.4) + ')'; ctx.fillRect(0, 0, W, G.H); }
     if (B.result === 'win') { ctx.fillStyle = 'rgba(255,255,255,' + Math.min(0.9, B.endT * 0.6) + ')'; ctx.fillRect(0, 0, W, G.H); }
   };
+  // background: either bg_<world> (one image) or bg_<world>_far/_mid/_near layers with parallax on the hero's position
+  function drawBg(ctx) {
+    const base = 'bg_' + B.world, h = B.hero(), off = h ? (h.x - B.W / 2) / B.W : 0;
+    const far = Assets.has(base + '_far'), mid = Assets.has(base + '_mid'), near = Assets.has(base + '_near');
+    if (far || mid || near) {
+      if (far) Assets.drawFull(ctx, base + '_far', B.W, G.H, null, -off * 8, 0.03);
+      else if (!Assets.drawFull(ctx, base, B.W, G.H)) { ctx.fillStyle = B.wd.sky; ctx.fillRect(0, 0, B.W, G.H); }
+      if (mid) Assets.drawFull(ctx, base + '_mid', B.W, G.H, null, -off * 20, 0.07);
+      if (near) Assets.drawFull(ctx, base + '_near', B.W, G.H, null, -off * 36, 0.12);
+      return true;
+    }
+    return Assets.drawFull(ctx, base, B.W, G.H);
+  }
   function drawCar(ctx) {
     const c = B.car, gy = B.gy;
     const key = B.result === 'lose' ? 'car_explode' : c.cond >= 100 || B.result === 'win' ? 'car_repaired' : c.cond < 25 ? 'car_heavy' : c.cond < 60 ? 'car_damaged' : 'car_intact';
@@ -515,7 +529,7 @@ window.Battle = (function () {
     if (h.id === 'djbooboo' && B.djLocked() && !h.isEcho) tint = 'rgba(255,0,0,.5)';
     if (h.ko) tint = 'rgba(0,0,0,.45)';
     const swapping = !h.isEcho && B.swapT > 0;
-    Assets.draw(ctx, key, h.x, h.y, size, h.animT, { flip: h.face < 0, color: h.def.color, label: h.animal ? h.animal : h.def.name.split(' ').pop(), w: giant ? 70 : h.animal ? 34 : 30, alpha: swapping ? 0.4 + 0.6 * (B.swapT / D.swapOut) : alpha, tint });
+    Assets.draw(ctx, key, h.x, h.y, size, h.animT, { flip: h.face < 0, color: h.def.color, label: h.animal ? h.animal : (h.def.short || (h.def.short = h.def.name.split(' ').pop())), w: giant ? 70 : h.animal ? 34 : 30, alpha: swapping ? 0.4 + 0.6 * (B.swapT / D.swapOut) : alpha, tint });
     if (h.d.glow) { ctx.save(); ctx.globalAlpha = 0.25 + 0.1 * Math.sin(B.t * 8); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(h.x, h.y - size / 2, 22, size / 2 + 4, 0, 0, 7); ctx.fill(); ctx.restore(); }
     if (h.isEcho) return;
     ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center';

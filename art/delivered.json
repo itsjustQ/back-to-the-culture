@@ -274,5 +274,47 @@
     "frameW": 64,
     "frameH": 64,
     "status": "done"
+  },
+  "art/runner/car_intact.png": {
+    "frames": 1,
+    "frameW": 128,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/runner/car_damaged.png": {
+    "frames": 1,
+    "frameW": 128,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/runner/car_heavy.png": {
+    "frames": 2,
+    "frameW": 128,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/runner/car_explode.png": {
+    "frames": 8,
+    "frameW": 128,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/runner/car_repaired.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/runner/car_drive.png": {
+    "frames": 4,
+    "frameW": 96,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/runner/car_wrecked.png": {
+    "frames": 4,
+    "frameW": 96,
+    "frameH": 64,
+    "status": "done"
   }
 }

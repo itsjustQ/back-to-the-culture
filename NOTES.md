@@ -44,3 +44,8 @@ Knobs (all in js/data.js):
 - Carrier Medium after this: ~53% over 100 bot runs (was 32%); Easy carrier 95%.
 Bot results (tools/balance.js, starters, 60 runs, total 0): Easy desert 100%, carrier 97%, forest 98%. Medium desert 95%, forest 62%, carrier 32% (carrier is the jets-vs-Ace-flyby puzzle; the bot is not smart about it). Hard desert ~23%.
 - Title card auto-advances after 2.5 s by wall clock (works even if the tab is throttled); a tap skips it. Scenes have a SKIP button after the first line shows.
+
+## Performance and art loading
+- Main loop capped at 60 fps. Hot loops avoid per-frame arrays (platform tops, background gradients, runner sort in place).
+- Art: at boot only ui_, fx_, car_, portraits and silhouettes load. Pressing START preloads that round's title card, background, squad heroes, world cast and boss, then the runner art. Anything else loads on first use (placeholder until then). The squad screen re-reads art/delivered.json, so new art shows without a reload.
+- Backgrounds: either bg_<world>.png, or layers bg_<world>_far/_mid/_near.png (any subset; missing far falls back to bg_<world>). Layers shift with the hero's position for parallax (far 8 px, mid 20 px, near 36 px across the screen).

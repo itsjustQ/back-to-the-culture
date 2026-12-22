@@ -27,6 +27,7 @@ window.G = { W: 640, H: 360, scene: 'boot', sceneT: 0, P: null };
   Debug.init();
   let last = performance.now();
   function loop(now) {
+    if (now - last < 1000 / 62) { requestAnimationFrame(loop); return; } // cap at 60 fps (120 Hz phones)
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     frame(dt);
     requestAnimationFrame(loop);

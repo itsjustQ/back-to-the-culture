@@ -108,10 +108,11 @@ window.Runner = (function () {
     const lw = 120;
     return { x: W / 2 + (lane - 1) * lw * p, y, s: p };
   }
+  function byDist(p, q) { return q.d - p.d; }
   R.draw = function (ctx) {
     const W = G.W, H = G.H, hor = 120;
     // tunnel sky
-    const g = ctx.createLinearGradient(0, 0, 0, hor); g.addColorStop(0, '#0a0220'); g.addColorStop(1, '#3a1060'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, hor);
+    if (!R.sky) { R.sky = ctx.createLinearGradient(0, 0, 0, hor); R.sky.addColorStop(0, '#0a0220'); R.sky.addColorStop(1, '#3a1060'); } ctx.fillStyle = R.sky; ctx.fillRect(0, 0, W, hor);
     ctx.fillStyle = '#12051f'; ctx.fillRect(0, hor, W, H - hor);
     // speed lines
     ctx.strokeStyle = 'rgba(120,200,255,.35)'; ctx.lineWidth = 1;
@@ -124,7 +125,7 @@ window.Runner = (function () {
     ctx.fillStyle = '#3cf';
     for (let i = 0; i < 12; i++) { const dd = ((i * 90 - R.dist) % 1080 + 1080) % 1080 - 40; for (const l of [0.5, 1.5]) { const p = proj(dd, l); ctx.fillRect(p.x - 1, p.y, 2, 6 * p.s); } }
     // objects far to near
-    const objs = R.objs.slice().sort((p, q) => q.d - p.d);
+    const objs = R.objs; objs.sort(byDist);
     for (const o of objs) {
       const p = proj(o.d, o.lane), s = p.s;
       let key, col, label, h = 60 * s, w;
