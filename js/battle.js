@@ -29,7 +29,7 @@ window.Battle = (function () {
     B.buildPool();
     B.waveT = D.waves.firstWaveDelay; B.waveN = 0;
     B.bossWorld = !!B.wd.boss; B.boss = null; B.bossDown = false;
-    if (B.bossWorld) B.bossSpawnT = 1.5;
+    if (B.bossWorld) B.bossSpawnT = D.waves.bossDelay;
     FX.clear(); B.active = true;
   };
   B.makeHero = function (id) {

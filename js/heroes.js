@@ -47,7 +47,7 @@ window.Heroes = (function () {
         h.x = Math.max(10, Math.min(B.W - 10, h.x + dr.dir * sp * dt)); dr.dist += sp * dt;
         for (const e of B.inRange(h.x, h.y - 20, 34, { dy: 50 })) if (!dr.hit.has(e)) {
           dr.hit.add(e); B.hitEnemy(e, d.spinTier, { h });
-          if (e.def.stunnable && !h.isEcho) { e.stun = D.stunMegatron; e.windup = 0; }
+          if (e.def.stunnable && !h.isEcho) { e.stun = D.stunTyrant; e.windup = 0; }
         }
         if (dr.dist >= d.spinRange || h.x <= 10 || h.x >= B.W - 10) dr.phase = 2;
       } else if (dr.phase === 2) {

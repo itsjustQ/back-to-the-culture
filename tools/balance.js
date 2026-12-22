@@ -1,0 +1,22 @@
+// node tools/balance.js world mode total runs [squad,comma] -> win rate and what hurts the car, with a simple chase-and-attack bot
+const fs = require('fs'), path = require('path'); const root = path.join(__dirname, '..');
+global.window = global; global.performance = { now: () => Date.now() }; global.localStorage = { getItem() { return null; }, setItem() {} }; global.G = { W: 760, H: 360 };
+for (const f of ['data', 'assets', 'input', 'save', 'fx', 'heroes', 'enemies', 'bosses', 'battle', 'runner']) eval(fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8'));
+FX.blip = () => {}; global.setTimeout = () => 0;
+const [w = 'desert', mode = 'easy', total = 0, runs = 20, sq = 'hauler,ace,commando'] = process.argv.slice(2);
+let wins = 0; const src = {}; let tsum = 0;
+const o = Battle.dmgCar;
+Battle.dmgCar = function (t, op) { const s = new Error().stack.split('\n')[2].trim().replace(/^at /, '').split(' ')[0]; const k = t + '@' + s; src[k] = (src[k] || 0) + 1; return o.call(this, t, op); };
+for (let r = 0; r < +runs; r++) {
+  const P = Save.fresh(mode); P.total = +total; P.unlocked = DATA.heroOrder.slice();
+  Battle.start(P, w, { squad: sq.split(',') });
+  let t = 0;
+  while (t < 300 && !Battle.result) {
+    const h = Battle.hero(), n = Battle.nearest(h.x, h.y - 30, 9999);
+    Input.moveX = n && Math.abs(n.x - h.x) > 40 ? Math.sign(n.x - h.x) : 0;
+    Input.btn.attack.pressed = Math.random() < 0.3; Input.btn.attack.down = true; Input.btn.swap.pressed = h.ko || Math.random() < 0.004; Input.btn.jump.pressed = !!(n && n.air && Math.random() < 0.05);
+    Battle.update(1 / 60); t += 1 / 60;
+  }
+  if (Battle.result === 'win') wins++; tsum += t;
+}
+console.log(w, mode, 'wins', wins + '/' + runs, 'avg t', (tsum / runs).toFixed(0)); console.log(src);

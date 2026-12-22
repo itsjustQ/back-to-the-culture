@@ -20,7 +20,7 @@ window.DATA = {
   swapOut: 0.5,              // seconds
   comboWindow: 0.5,          // seconds between presses before a combo resets
   staggerTime: 3,            // swatted enemy stays away
-  stunMegatron: 3,
+  stunTyrant: 3,
   knockout: { bulletsTier2: 1, bulletsTier3: 3 },
   physics: { gravity: 1500, groundY: 312, viewH: 360, minW: 560, maxW: 820 },
   // ---------- unlocks ----------
@@ -39,7 +39,8 @@ window.DATA = {
     cost: { swarm: 1, squad: 2, elite: 5, mini: 10 },
     baseGapAt0: 10, baseGapZeroAtStars: 6, perCost: 0.5,
     guestChance: 0.2,        // 1 in 5 enemies may be a guest
-    firstWaveDelay: 8,
+    firstWaveDelay: 8,       // seconds before the first wave (car starts at 10%)
+    bossDelay: 8,            // seconds before a boss enters
     maxOnField: 40           // safety cap for phones
   },
   // ---------- runner ----------
@@ -86,7 +87,7 @@ window.DATA = {
       grabRange: 200, range: 70, slamRange: 110, pullRange: 170, windup: 0.6, good: ['robot'], reprogramChance: 0.2, glitchAfter: 15 }
   },
   heroOrder: ['hauler', 'ace', 'commando', 'glowfist', 'chompy', 'voltrunner', 'vox', 'mike', 'claude', 'djbooboo', 'dad'],
-  animals: { // Manannan / Grimvald transformations
+  animals: { // Mordrel / Grimvald transformations
     cat: { weight: 1, canAttack: false }, tiger: { weight: 3, tier: 'medium', beats: 'winged' },
     rabbit: { weight: 1, tier: 'light', beats: 'dragon' }, mongoose: { weight: 1, tier: 'light', beats: 'cobra' }
   },
@@ -96,7 +97,7 @@ window.DATA = {
   // home: home world. guest: world types it may guest in. follows: hero id (appears in any open world while that hero is in the squad).
   enemies: {
     gangster:   { name: 'Gangster', kinds: ['human'], hp: 3, weight: 2, group: 'squad', home: 'desert', guest: ['street'], beh: 'shooter', tier: 'light', proj: 'bullet', range: 200, rate: 2.6, speed: 55, color: '#555' },
-    policecar:  { name: 'Police Car', kinds: ['human', 'robot'], hp: 4, weight: 4, group: 'elite', home: 'desert', guest: ['street'], beh: 'rammer', tier: 'heavy', speed: 150, w: 90, h: 34, color: '#223' },
+    policecar:  { name: 'Police Car', kinds: ['human', 'robot'], hp: 4, weight: 4, group: 'elite', home: 'desert', guest: ['street'], beh: 'rammer', tier: 'heavy', speed: 90, w: 90, h: 34, color: '#223' },
     deputy:     { name: 'Deputy', kinds: ['human'], hp: 3, weight: 2, group: 'squad', home: 'forest', guest: ['military'], follows: 'commando', beh: 'shooter', tier: 'light', proj: 'bullet', range: 210, rate: 2.6, speed: 55, color: '#6b5a2a' },
     soldier:    { name: 'Guard Soldier', kinds: ['human'], hp: 4, weight: 3, group: 'squad', home: 'forest', guest: ['military'], follows: 'commando', beh: 'shooter', tier: 'superlight', proj: 'bullet', range: 240, rate: 0.35, burst: 6, burstRest: 1.6, speed: 45, color: '#4a5a32' },
     heli:       { name: 'Helicopter', kinds: ['human', 'robot'], hp: 4, weight: 4, group: 'elite', home: 'forest', guest: ['military'], follows: 'commando', beh: 'heli', tier: 'light', proj: 'bullet', range: 230, rate: 0.35, burst: 6, burstRest: 1.6, alt: 175, speed: 80, w: 84, h: 40, color: '#3c4a3c' },

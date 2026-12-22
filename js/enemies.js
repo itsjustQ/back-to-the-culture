@@ -88,7 +88,7 @@ window.Enemies = (function () {
       if (Math.abs(e.x - b.car.x) < d.range + 80) attackCycle(e, dt, d.rate, 0, () => b.enemyShot(e, d.proj, d.tier));
     }
   };
-  // ---- police car: rams the Coupe (heavy), backs off, rams again ----
+  // ---- police car: rams the Coupe (heavy) and wrecks itself; a tier 4 hero blocks it and it backs off to try again ----
   E.rammer = {
     update(e, dt) {
       if (pre(e, dt)) return;
@@ -96,7 +96,7 @@ window.Enemies = (function () {
       e.st.phase = e.st.phase || 'in';
       if (e.st.phase === 'in') {
         if (e.blocked > 0) { e.st.phase = 'back'; e.st.wait = 1; return; }
-        if (approach(e, b.carEdge(e), dt, d.speed)) { b.dmgCar(d.tier, { half: e.half }); FX.boom(b.carEdge(e), b.gy - 15, 22); e.st.phase = 'back'; e.st.wait = 3; e.anim = 'ram'; }
+        if (approach(e, b.carEdge(e), dt, d.speed)) { b.dmgCar(d.tier, { half: e.half }); FX.boom(b.carEdge(e), b.gy - 15, 22); e.anim = 'wreck'; b.killEnemy(e); }
       } else {
         const back = standX(e, 260); approach(e, back, dt, d.speed * 0.6); faceCar(e);
         e.st.wait -= dt; if (e.st.wait <= 0) e.st.phase = 'in';
