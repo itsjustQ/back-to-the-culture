@@ -1,0 +1,56 @@
+{
+  "art/debris/debris_desert_rv.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_desert_flask.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_carrier_helmet.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_carrier_jet.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_forest_knife.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_forest_boonie.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_harlem_strawhat.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_harlem_fortune.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_neocity_portal.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  }
+}
