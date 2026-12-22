@@ -1,0 +1,4058 @@
+{
+ "art/heroes/hero_hauler_idle.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. idle. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_hauler_walk.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. walk. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_hauler_jump_up.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. jump up. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_hauler_jump_down.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. jump down. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_hauler_swapout.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. swap-out (0.5 s). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_hauler_ko.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. knocked out. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_hauler_recover.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. recovery pose on swap-in. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_hauler_pinned.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. pinned by goo. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_hauler_shot1.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. blaster shot pose 1. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_hauler_shot2.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. blaster shot pose 2. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_hauler_shot3.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. blaster shot pose 3. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_hauler_transform.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. transform into green semi-truck cab. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_hauler_truck.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. truck form driving. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_hauler_spin.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. truck spin-out hit. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_hauler_transform_back.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. transform back to robot. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_hauler_portrait.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. Square portrait for squad bar and hero select.",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/heroes/hero_hauler_silhouette.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. Solid black silhouette for unlock reveal.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/heroes/hero_hauler_dark.png": {
+  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_ace_idle.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. idle. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_ace_walk.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. walk. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_ace_jump_up.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. jump up. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_ace_jump_down.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. jump down. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_ace_swapout.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. swap-out (0.5 s). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_ace_ko.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. knocked out. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_ace_recover.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. recovery pose on swap-in. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_ace_pinned.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. pinned by goo. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_ace_callin.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. call-in pose (radio to jet). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_ace_ready.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. cooldown ready glow. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_ace_portrait.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. Square portrait for squad bar and hero select.",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/heroes/hero_ace_silhouette.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. Solid black silhouette for unlock reveal.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/heroes/hero_ace_dark.png": {
+  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_commando_idle.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. idle. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_commando_walk.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. walk. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_commando_jump_up.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. jump up. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_commando_jump_down.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. jump down. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_commando_swapout.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. swap-out (0.5 s). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_commando_ko.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. knocked out. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_commando_recover.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. recovery pose on swap-in. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_commando_pinned.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. pinned by goo. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_commando_gun.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. belt-fed machine gun burst. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_commando_bow.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. bow draw and explosive arrow release. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_commando_helikill.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. instant helicopter kill leap/grab. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_commando_portrait.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. Square portrait for squad bar and hero select.",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/heroes/hero_commando_silhouette.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. Solid black silhouette for unlock reveal.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/heroes/hero_commando_dark.png": {
+  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_glowfist_idle.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. idle. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_glowfist_walk.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. walk. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_glowfist_jump_up.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. jump up. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_glowfist_jump_down.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. jump down. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_glowfist_swapout.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. swap-out (0.5 s). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_glowfist_ko.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. knocked out. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_glowfist_recover.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. recovery pose on swap-in. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_glowfist_pinned.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. pinned by goo. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_glowfist_hit1.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. melee hit 1. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_glowfist_hit2.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. melee hit 2. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_glowfist_hit3.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. melee hit 3. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_glowfist_hit4.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. melee hit 4. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_glowfist_kick.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. glowing kick. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_glowfist_catch.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. catches bullet in teeth. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_glowfist_stun.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. stunned pose (3 s). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_glowfist_portrait.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. Square portrait for squad bar and hero select.",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/heroes/hero_glowfist_silhouette.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. Solid black silhouette for unlock reveal.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/heroes/hero_glowfist_dark.png": {
+  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_chompy_idle.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. idle. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_chompy_walk.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. walk. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_chompy_jump_up.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. jump up. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_chompy_jump_down.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. jump down. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_chompy_swapout.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. swap-out (0.5 s). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_chompy_ko.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. knocked out. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_chompy_recover.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. recovery pose on swap-in. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_chompy_pinned.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. pinned by goo. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_chompy_hit1.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. light hit 1. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_chompy_hit2.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. light hit 2. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_chompy_windup.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. wind-up medium hit. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_chompy_grow.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. eats Mega Snack and grows. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_chompy_giant_idle.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. giant idle. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_chompy_giant_walk.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. giant walk. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_chompy_giant_hit.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. giant medium hit. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_chompy_giant_heavy.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. giant heavy hit. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_chompy_shrink.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. shrink back to normal. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_chompy_death.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. death animation when a spookling touches him. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 8
+ },
+ "art/heroes/hero_chompy_portrait.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. Square portrait for squad bar and hero select.",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/heroes/hero_chompy_silhouette.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. Solid black silhouette for unlock reveal.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/heroes/hero_chompy_dark.png": {
+  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_voltrunner_idle.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. idle. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_voltrunner_walk.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. walk. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_voltrunner_jump_up.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. jump up. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_voltrunner_jump_down.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. jump down. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_voltrunner_swapout.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. swap-out (0.5 s). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_voltrunner_ko.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. knocked out. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_voltrunner_recover.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. recovery pose on swap-in. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_voltrunner_pinned.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. pinned by goo. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_voltrunner_punch1.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. ground punch 1. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_voltrunner_punch2.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. ground punch 2. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_voltrunner_kick.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. ground kick. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_voltrunner_zip.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. energy grapple zip to enemy. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_voltrunner_air_hit.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. air medium hit. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_voltrunner_air_punch.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. air punch. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_voltrunner_tap.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. shoulder-tap electric shock. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_voltrunner_caged.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. caged in energy cage. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_voltrunner_portrait.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. Square portrait for squad bar and hero select.",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/heroes/hero_voltrunner_silhouette.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. Solid black silhouette for unlock reveal.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/heroes/hero_voltrunner_dark.png": {
+  "description": "Volt Runner: teen parkour hero, black-and-teal hoodie with lightning stripe, teal goggles, glowing electric gloves. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_vox_idle.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. idle. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_vox_walk.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. walk. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_vox_jump_up.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. jump up. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_vox_jump_down.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. jump down. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_vox_swapout.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. swap-out (0.5 s). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_vox_ko.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. knocked out. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_vox_recover.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. recovery pose on swap-in. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_vox_pinned.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. pinned by goo. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_vox_burst.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. quick sound burst into microphone. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_vox_blast.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. long-range sound blast. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_vox_locked.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. locked-out pose (choked by Zorbo). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_vox_portrait.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. Square portrait for squad bar and hero select.",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/heroes/hero_vox_silhouette.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. Solid black silhouette for unlock reveal.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/heroes/hero_vox_dark.png": {
+  "description": "Boomer Vox: sound-effects comedian, purple tracksuit, big afro, microphone. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_mike_idle.png": {
+  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. idle. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_mike_walk.png": {
+  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. walk. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_mike_jump_up.png": {
+  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. jump up. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_mike_jump_down.png": {
+  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. jump down. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_mike_swapout.png": {
+  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. swap-out (0.5 s). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_mike_ko.png": {
+  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. knocked out. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_mike_recover.png": {
+  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. recovery pose on swap-in. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_mike_pinned.png": {
+  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. pinned by goo. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_mike_joke.png": {
+  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. joke pose (speech bubble). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_mike_portrait.png": {
+  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. Square portrait for squad bar and hero select.",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/heroes/hero_mike_silhouette.png": {
+  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. Solid black silhouette for unlock reveal.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/heroes/hero_mike_dark.png": {
+  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_claude_idle.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. idle. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_claude_walk.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. walk. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_claude_jump_up.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. jump up. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_claude_jump_down.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. jump down. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_claude_swapout.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. swap-out (0.5 s). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_claude_ko.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. knocked out. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_claude_recover.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. recovery pose on swap-in. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_claude_pinned.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. pinned by goo. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_claude_roll.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. rolling move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_claude_grab.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. tendril grab and pull. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_claude_hit.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. medium tendril hit. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_claude_jab.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. super light tendril jab. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_claude_windup.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. wind-up pull. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_claude_slam.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. area slam. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_claude_glitch.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. red glitch loop. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_claude_portrait.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. Square portrait for squad bar and hero select.",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/heroes/hero_claude_silhouette.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. Solid black silhouette for unlock reveal.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/heroes/hero_claude_dark.png": {
+  "description": "Claude: rolling orange starburst blob with stretchy tendrils. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_djbooboo_idle.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. idle. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_djbooboo_walk.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. walk. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_djbooboo_jump_up.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. jump up. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_djbooboo_jump_down.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. jump down. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_djbooboo_swapout.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. swap-out (0.5 s). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_djbooboo_ko.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. knocked out. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_djbooboo_recover.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. recovery pose on swap-in. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_djbooboo_pinned.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. pinned by goo. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_djbooboo_shout.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. shout-out pose. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_djbooboo_crossfade.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. crossfade pose. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_djbooboo_flash.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. frozen red Flash lockout. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_djbooboo_portrait.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. Square portrait for squad bar and hero select.",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/heroes/hero_djbooboo_silhouette.png": {
+  "description": "DJ Boo Boo: as in the design doc and his reference pictures. Solid black silhouette for unlock reveal.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/heroes/hero_dad_idle.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. idle. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_dad_walk.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. walk. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_dad_jump_up.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. jump up. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_dad_jump_down.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. jump down. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_dad_swapout.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. swap-out (0.5 s). Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_dad_ko.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. knocked out. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_dad_recover.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. recovery pose on swap-in. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/heroes/hero_dad_pinned.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. pinned by goo. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/heroes/hero_dad_swat.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. folder swat. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_dad_summon.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. summon an AI agent. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_dad_mauled.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. mauled by a husky. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 6
+ },
+ "art/heroes/hero_dad_portrait.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. Square portrait for squad bar and hero select.",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/heroes/hero_dad_silhouette.png": {
+  "description": "Michael Scott Winslow (Dad): as in the design doc and his reference pictures. Solid black silhouette for unlock reveal.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/heroes/agent.png": {
+  "description": "Dad's AI agent: small glowing helper bot. Spawn, float, zap frames.",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 6
+ },
+ "art/heroes/animal_cat_idle.png": {
+  "description": "Hero transformed into a cat: idle",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/heroes/animal_cat_walk.png": {
+  "description": "Hero transformed into a cat: walk",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/heroes/animal_tiger_idle.png": {
+  "description": "Hero transformed into a tiger: idle",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/heroes/animal_tiger_walk.png": {
+  "description": "Hero transformed into a tiger: walk",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/heroes/animal_tiger_attack.png": {
+  "description": "tiger attack",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/heroes/animal_tiger_ko.png": {
+  "description": "tiger knocked out (wrong form)",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 2
+ },
+ "art/heroes/animal_rabbit_idle.png": {
+  "description": "Hero transformed into a rabbit: idle",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/heroes/animal_rabbit_walk.png": {
+  "description": "Hero transformed into a rabbit: walk",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/heroes/animal_rabbit_attack.png": {
+  "description": "rabbit attack",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/heroes/animal_rabbit_ko.png": {
+  "description": "rabbit knocked out (wrong form)",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 2
+ },
+ "art/heroes/animal_mongoose_idle.png": {
+  "description": "Hero transformed into a mongoose: idle",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/heroes/animal_mongoose_walk.png": {
+  "description": "Hero transformed into a mongoose: walk",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/heroes/animal_mongoose_attack.png": {
+  "description": "mongoose attack",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/heroes/animal_mongoose_ko.png": {
+  "description": "mongoose knocked out (wrong form)",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 2
+ },
+ "art/enemies/enemy_gangster_move.png": {
+  "description": "desert gangster, bald, sunglasses, bolo tie, pistol. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_gangster_attack.png": {
+  "description": "desert gangster, bald, sunglasses, bolo tie, pistol. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_gangster_hurt.png": {
+  "description": "desert gangster, bald, sunglasses, bolo tie, pistol. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_gangster_defeated.png": {
+  "description": "desert gangster, bald, sunglasses, bolo tie, pistol. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_gangster_arrive.png": {
+  "description": "desert gangster, bald, sunglasses, bolo tie, pistol. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_gangster_pistol.png": {
+  "description": "desert gangster, bald, sunglasses, bolo tie, pistol. pistol. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_policecar_move.png": {
+  "description": "police car (side view). move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_policecar_attack.png": {
+  "description": "police car (side view). attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_policecar_hurt.png": {
+  "description": "police car (side view). hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 2
+ },
+ "art/enemies/enemy_policecar_defeated.png": {
+  "description": "police car (side view). defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_policecar_arrive.png": {
+  "description": "police car (side view). arrive. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_policecar_ram.png": {
+  "description": "police car (side view). ram. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_policecar_wreck.png": {
+  "description": "police car (side view). wreck. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_deputy_move.png": {
+  "description": "small-town deputy with pistol. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_deputy_attack.png": {
+  "description": "small-town deputy with pistol. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_deputy_hurt.png": {
+  "description": "small-town deputy with pistol. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_deputy_defeated.png": {
+  "description": "small-town deputy with pistol. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_deputy_arrive.png": {
+  "description": "small-town deputy with pistol. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_deputy_pistol.png": {
+  "description": "small-town deputy with pistol. pistol. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_soldier_move.png": {
+  "description": "guard soldier with machine gun and vest. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_soldier_attack.png": {
+  "description": "guard soldier with machine gun and vest. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_soldier_hurt.png": {
+  "description": "guard soldier with machine gun and vest. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_soldier_defeated.png": {
+  "description": "guard soldier with machine gun and vest. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_soldier_arrive.png": {
+  "description": "guard soldier with machine gun and vest. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_soldier_gun.png": {
+  "description": "guard soldier with machine gun and vest. gun. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_heli_move.png": {
+  "description": "military helicopter (side view) with gunner. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_heli_attack.png": {
+  "description": "military helicopter (side view) with gunner. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_heli_hurt.png": {
+  "description": "military helicopter (side view) with gunner. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 2
+ },
+ "art/enemies/enemy_heli_defeated.png": {
+  "description": "military helicopter (side view) with gunner. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_heli_arrive.png": {
+  "description": "military helicopter (side view) with gunner. arrive. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_heli_shoot.png": {
+  "description": "military helicopter (side view) with gunner. shoot. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_heli_pilot_fall.png": {
+  "description": "military helicopter (side view) with gunner. pilot_fall. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_jet_move.png": {
+  "description": "enemy fighter jet (side view). move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_jet_attack.png": {
+  "description": "enemy fighter jet (side view). attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_jet_hurt.png": {
+  "description": "enemy fighter jet (side view). hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 2
+ },
+ "art/enemies/enemy_jet_defeated.png": {
+  "description": "enemy fighter jet (side view). defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_jet_arrive.png": {
+  "description": "enemy fighter jet (side view). arrive. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_jet_bombpass.png": {
+  "description": "enemy fighter jet (side view). bombpass. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_jet_bomb.png": {
+  "description": "enemy fighter jet (side view). bomb. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_dale_move.png": {
+  "description": "Dale from Sales: mustard shirt, glasses, foam-dart shotgun. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_dale_attack.png": {
+  "description": "Dale from Sales: mustard shirt, glasses, foam-dart shotgun. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_dale_hurt.png": {
+  "description": "Dale from Sales: mustard shirt, glasses, foam-dart shotgun. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_dale_defeated.png": {
+  "description": "Dale from Sales: mustard shirt, glasses, foam-dart shotgun. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_dale_arrive.png": {
+  "description": "Dale from Sales: mustard shirt, glasses, foam-dart shotgun. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_dale_vault.png": {
+  "description": "Dale from Sales: mustard shirt, glasses, foam-dart shotgun. vault. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_dale_shotgun.png": {
+  "description": "Dale from Sales: mustard shirt, glasses, foam-dart shotgun. shotgun. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_jen_move.png": {
+  "description": "Jen from Reception: cardigan, stapler. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_jen_attack.png": {
+  "description": "Jen from Reception: cardigan, stapler. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_jen_hurt.png": {
+  "description": "Jen from Reception: cardigan, stapler. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_jen_defeated.png": {
+  "description": "Jen from Reception: cardigan, stapler. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_jen_arrive.png": {
+  "description": "Jen from Reception: cardigan, stapler. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_jen_sprint.png": {
+  "description": "Jen from Reception: cardigan, stapler. sprint. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_jen_swing.png": {
+  "description": "Jen from Reception: cardigan, stapler. swing. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_kane_fighter_move.png": {
+  "description": "martial-arts fighter in black gi. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_kane_fighter_attack.png": {
+  "description": "martial-arts fighter in black gi. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_kane_fighter_hurt.png": {
+  "description": "martial-arts fighter in black gi. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_kane_fighter_defeated.png": {
+  "description": "martial-arts fighter in black gi. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_kane_fighter_arrive.png": {
+  "description": "martial-arts fighter in black gi. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_kane_fighter_rush.png": {
+  "description": "martial-arts fighter in black gi. rush. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_kane_fighter_kick.png": {
+  "description": "martial-arts fighter in black gi. kick. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_leaper_move.png": {
+  "description": "Crimson Leaper: acrobat in red bodysuit. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_leaper_attack.png": {
+  "description": "Crimson Leaper: acrobat in red bodysuit. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_leaper_hurt.png": {
+  "description": "Crimson Leaper: acrobat in red bodysuit. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_leaper_defeated.png": {
+  "description": "Crimson Leaper: acrobat in red bodysuit. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_leaper_arrive.png": {
+  "description": "Crimson Leaper: acrobat in red bodysuit. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_leaper_dart.png": {
+  "description": "Crimson Leaper: acrobat in red bodysuit. dart. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_leaper_retreat.png": {
+  "description": "Crimson Leaper: acrobat in red bodysuit. retreat. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_goo_gunner_move.png": {
+  "description": "goo-cannon trooper. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_goo_gunner_attack.png": {
+  "description": "goo-cannon trooper. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_goo_gunner_hurt.png": {
+  "description": "goo-cannon trooper. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_goo_gunner_defeated.png": {
+  "description": "goo-cannon trooper. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_goo_gunner_arrive.png": {
+  "description": "goo-cannon trooper. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_goo_gunner_shot.png": {
+  "description": "goo-cannon trooper. shot. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_red_move.png": {
+  "description": "red Spookling: lantern-shaped wisp with one big eye. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_red_attack.png": {
+  "description": "red Spookling: lantern-shaped wisp with one big eye. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_red_hurt.png": {
+  "description": "red Spookling: lantern-shaped wisp with one big eye. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_spook_red_defeated.png": {
+  "description": "red Spookling: lantern-shaped wisp with one big eye. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_red_arrive.png": {
+  "description": "red Spookling: lantern-shaped wisp with one big eye. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_red_blue.png": {
+  "description": "red Spookling: lantern-shaped wisp with one big eye. blue. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_red_eyes.png": {
+  "description": "red Spookling: lantern-shaped wisp with one big eye. eyes. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_pink_move.png": {
+  "description": "pink Spookling. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_pink_attack.png": {
+  "description": "pink Spookling. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_pink_hurt.png": {
+  "description": "pink Spookling. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_spook_pink_defeated.png": {
+  "description": "pink Spookling. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_pink_arrive.png": {
+  "description": "pink Spookling. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_cyan_move.png": {
+  "description": "cyan Spookling. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_cyan_attack.png": {
+  "description": "cyan Spookling. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_cyan_hurt.png": {
+  "description": "cyan Spookling. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_spook_cyan_defeated.png": {
+  "description": "cyan Spookling. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_cyan_arrive.png": {
+  "description": "cyan Spookling. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_orange_move.png": {
+  "description": "orange Spookling. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_orange_attack.png": {
+  "description": "orange Spookling. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_orange_hurt.png": {
+  "description": "orange Spookling. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_spook_orange_defeated.png": {
+  "description": "orange Spookling. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_spook_orange_arrive.png": {
+  "description": "orange Spookling. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bear_move.png": {
+  "description": "Bruiser Bear: giant brown bear in a hard hat. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_bear_attack.png": {
+  "description": "Bruiser Bear: giant brown bear in a hard hat. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_bear_hurt.png": {
+  "description": "Bruiser Bear: giant brown bear in a hard hat. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 2
+ },
+ "art/enemies/enemy_bear_defeated.png": {
+  "description": "Bruiser Bear: giant brown bear in a hard hat. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_bear_arrive.png": {
+  "description": "Bruiser Bear: giant brown bear in a hard hat. arrive. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_bear_throw.png": {
+  "description": "Bruiser Bear: giant brown bear in a hard hat. throw. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_bear_intro.png": {
+  "description": "Bruiser Bear: giant brown bear in a hard hat. intro pose",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_barrel_move.png": {
+  "description": "rolling wooden barrel. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_barrel_attack.png": {
+  "description": "rolling wooden barrel. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_barrel_hurt.png": {
+  "description": "rolling wooden barrel. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_barrel_defeated.png": {
+  "description": "rolling wooden barrel. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_barrel_arrive.png": {
+  "description": "rolling wooden barrel. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_ember_move.png": {
+  "description": "Ember: hopping living flame. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_ember_attack.png": {
+  "description": "Ember: hopping living flame. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_ember_hurt.png": {
+  "description": "Ember: hopping living flame. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_ember_defeated.png": {
+  "description": "Ember: hopping living flame. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_ember_arrive.png": {
+  "description": "Ember: hopping living flame. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bug_diver_move.png": {
+  "description": "Diver Bug: green beetle. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bug_diver_attack.png": {
+  "description": "Diver Bug: green beetle. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bug_diver_hurt.png": {
+  "description": "Diver Bug: green beetle. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_bug_diver_defeated.png": {
+  "description": "Diver Bug: green beetle. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bug_diver_arrive.png": {
+  "description": "Diver Bug: green beetle. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bug_diver_dive.png": {
+  "description": "Diver Bug: green beetle. dive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bug_shooter_move.png": {
+  "description": "Shooter Bug: red beetle. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bug_shooter_attack.png": {
+  "description": "Shooter Bug: red beetle. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bug_shooter_hurt.png": {
+  "description": "Shooter Bug: red beetle. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_bug_shooter_defeated.png": {
+  "description": "Shooter Bug: red beetle. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bug_shooter_arrive.png": {
+  "description": "Shooter Bug: red beetle. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bug_shooter_shot.png": {
+  "description": "Shooter Bug: red beetle. shot. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_squirrel_move.png": {
+  "description": "mean little squirrel. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_squirrel_attack.png": {
+  "description": "mean little squirrel. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_squirrel_hurt.png": {
+  "description": "mean little squirrel. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_squirrel_defeated.png": {
+  "description": "mean little squirrel. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_squirrel_arrive.png": {
+  "description": "mean little squirrel. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_pigeon_move.png": {
+  "description": "city pigeon. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_pigeon_attack.png": {
+  "description": "city pigeon. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_pigeon_hurt.png": {
+  "description": "city pigeon. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_pigeon_defeated.png": {
+  "description": "city pigeon. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_pigeon_arrive.png": {
+  "description": "city pigeon. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_pigeon_fly.png": {
+  "description": "city pigeon. fly. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_pigeon_peck.png": {
+  "description": "city pigeon. peck. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_pigeon_staggered.png": {
+  "description": "city pigeon. staggered. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_cuprobot_move.png": {
+  "description": "Cup Robot: little speaker-cup that hovers. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_cuprobot_attack.png": {
+  "description": "Cup Robot: little speaker-cup that hovers. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_cuprobot_hurt.png": {
+  "description": "Cup Robot: little speaker-cup that hovers. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_cuprobot_defeated.png": {
+  "description": "Cup Robot: little speaker-cup that hovers. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_cuprobot_arrive.png": {
+  "description": "Cup Robot: little speaker-cup that hovers. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_cuprobot_hover.png": {
+  "description": "Cup Robot: little speaker-cup that hovers. hover. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_cuprobot_connect.png": {
+  "description": "Cup Robot: little speaker-cup that hovers. connect. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_floatbot_move.png": {
+  "description": "Floatbot: floating cylinder bot. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_floatbot_attack.png": {
+  "description": "Floatbot: floating cylinder bot. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_floatbot_hurt.png": {
+  "description": "Floatbot: floating cylinder bot. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_floatbot_defeated.png": {
+  "description": "Floatbot: floating cylinder bot. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_floatbot_arrive.png": {
+  "description": "Floatbot: floating cylinder bot. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_fanbot_move.png": {
+  "description": "Fanbot: stubby robot with a big fan in its chest. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_fanbot_attack.png": {
+  "description": "Fanbot: stubby robot with a big fan in its chest. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_fanbot_hurt.png": {
+  "description": "Fanbot: stubby robot with a big fan in its chest. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_fanbot_defeated.png": {
+  "description": "Fanbot: stubby robot with a big fan in its chest. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_fanbot_arrive.png": {
+  "description": "Fanbot: stubby robot with a big fan in its chest. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_fanbot_wind.png": {
+  "description": "Fanbot: stubby robot with a big fan in its chest. wind. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bubbler_move.png": {
+  "description": "Bubbler: green diving-suit robot. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bubbler_attack.png": {
+  "description": "Bubbler: green diving-suit robot. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bubbler_hurt.png": {
+  "description": "Bubbler: green diving-suit robot. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_bubbler_defeated.png": {
+  "description": "Bubbler: green diving-suit robot. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bubbler_arrive.png": {
+  "description": "Bubbler: green diving-suit robot. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bubbler_bubble.png": {
+  "description": "Bubbler: green diving-suit robot. bubble. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bubbler_intro.png": {
+  "description": "Bubbler: green diving-suit robot. intro pose",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_tyrant_move.png": {
+  "description": "Gunmetal Tyrant: hulking gray robot, purple chest core, arm cannon. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_tyrant_attack.png": {
+  "description": "Gunmetal Tyrant: hulking gray robot, purple chest core, arm cannon. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_tyrant_hurt.png": {
+  "description": "Gunmetal Tyrant: hulking gray robot, purple chest core, arm cannon. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 2
+ },
+ "art/enemies/enemy_tyrant_defeated.png": {
+  "description": "Gunmetal Tyrant: hulking gray robot, purple chest core, arm cannon. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_tyrant_arrive.png": {
+  "description": "Gunmetal Tyrant: hulking gray robot, purple chest core, arm cannon. arrive. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_tyrant_cannon.png": {
+  "description": "Gunmetal Tyrant: hulking gray robot, purple chest core, arm cannon. cannon. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_tyrant_stunned.png": {
+  "description": "Gunmetal Tyrant: hulking gray robot, purple chest core, arm cannon. stunned. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_tyrant_intro.png": {
+  "description": "Gunmetal Tyrant: hulking gray robot, purple chest core, arm cannon. intro pose",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_skyshriek_move.png": {
+  "description": "Skyshriek: red-and-gray jet robot. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_skyshriek_attack.png": {
+  "description": "Skyshriek: red-and-gray jet robot. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_skyshriek_hurt.png": {
+  "description": "Skyshriek: red-and-gray jet robot. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 2
+ },
+ "art/enemies/enemy_skyshriek_defeated.png": {
+  "description": "Skyshriek: red-and-gray jet robot. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_skyshriek_arrive.png": {
+  "description": "Skyshriek: red-and-gray jet robot. arrive. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_skyshriek_strafe.png": {
+  "description": "Skyshriek: red-and-gray jet robot. strafe. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_tapedeck_move.png": {
+  "description": "Tape Deck: boombox-shaped robot. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_tapedeck_attack.png": {
+  "description": "Tape Deck: boombox-shaped robot. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_tapedeck_hurt.png": {
+  "description": "Tape Deck: boombox-shaped robot. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_tapedeck_defeated.png": {
+  "description": "Tape Deck: boombox-shaped robot. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_tapedeck_arrive.png": {
+  "description": "Tape Deck: boombox-shaped robot. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_tapedeck_eject.png": {
+  "description": "Tape Deck: boombox-shaped robot. eject. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_tapedeck_intro.png": {
+  "description": "Tape Deck: boombox-shaped robot. intro pose",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_cassette_move.png": {
+  "description": "cassette bug with legs. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_cassette_attack.png": {
+  "description": "cassette bug with legs. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_cassette_hurt.png": {
+  "description": "cassette bug with legs. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_cassette_defeated.png": {
+  "description": "cassette bug with legs. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_cassette_arrive.png": {
+  "description": "cassette bug with legs. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_reborn_move.png": {
+  "description": "Reborn Tyrant: violet-and-gold robot, big cannon. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_reborn_attack.png": {
+  "description": "Reborn Tyrant: violet-and-gold robot, big cannon. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_reborn_hurt.png": {
+  "description": "Reborn Tyrant: violet-and-gold robot, big cannon. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 2
+ },
+ "art/enemies/enemy_reborn_defeated.png": {
+  "description": "Reborn Tyrant: violet-and-gold robot, big cannon. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_reborn_arrive.png": {
+  "description": "Reborn Tyrant: violet-and-gold robot, big cannon. arrive. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_reborn_cannon.png": {
+  "description": "Reborn Tyrant: violet-and-gold robot, big cannon. cannon. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_reborn_intro.png": {
+  "description": "Reborn Tyrant: violet-and-gold robot, big cannon. intro pose",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_husk_move.png": {
+  "description": "Husk Drone: lanky violet robot. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_husk_attack.png": {
+  "description": "Husk Drone: lanky violet robot. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_husk_hurt.png": {
+  "description": "Husk Drone: lanky violet robot. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_husk_defeated.png": {
+  "description": "Husk Drone: lanky violet robot. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_husk_arrive.png": {
+  "description": "Husk Drone: lanky violet robot. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_zorbo_move.png": {
+  "description": "Space Tyrant Zorbo: tiny caped villain in an enormous silver crown, ring-saber. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_zorbo_attack.png": {
+  "description": "Space Tyrant Zorbo: tiny caped villain in an enormous silver crown, ring-saber. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_zorbo_hurt.png": {
+  "description": "Space Tyrant Zorbo: tiny caped villain in an enormous silver crown, ring-saber. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_zorbo_defeated.png": {
+  "description": "Space Tyrant Zorbo: tiny caped villain in an enormous silver crown, ring-saber. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_zorbo_arrive.png": {
+  "description": "Space Tyrant Zorbo: tiny caped villain in an enormous silver crown, ring-saber. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_zorbo_swing.png": {
+  "description": "Space Tyrant Zorbo: tiny caped villain in an enormous silver crown, ring-saber. swing. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_zorbo_choke.png": {
+  "description": "Space Tyrant Zorbo: tiny caped villain in an enormous silver crown, ring-saber. choke. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_zorbo_intro.png": {
+  "description": "Space Tyrant Zorbo: tiny caped villain in an enormous silver crown, ring-saber. intro pose",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_sorcerer_move.png": {
+  "description": "Grimvald: blue-robed sorcerer. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_sorcerer_attack.png": {
+  "description": "Grimvald: blue-robed sorcerer. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_sorcerer_hurt.png": {
+  "description": "Grimvald: blue-robed sorcerer. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_sorcerer_defeated.png": {
+  "description": "Grimvald: blue-robed sorcerer. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_sorcerer_arrive.png": {
+  "description": "Grimvald: blue-robed sorcerer. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_sorcerer_winged.png": {
+  "description": "Grimvald: blue-robed sorcerer. winged. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_sorcerer_cobra.png": {
+  "description": "Grimvald: blue-robed sorcerer. cobra. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_sorcerer_ringfire.png": {
+  "description": "Grimvald: blue-robed sorcerer. ringfire. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_sorcerer_dragon.png": {
+  "description": "Grimvald: blue-robed sorcerer. dragon. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_sorcerer_dragon_fire.png": {
+  "description": "Grimvald: blue-robed sorcerer. dragon_fire. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_sorcerer_intro.png": {
+  "description": "Grimvald: blue-robed sorcerer. intro pose",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_fangor_move.png": {
+  "description": "Fangor: teal saber-tooth cat. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_fangor_attack.png": {
+  "description": "Fangor: teal saber-tooth cat. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_fangor_hurt.png": {
+  "description": "Fangor: teal saber-tooth cat. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_fangor_defeated.png": {
+  "description": "Fangor: teal saber-tooth cat. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_fangor_arrive.png": {
+  "description": "Fangor: teal saber-tooth cat. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_ogrok_move.png": {
+  "description": "Ogrok: tusked orange ogre. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_ogrok_attack.png": {
+  "description": "Ogrok: tusked orange ogre. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_ogrok_hurt.png": {
+  "description": "Ogrok: tusked orange ogre. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_ogrok_defeated.png": {
+  "description": "Ogrok: tusked orange ogre. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_ogrok_arrive.png": {
+  "description": "Ogrok: tusked orange ogre. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_rivet_move.png": {
+  "description": "Rivet: cyborg brute with cannon arm. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_rivet_attack.png": {
+  "description": "Rivet: cyborg brute with cannon arm. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_rivet_hurt.png": {
+  "description": "Rivet: cyborg brute with cannon arm. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_rivet_defeated.png": {
+  "description": "Rivet: cyborg brute with cannon arm. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_rivet_arrive.png": {
+  "description": "Rivet: cyborg brute with cannon arm. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_rivet_shot.png": {
+  "description": "Rivet: cyborg brute with cannon arm. shot. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_rivet_melee.png": {
+  "description": "Rivet: cyborg brute with cannon arm. melee. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_husky_move.png": {
+  "description": "husky dog. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_husky_attack.png": {
+  "description": "husky dog. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_husky_hurt.png": {
+  "description": "husky dog. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_husky_defeated.png": {
+  "description": "husky dog. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_husky_arrive.png": {
+  "description": "husky dog. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_husky_run.png": {
+  "description": "husky dog. run. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_husky_maul.png": {
+  "description": "husky dog. maul. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_husky_flee.png": {
+  "description": "husky dog. flee. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bikethief_move.png": {
+  "description": "bike thief kid on a stolen bike. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bikethief_attack.png": {
+  "description": "bike thief kid on a stolen bike. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bikethief_hurt.png": {
+  "description": "bike thief kid on a stolen bike. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_bikethief_defeated.png": {
+  "description": "bike thief kid on a stolen bike. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bikethief_arrive.png": {
+  "description": "bike thief kid on a stolen bike. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bikethief_ride.png": {
+  "description": "bike thief kid on a stolen bike. ride. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bikethief_hop.png": {
+  "description": "bike thief kid on a stolen bike. hop. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bikethief_punch.png": {
+  "description": "bike thief kid on a stolen bike. punch. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_bikethief_bike.png": {
+  "description": "bike thief kid on a stolen bike. bike. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_popsinger_move.png": {
+  "description": "generic pop star with microphone. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_popsinger_attack.png": {
+  "description": "generic pop star with microphone. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_popsinger_hurt.png": {
+  "description": "generic pop star with microphone. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_popsinger_defeated.png": {
+  "description": "generic pop star with microphone. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_popsinger_arrive.png": {
+  "description": "generic pop star with microphone. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_popsinger_sing.png": {
+  "description": "generic pop star with microphone. sing. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_popsinger_blast.png": {
+  "description": "generic pop star with microphone. blast. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_engineer_move.png": {
+  "description": "software engineer with laptop. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_engineer_attack.png": {
+  "description": "software engineer with laptop. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_engineer_hurt.png": {
+  "description": "software engineer with laptop. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_engineer_defeated.png": {
+  "description": "software engineer with laptop. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_engineer_arrive.png": {
+  "description": "software engineer with laptop. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_engineer_hotfix.png": {
+  "description": "software engineer with laptop. hotfix. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_eaterpiece_move.png": {
+  "description": "glowing violet gear-chunk. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_eaterpiece_attack.png": {
+  "description": "glowing violet gear-chunk. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_eaterpiece_hurt.png": {
+  "description": "glowing violet gear-chunk. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_eaterpiece_defeated.png": {
+  "description": "glowing violet gear-chunk. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_eaterpiece_arrive.png": {
+  "description": "glowing violet gear-chunk. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_eaterpiece_break.png": {
+  "description": "glowing violet gear-chunk. break. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/bosses/boss_shogun_idle.png": {
+  "description": "Warlord Kane: martial-arts villain in red lacquered armor, black topknot. idle. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_shogun_move.png": {
+  "description": "Warlord Kane: martial-arts villain in red lacquered armor, black topknot. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_shogun_attack.png": {
+  "description": "Warlord Kane: martial-arts villain in red lacquered armor, black topknot. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_shogun_hurt.png": {
+  "description": "Warlord Kane: martial-arts villain in red lacquered armor, black topknot. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 2
+ },
+ "art/bosses/boss_shogun_defeated.png": {
+  "description": "Warlord Kane: martial-arts villain in red lacquered armor, black topknot. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_shogun_intro.png": {
+  "description": "Warlord Kane: martial-arts villain in red lacquered armor, black topknot. intro. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_shogun_punch_windup.png": {
+  "description": "Warlord Kane: martial-arts villain in red lacquered armor, black topknot. punch_windup. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_shogun_punch.png": {
+  "description": "Warlord Kane: martial-arts villain in red lacquered armor, black topknot. punch. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_brothersean_idle.png": {
+  "description": "Brother Sean: as in the design doc reference pictures. idle. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_brothersean_move.png": {
+  "description": "Brother Sean: as in the design doc reference pictures. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_brothersean_attack.png": {
+  "description": "Brother Sean: as in the design doc reference pictures. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_brothersean_hurt.png": {
+  "description": "Brother Sean: as in the design doc reference pictures. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 2
+ },
+ "art/bosses/boss_brothersean_defeated.png": {
+  "description": "Brother Sean: as in the design doc reference pictures. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_brothersean_intro.png": {
+  "description": "Brother Sean: as in the design doc reference pictures. intro. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_brothersean_command.png": {
+  "description": "Brother Sean: as in the design doc reference pictures. command. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_brothersean_grab_windup.png": {
+  "description": "Brother Sean: as in the design doc reference pictures. grab_windup. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_brothersean_slam.png": {
+  "description": "Brother Sean: as in the design doc reference pictures. slam. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosspigeon_idle.png": {
+  "description": "Giant boss pigeon. idle. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosspigeon_move.png": {
+  "description": "Giant boss pigeon. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosspigeon_attack.png": {
+  "description": "Giant boss pigeon. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosspigeon_hurt.png": {
+  "description": "Giant boss pigeon. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 2
+ },
+ "art/bosses/boss_bosspigeon_defeated.png": {
+  "description": "Giant boss pigeon. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosspigeon_intro.png": {
+  "description": "Giant boss pigeon. intro. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosspigeon_fly.png": {
+  "description": "Giant boss pigeon. fly. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosspigeon_land.png": {
+  "description": "Giant boss pigeon. land. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosspigeon_lift.png": {
+  "description": "Giant boss pigeon. lift. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosspigeon_drop.png": {
+  "description": "Giant boss pigeon. drop. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosspigeon_flap_off.png": {
+  "description": "Giant boss pigeon. flap_off. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosspigeon_slap_windup.png": {
+  "description": "Giant boss pigeon. slap_windup. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosspigeon_slap.png": {
+  "description": "Giant boss pigeon. slap. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosssean_idle.png": {
+  "description": "Boss Sean: generic white man in a dark suit, cosmic villain (no real likeness). idle. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosssean_move.png": {
+  "description": "Boss Sean: generic white man in a dark suit, cosmic villain (no real likeness). move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosssean_attack.png": {
+  "description": "Boss Sean: generic white man in a dark suit, cosmic villain (no real likeness). attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosssean_hurt.png": {
+  "description": "Boss Sean: generic white man in a dark suit, cosmic villain (no real likeness). hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 2
+ },
+ "art/bosses/boss_bosssean_defeated.png": {
+  "description": "Boss Sean: generic white man in a dark suit, cosmic villain (no real likeness). defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosssean_intro.png": {
+  "description": "Boss Sean: generic white man in a dark suit, cosmic villain (no real likeness). intro. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosssean_fired.png": {
+  "description": "Boss Sean: generic white man in a dark suit, cosmic villain (no real likeness). fired. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosssean_summon_dark.png": {
+  "description": "Boss Sean: generic white man in a dark suit, cosmic villain (no real likeness). summon_dark. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosssean_waste_time.png": {
+  "description": "Boss Sean: generic white man in a dark suit, cosmic villain (no real likeness). waste_time. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_bosssean_replace.png": {
+  "description": "Boss Sean: generic white man in a dark suit, cosmic villain (no real likeness). replace. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_worldeater_idle.png": {
+  "description": "The World Eater interior: violet machine maw. idle. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_worldeater_move.png": {
+  "description": "The World Eater interior: violet machine maw. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_worldeater_attack.png": {
+  "description": "The World Eater interior: violet machine maw. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_worldeater_hurt.png": {
+  "description": "The World Eater interior: violet machine maw. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 2
+ },
+ "art/bosses/boss_worldeater_defeated.png": {
+  "description": "The World Eater interior: violet machine maw. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_worldeater_intro.png": {
+  "description": "The World Eater interior: violet machine maw. intro. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_worldeater_hazard.png": {
+  "description": "The World Eater interior: violet machine maw. hazard. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_wizard_idle.png": {
+  "description": "Wizard Mordrel: gaunt wizard in black robes with silver stars. idle. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_wizard_move.png": {
+  "description": "Wizard Mordrel: gaunt wizard in black robes with silver stars. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_wizard_attack.png": {
+  "description": "Wizard Mordrel: gaunt wizard in black robes with silver stars. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_wizard_hurt.png": {
+  "description": "Wizard Mordrel: gaunt wizard in black robes with silver stars. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 2
+ },
+ "art/bosses/boss_wizard_defeated.png": {
+  "description": "Wizard Mordrel: gaunt wizard in black robes with silver stars. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_wizard_intro.png": {
+  "description": "Wizard Mordrel: gaunt wizard in black robes with silver stars. intro. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_wizard_zap.png": {
+  "description": "Wizard Mordrel: gaunt wizard in black robes with silver stars. zap. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_wizard_smoke.png": {
+  "description": "Wizard Mordrel: gaunt wizard in black robes with silver stars. smoke. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_wizard_potion_windup.png": {
+  "description": "Wizard Mordrel: gaunt wizard in black robes with silver stars. potion_windup. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_wizard_potion.png": {
+  "description": "Wizard Mordrel: gaunt wizard in black robes with silver stars. potion. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_hexking_idle.png": {
+  "description": "Vexmoor the Hex King: tall warlock, purple robes, ram-horned helmet, green staff. idle. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_hexking_move.png": {
+  "description": "Vexmoor the Hex King: tall warlock, purple robes, ram-horned helmet, green staff. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_hexking_attack.png": {
+  "description": "Vexmoor the Hex King: tall warlock, purple robes, ram-horned helmet, green staff. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_hexking_hurt.png": {
+  "description": "Vexmoor the Hex King: tall warlock, purple robes, ram-horned helmet, green staff. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 2
+ },
+ "art/bosses/boss_hexking_defeated.png": {
+  "description": "Vexmoor the Hex King: tall warlock, purple robes, ram-horned helmet, green staff. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_hexking_intro.png": {
+  "description": "Vexmoor the Hex King: tall warlock, purple robes, ram-horned helmet, green staff. intro. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_hexking_summon.png": {
+  "description": "Vexmoor the Hex King: tall warlock, purple robes, ram-horned helmet, green staff. summon. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_hexking_bolt_charge.png": {
+  "description": "Vexmoor the Hex King: tall warlock, purple robes, ram-horned helmet, green staff. bolt_charge. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_hexking_bolt.png": {
+  "description": "Vexmoor the Hex King: tall warlock, purple robes, ram-horned helmet, green staff. bolt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_overseer_idle.png": {
+  "description": "Overseer 2099: chrome-armored future hunter, claw gauntlets. idle. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_overseer_move.png": {
+  "description": "Overseer 2099: chrome-armored future hunter, claw gauntlets. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_overseer_attack.png": {
+  "description": "Overseer 2099: chrome-armored future hunter, claw gauntlets. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_overseer_hurt.png": {
+  "description": "Overseer 2099: chrome-armored future hunter, claw gauntlets. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 2
+ },
+ "art/bosses/boss_overseer_defeated.png": {
+  "description": "Overseer 2099: chrome-armored future hunter, claw gauntlets. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_overseer_intro.png": {
+  "description": "Overseer 2099: chrome-armored future hunter, claw gauntlets. intro. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_overseer_leap.png": {
+  "description": "Overseer 2099: chrome-armored future hunter, claw gauntlets. leap. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_overseer_cage.png": {
+  "description": "Overseer 2099: chrome-armored future hunter, claw gauntlets. cage. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_overseer_swing.png": {
+  "description": "Overseer 2099: chrome-armored future hunter, claw gauntlets. swing. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_splat_idle.png": {
+  "description": "Splat Titan: orange gel giant. idle. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_splat_move.png": {
+  "description": "Splat Titan: orange gel giant. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_splat_attack.png": {
+  "description": "Splat Titan: orange gel giant. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_splat_hurt.png": {
+  "description": "Splat Titan: orange gel giant. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 2
+ },
+ "art/bosses/boss_splat_defeated.png": {
+  "description": "Splat Titan: orange gel giant. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_splat_intro.png": {
+  "description": "Splat Titan: orange gel giant. intro. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_splat_split.png": {
+  "description": "Splat Titan: orange gel giant. split. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_splat_piece.png": {
+  "description": "Splat Titan: orange gel giant. piece. Side view, facing right.",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/bosses/boss_splat_reform.png": {
+  "description": "Splat Titan: orange gel giant. reform. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/bosses/boss_splat_drop.png": {
+  "description": "Splat Titan: orange gel giant. drop. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/effects/fx_hit_superlight.png": {
+  "description": "small hit spark",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_hit_light.png": {
+  "description": "hit spark",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_hit_medium.png": {
+  "description": "big hit spark",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_hit_heavy.png": {
+  "description": "huge hit spark",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_hit_bonus.png": {
+  "description": "bonus-hit flash",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_stun.png": {
+  "description": "stun stars",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_ko.png": {
+  "description": "knocked-out marker",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_windup.png": {
+  "description": "wind-up warning flash",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_goo.png": {
+  "description": "goo glob",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_goo_pin.png": {
+  "description": "goo pinning a hero",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_cage.png": {
+  "description": "energy cage",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_puff.png": {
+  "description": "transformation puff",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_bullet.png": {
+  "description": "bullet",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_cannon.png": {
+  "description": "cannon blast",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_bomb.png": {
+  "description": "falling bomb",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_explosion.png": {
+  "description": "explosion",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_bubble.png": {
+  "description": "bubble shot",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_ring.png": {
+  "description": "Zorbo's ring-saber arc",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_bolt.png": {
+  "description": "Hex King's bolt",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_ringfire.png": {
+  "description": "Grimvald's ring of fire",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_heartbeat.png": {
+  "description": "heartbeat tick",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_shout.png": {
+  "description": "shout-out burst",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_rings.png": {
+  "description": "sound rings",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_glitch.png": {
+  "description": "red glitch tint",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_drag.png": {
+  "description": "repair slowdown icon",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_blaster.png": {
+  "description": "blaster bolt",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_arrow.png": {
+  "description": "explosive arrow",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_flyby_jet.png": {
+  "description": "white-and-orange fighter jet flyby (wide)",
+  "frameW": 128,
+  "frameH": 48,
+  "frames": 4
+ },
+ "art/effects/fx_sound.png": {
+  "description": "sound blast wave",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_potion.png": {
+  "description": "thrown potion",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_smoke.png": {
+  "description": "teleport smoke",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_sparkle.png": {
+  "description": "collect sparkle",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_hotfix.png": {
+  "description": "hotfix packet",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_flame.png": {
+  "description": "flame trail",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/runner/car_intact.png": {
+  "description": "Chrono Coupe: teal wedge coupe, chrome roof fins, glowing blue vents (side view)",
+  "frameW": 128,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/runner/car_damaged.png": {
+  "description": "Chrono Coupe damaged",
+  "frameW": 128,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/runner/car_heavy.png": {
+  "description": "Chrono Coupe heavily damaged, smoking",
+  "frameW": 128,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/runner/car_explode.png": {
+  "description": "Chrono Coupe explosion",
+  "frameW": 128,
+  "frameH": 64,
+  "frames": 8
+ },
+ "art/runner/car_repaired.png": {
+  "description": "Chrono Coupe repaired: lights flashing",
+  "frameW": 128,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/runner/car_drive.png": {
+  "description": "Chrono Coupe from behind, driving (runner view)",
+  "frameW": 96,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/runner/car_wrecked.png": {
+  "description": "Chrono Coupe from behind, wrecked",
+  "frameW": 96,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/runner/pickup_cart.png": {
+  "description": "video game cartridge pickup",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/runner/pickup_vhs.png": {
+  "description": "VHS tape pickup",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/runner/sentry.png": {
+  "description": "chrome robot sentry blocking a lane (front view)",
+  "frameW": 64,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/runner/portal.png": {
+  "description": "time portal in a side lane",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/runner/parked.png": {
+  "description": "parked twin Chrono Coupe with door open and a friendly mechanic waving",
+  "frameW": 96,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/runner/road.png": {
+  "description": "three-lane time tunnel road texture",
+  "frameW": 256,
+  "frameH": 256,
+  "frames": 1
+ },
+ "art/runner/speedlines.png": {
+  "description": "speed lines",
+  "frameW": 128,
+  "frameH": 128,
+  "frames": 4
+ },
+ "art/runner/whiteout.png": {
+  "description": "white-out glow",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/runner/crash.png": {
+  "description": "crash burst",
+  "frameW": 96,
+  "frameH": 96,
+  "frames": 6
+ },
+ "art/debris/debris_desert_rv.png": {
+  "description": "Runner obstacle: RV (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_desert_flask.png": {
+  "description": "Runner obstacle: Lab flask (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_carrier_helmet.png": {
+  "description": "Runner obstacle: Pilot helmet (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_carrier_jet.png": {
+  "description": "Runner obstacle: Fighter jet (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_forest_knife.png": {
+  "description": "Runner obstacle: Hunting knife (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_forest_boonie.png": {
+  "description": "Runner obstacle: Boonie hat (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_harlem_strawhat.png": {
+  "description": "Runner obstacle: Straw hat (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_harlem_fortune.png": {
+  "description": "Runner obstacle: Fortune cookie (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_neocity_portal.png": {
+  "description": "Runner obstacle: Hex portal (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_neocity_goo.png": {
+  "description": "Runner obstacle: Goo splat (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_office_cubicle.png": {
+  "description": "Runner obstacle: Cubicle (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_office_dumpster.png": {
+  "description": "Runner obstacle: Dumpster (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_djayz_turntable.png": {
+  "description": "Runner obstacle: Turntable (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_djayz_headphones.png": {
+  "description": "Runner obstacle: DJ headphones (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_jersey_devilstatue.png": {
+  "description": "Runner obstacle: Winged devil statue (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_jersey_husky.png": {
+  "description": "Runner obstacle: Husky (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_jls_ferry.png": {
+  "description": "Runner obstacle: Ferry boat (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_jls_cobblestone.png": {
+  "description": "Runner obstacle: Cobblestone (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_gearhold_robotarm.png": {
+  "description": "Runner obstacle: Giant robot arm (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_gearhold_energycube.png": {
+  "description": "Runner obstacle: Energy cube (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_worldeater_moon.png": {
+  "description": "Runner obstacle: Half-eaten moon (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_worldeater_jaw.png": {
+  "description": "Runner obstacle: Giant metal jaw (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_hexmoor_sword.png": {
+  "description": "Runner obstacle: Glowing broadsword (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_hexmoor_castle.png": {
+  "description": "Runner obstacle: Horned castle (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_valewick_oldpc.png": {
+  "description": "Runner obstacle: Old beige PC (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_valewick_cookie.png": {
+  "description": "Runner obstacle: Glowing cookie (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_factory_console.png": {
+  "description": "Runner obstacle: Retro console (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_factory_armblaster.png": {
+  "description": "Runner obstacle: Arm blaster (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_maze_cab_maze.png": {
+  "description": "Runner obstacle: Maze cabinet (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_maze_cherries.png": {
+  "description": "Runner obstacle: Cherries (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_girders_cab_girders.png": {
+  "description": "Runner obstacle: Girder cabinet (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_girders_girder.png": {
+  "description": "Runner obstacle: Girder (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_starfield_cab_starfield.png": {
+  "description": "Runner obstacle: Starfield cabinet (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_starfield_ship.png": {
+  "description": "Runner obstacle: Fighter ship (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/backgrounds/bg_desert.png": {
+  "description": "Background: Albuquerque desert. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_desert.png": {
+  "description": "Title card: \"Albuquerque, New Mexico, 2008\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_carrier.png": {
+  "description": "Background: Aircraft carrier deck. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_carrier.png": {
+  "description": "Title card: \"Aircraft carrier, Pacific, 1986\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_forest.png": {
+  "description": "Background: Pine forest. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_forest.png": {
+  "description": "Title card: \"Cascade forest, Washington, 1982\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_harlem.png": {
+  "description": "Background: Harlem rooftops. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_harlem.png": {
+  "description": "Title card: \"Harlem, 1985\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_neocity.png": {
+  "description": "Background: Neo City 2099. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_neocity.png": {
+  "description": "Title card: \"Neo City, 2099\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_office.png": {
+  "description": "Background: Drab office. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_office.png": {
+  "description": "Title card: \"Scranton, Pennsylvania, 2005\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_djayz.png": {
+  "description": "Background: D-JAYZ app. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_djayz.png": {
+  "description": "Title card: \"D-JAYZ, 2006\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_jersey.png": {
+  "description": "Background: South Jersey. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_jersey.png": {
+  "description": "Title card: \"South Jersey, 1980s\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_jls.png": {
+  "description": "Background: Jack London Square. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_jls.png": {
+  "description": "Title card: \"Jack London Square, Oakland, 2024\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_amazon.png": {
+  "description": "Background: Amazon offices. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_amazon.png": {
+  "description": "Title card: \"Amazon offices, San Francisco, 2025\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_gearhold.png": {
+  "description": "Background: Planet Gearhold. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_gearhold.png": {
+  "description": "Title card: \"Gearhold, 2005\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_worldeater.png": {
+  "description": "Background: Inside the World Eater. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_worldeater.png": {
+  "description": "Title card: \"The World Eater, 2005\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_hexmoor.png": {
+  "description": "Background: Hexmoor realm. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_hexmoor.png": {
+  "description": "Title card: \"Hexmoor, 1983\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_valewick.png": {
+  "description": "Background: Kingdom of Valewick. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_valewick.png": {
+  "description": "Title card: \"Valewick, 1990\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_factory.png": {
+  "description": "Background: Robot factory. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_factory.png": {
+  "description": "Title card: \"Robot Factory, 1988\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_maze.png": {
+  "description": "Background: Maze arcade. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_maze.png": {
+  "description": "Title card: \"Maze Arcade, 1980\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_girders.png": {
+  "description": "Background: Girder yard arcade. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_girders.png": {
+  "description": "Title card: \"Girder Yard, 1981\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_starfield.png": {
+  "description": "Background: Starfield arcade. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_starfield.png": {
+  "description": "Title card: \"Starfield, 1981\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/ui/ui_title.png": {
+  "description": "Title screen art: Back to the Culture logo over the Chrono Coupe",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/ui/ui_btn_attack.png": {
+  "description": "attack button",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/ui/ui_btn_jump.png": {
+  "description": "jump button",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/ui/ui_btn_swap.png": {
+  "description": "swap button",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/ui/ui_joystick_base.png": {
+  "description": "joystick base",
+  "frameW": 96,
+  "frameH": 96,
+  "frames": 1
+ },
+ "art/ui/ui_joystick_knob.png": {
+  "description": "joystick knob",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/ui/ui_bar_frame.png": {
+  "description": "condition bar frame",
+  "frameW": 160,
+  "frameH": 16,
+  "frames": 1
+ },
+ "art/ui/ui_star.png": {
+  "description": "difficulty star",
+  "frameW": 16,
+  "frameH": 16,
+  "frames": 1
+ },
+ "art/ui/ui_bubble.png": {
+  "description": "speech bubble 9-slice",
+  "frameW": 48,
+  "frameH": 48,
+  "frames": 1
+ },
+ "art/ui/ui_opening.png": {
+  "description": "opening scene art",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/ui/ui_ending.png": {
+  "description": "ending scene art",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ }
+}
