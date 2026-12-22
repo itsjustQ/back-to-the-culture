@@ -190,5 +190,89 @@
     "frameW": 128,
     "frameH": 48,
     "status": "done"
+  },
+  "art/heroes/hero_commando_bow.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_dark.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_gun.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_helikill.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_idle.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_jump_down.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_jump_up.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_ko.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_pinned.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_portrait.png": {
+    "frames": 1,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_recover.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_silhouette.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_swapout.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_commando_walk.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
   }
 }

@@ -1,7 +1,7 @@
 # Art progress
 
-Current batch: 3 (Ace Calloway)
-Current asset: starting Ace
+Current batch: 5 (Chrono Coupe)
+Current asset: car_intact etc.
 
 ## Done
 - Batch 1: hero_hauler_idle, hero_hauler_walk
@@ -15,3 +15,6 @@ Current asset: starting Ace
 ## Notes
 - Hauler chat: https://chatgpt.com/c/6b2aca7f-1540-83e9-85b1-643ecadc6284
 - Tools: art_tools/sheet.py (job json, multi-row), record.py, derive.py (silhouette/dark), preview.py
+- Batch 3: all 13 hero_ace_* + effects/fx_flyby_jet.png (afterburner baked into jet frames)
+- Batch 4: all 14 hero_commando_*
+- Images generated through batch 4: 13

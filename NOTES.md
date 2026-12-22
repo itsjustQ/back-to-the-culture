@@ -11,7 +11,7 @@
 - All numbers live in js/data.js (tiers, health, modes, waves, runner, unlocks, boss health, heroes, enemies, worlds, debris, text).
 - Dad's folder swat CAN kill (type-bonus section says a pigeon dies to one swat); survivors flee for 3 s and come back.
 - D-JAYZ had no cast in the design doc: it uses the pop singer (common) and cup robot. Change `worlds.djayz.cast` to taste.
-- Guests: any enemy whose guest types include the world type may guest, even if its home world is still locked (design: "in Donkey Kong you could still see a ghost"). Followers appear as guests (1 in 5 rule) in any non-closed world while their hero is in the squad.
+- Guests: any enemy whose guest types include the world type may guest, even if its home world is still locked (the design doc gives a guest-in-an-arcade-world example). Followers appear as guests (1 in 5 rule) in any non-closed world while their hero is in the squad.
 - Hex King's bolt, the pop singer blast, the hotfix and World Eater hazards are "blast" projectiles: a hero in the way blocks them with no knockout. Cannon, bomb and bubble knock out any hero; bullets follow the 1/3/immune rule.
 - Rivet's heavy melee "when enemies get super close" knocks out the hero (heroes have no health).
 - Grimvald: stays a wizard (zaps) while your active hero is not an animal or is a cat; while you are tiger/rabbit/mongoose he takes the form set by his health (winged >60%, cobra 20-60%). Below 20% he vanishes for 10 s and returns at 60 hp as the dragon for good, saying "Did you miss me?". The wizard form has no car attack.
