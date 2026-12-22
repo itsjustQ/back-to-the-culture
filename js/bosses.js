@@ -5,7 +5,7 @@ window.Bosses = (function () {
   const R = Math.random;
   const X = {};
   function approach(e, tx, dt, sp) {
-    const dx = tx - e.x; if (Math.abs(dx) < 2) { e.anim = 'idle'; return true; }
+    sp *= (window.Battle.walkMult || 1); const dx = tx - e.x; if (Math.abs(dx) < 2) { e.anim = 'idle'; return true; }
     e.face = dx > 0 ? 1 : -1; e.anim = 'move'; e.x += Math.sign(dx) * Math.min(Math.abs(dx), sp * dt); return Math.abs(tx - e.x) < 2;
   }
   function between(e, h) { const b = B(); return (h.x - e.x) * (b.car.x - h.x) > 0 && Math.abs(h.y - b.gy) < 90; }

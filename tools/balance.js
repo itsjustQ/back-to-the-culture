@@ -12,9 +12,14 @@ for (let r = 0; r < +runs; r++) {
   Battle.start(P, w, { squad: sq.split(',') });
   let t = 0;
   while (t < 300 && !Battle.result) {
-    const h = Battle.hero(), n = Battle.nearest(h.x, h.y - 30, 9999);
+    const h = Battle.hero(), n = Battle.nearest(Battle.car.x, Battle.gy - 30, 9999, { filter: e => !e.air || h.id === 'voltrunner' }) || Battle.nearest(h.x, h.y - 30, 9999);
     Input.moveX = n && Math.abs(n.x - h.x) > 40 ? Math.sign(n.x - h.x) : 0;
-    Input.btn.attack.pressed = Math.random() < 0.3; Input.btn.attack.down = true; Input.btn.swap.pressed = h.ko || Math.random() < 0.004; Input.btn.jump.pressed = !!(n && n.air && Math.random() < 0.05);
+    Input.btn.attack.pressed = Math.random() < 0.3; Input.btn.attack.down = true; const sq = Battle.squad, al = Battle.alive().filter(e => Battle.onScreen(e)), air = al.some(e => e.air);
+    let want = sq.find(x => x.id !== 'ace') || sq[0];
+    const ace = sq.find(x => x.id === 'ace'); if (ace && ace.cd <= 0 && (al.length >= 4 || al.some(e => e.id === 'jet' || e.id === 'policecar'))) want = ace;
+    const cm = sq.find(x => x.id === 'commando'); if (want !== ace && cm && (air || al.some(e => e.id === 'heli'))) want = cm;
+    if (want.ko) want = sq.find(x => !x.ko && x.id !== 'ace') || want;
+    Input.btn.swap.pressed = Battle.swapT <= 0 && (h.ko || h !== want) && !(h.id === 'ace' && h.busy > 0); Input.btn.jump.pressed = !!(n && n.air && Math.random() < 0.05);
     Battle.update(1 / 60); t += 1 / 60;
   }
   if (Battle.result === 'win') wins++; tsum += t;

@@ -4,7 +4,7 @@ window.Enemies = (function () {
   const B = () => window.Battle;
   const E = {};
   function approach(e, tx, dt, sp) {
-    const dx = tx - e.x; sp = sp != null ? sp : e.def.speed;
+    const dx = tx - e.x; sp = (sp != null ? sp : e.def.speed) * (window.Battle.walkMult || 1);
     if (Math.abs(dx) < 2) { e.anim = 'idle'; return true; }
     e.face = dx > 0 ? 1 : -1; e.anim = 'move';
     e.x += Math.sign(dx) * Math.min(Math.abs(dx), sp * dt);
@@ -117,18 +117,18 @@ window.Enemies = (function () {
   };
   // ---- fighter jet: fast pass that drops a bomb over the Coupe ----
   E.bomber = {
-    init(e) { e.noBlock = true; e.st.dir = e.x < B().car.x ? 1 : -1; },
+    init(e) { e.noBlock = true; e.st.dir = e.x < B().car.x ? 1 : -1; e.st.wait = B().enemies.filter(o => o.id === e.id && !o.dead).length * 1.8; },
     update(e, dt) {
       if (pre(e, dt)) return;
       const b = B(), d = e.def;
       if (e.st.wait > 0) { e.st.wait -= dt; return; }
-      e.face = e.st.dir; e.x += e.st.dir * d.speed * dt; e.y = b.gy - d.alt;
+      e.face = e.st.dir; e.x += e.st.dir * d.speed * (b.walkMult || 1) * dt; e.y = b.gy - d.alt;
       const lead = 60; // drop a little before the car so the bomb lands on it
       if (!e.st.dropped && Math.abs(e.x + e.st.dir * lead - b.car.x) < 12) {
         e.st.dropped = true; e.anim = 'bombpass';
         b.addProj({ x: e.x, y: e.y, vx: e.st.dir * 90, vy: 40, gravity: 300, kind: 'bomb', tier: d.tier, src: e, half: e.half, r: 6, life: 6 });
       }
-      if (e.x < -120 || e.x > b.W + 120) { e.st.dir *= -1; e.st.dropped = false; e.st.wait = 2.5; }
+      if (e.x < -120 || e.x > b.W + 120) { e.st.dir *= -1; e.st.dropped = false; e.st.wait = d.passWait || 2.5; }
     }
   };
   // ---- Skyshriek: fast strafing passes with a machine gun ----
@@ -138,7 +138,7 @@ window.Enemies = (function () {
       if (pre(e, dt)) return;
       const b = B(), d = e.def;
       if (e.st.wait > 0) { e.st.wait -= dt; return; }
-      e.face = e.st.dir; e.x += e.st.dir * d.speed * dt; e.y = b.gy - d.alt;
+      e.face = e.st.dir; e.x += e.st.dir * d.speed * (b.walkMult || 1) * dt; e.y = b.gy - d.alt;
       if (Math.abs(e.x - b.car.x) < 200 && Math.sign(b.car.x - e.x) === e.st.dir) { e.at -= dt; if (e.at <= 0) { e.at = d.rate; b.enemyShot(e, d.proj, d.tier, { speed: 380 }); } }
       if (e.x < -120 || e.x > b.W + 120) { e.st.dir *= -1; e.st.wait = 2; }
     }

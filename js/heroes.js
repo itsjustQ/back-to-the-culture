@@ -49,7 +49,7 @@ window.Heroes = (function () {
           dr.hit.add(e); B.hitEnemy(e, d.spinTier, { h });
           if (e.def.stunnable && !h.isEcho) { e.stun = D.stunTyrant; e.windup = 0; }
         }
-        if (dr.dist >= d.spinRange || h.x <= 10 || h.x >= B.W - 10) dr.phase = 2;
+        if (dr.dist >= d.spinRange || h.x <= 10 || h.x >= B.W - 10) { dr.phase = 2; h.anim = 'truck'; h.animT = 0; h.face = -dr.dir; }
       } else if (dr.phase === 2) {
         const dir = Math.sign(dr.x0 - h.x);
         h.x += dir * sp * dt;

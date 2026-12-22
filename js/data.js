@@ -6,9 +6,9 @@ window.DATA = {
   tierOrder: ['superlight', 'light', 'medium', 'heavy'],
   hpTiers: { 1: 9, 2: 18, 3: 30, 4: 60, 5: 120 },
   modes: {
-    easy:   { name: 'Easy',   carMult: 0.5,  stars: [0, 4], runnerStart: 260 },
-    medium: { name: 'Medium', carMult: 0.75, stars: [2, 5], runnerStart: 320 },
-    hard:   { name: 'Hard',   carMult: 1.0,  stars: [3, 6], runnerStart: 380 }
+    easy:   { name: 'Easy',   carMult: 0.5,  stars: [0, 4], runnerStart: 260, firstWave: 12, walkMult: 0.6, gapAdd: 3, sizeMult: 1 },
+    medium: { name: 'Medium', carMult: 0.75, stars: [2, 5], runnerStart: 320, firstWave: 12, walkMult: 0.6, gapAdd: 5, sizeMult: 0.6 },
+    hard:   { name: 'Hard',   carMult: 1.0,  stars: [3, 6], runnerStart: 380, firstWave: 10, walkMult: 0.85, gapAdd: 2, sizeMult: 0.85 }
   },
   meterFullAt: 355,          // lifetime total where the star meter reaches the mode ceiling
   nudge: 0.5,                // +/- random nudge per round
@@ -39,7 +39,9 @@ window.DATA = {
     cost: { swarm: 1, squad: 2, elite: 5, mini: 10 },
     baseGapAt0: 10, baseGapZeroAtStars: 6, perCost: 0.5,
     guestChance: 0.2,        // 1 in 5 enemies may be a guest
-    firstWaveDelay: 8,       // seconds before the first wave (car starts at 10%)
+    // to-tune generosity knobs (mode.firstWave = seconds before the first wave, mode.walkMult = enemy movement speed)
+    firstWaveGroups: ['swarm', 'squad'], // no elite or mini boss in a round's first wave
+    bigRampTime: 30,         // elite and mini boss odds ramp from 0 to full over the first 30 s of a round
     bossDelay: 8,            // seconds before a boss enters
     maxOnField: 40           // safety cap for phones
   },
@@ -96,12 +98,12 @@ window.DATA = {
   // beh: behavior in js/enemies.js. proj: bullet|cannon|bomb|goo|bubble|blast|hotfix.
   // home: home world. guest: world types it may guest in. follows: hero id (appears in any open world while that hero is in the squad).
   enemies: {
-    gangster:   { name: 'Gangster', kinds: ['human'], hp: 3, weight: 2, group: 'squad', home: 'desert', guest: ['street'], beh: 'shooter', tier: 'light', proj: 'bullet', range: 200, rate: 2.6, speed: 55, color: '#555' },
-    policecar:  { name: 'Police Car', kinds: ['human', 'robot'], hp: 4, weight: 4, group: 'elite', home: 'desert', guest: ['street'], beh: 'rammer', tier: 'heavy', speed: 90, w: 90, h: 34, color: '#223' },
-    deputy:     { name: 'Deputy', kinds: ['human'], hp: 3, weight: 2, group: 'squad', home: 'forest', guest: ['military'], follows: 'commando', beh: 'shooter', tier: 'light', proj: 'bullet', range: 210, rate: 2.6, speed: 55, color: '#6b5a2a' },
-    soldier:    { name: 'Guard Soldier', kinds: ['human'], hp: 4, weight: 3, group: 'squad', home: 'forest', guest: ['military'], follows: 'commando', beh: 'shooter', tier: 'superlight', proj: 'bullet', range: 240, rate: 0.35, burst: 6, burstRest: 1.6, speed: 45, color: '#4a5a32' },
-    heli:       { name: 'Helicopter', kinds: ['human', 'robot'], hp: 4, weight: 4, group: 'elite', home: 'forest', guest: ['military'], follows: 'commando', beh: 'heli', tier: 'light', proj: 'bullet', range: 230, rate: 0.35, burst: 6, burstRest: 1.6, alt: 175, speed: 80, w: 84, h: 40, color: '#3c4a3c' },
-    jet:        { name: 'Fighter Jet', kinds: ['human', 'robot'], hp: 3, weight: 4, group: 'elite', home: 'carrier', guest: ['military'], beh: 'bomber', tier: 'heavy', proj: 'bomb', alt: 210, speed: 300, w: 80, h: 26, color: '#778' },
+    gangster:   { name: 'Gangster', kinds: ['human'], hp: 3, weight: 2, group: 'squad', home: 'desert', guest: ['street'], beh: 'shooter', tier: 'light', proj: 'bullet', range: 200, rate: 3.2, speed: 55, color: '#555' },
+    policecar:  { name: 'Police Car', kinds: ['human', 'robot'], hp: 4, weight: 4, group: 'elite', home: 'desert', guest: ['street'], beh: 'rammer', tier: 'heavy', speed: 65, w: 90, h: 34, color: '#223' },
+    deputy:     { name: 'Deputy', kinds: ['human'], hp: 3, weight: 2, group: 'squad', home: 'forest', guest: ['military'], follows: 'commando', beh: 'shooter', tier: 'light', proj: 'bullet', range: 210, rate: 3.2, speed: 55, color: '#6b5a2a' },
+    soldier:    { name: 'Guard Soldier', kinds: ['human'], hp: 4, weight: 3, group: 'squad', home: 'forest', guest: ['military'], follows: 'commando', beh: 'shooter', tier: 'superlight', proj: 'bullet', range: 240, rate: 0.35, burst: 4, burstRest: 5, speed: 45, color: '#4a5a32' },
+    heli:       { name: 'Helicopter', kinds: ['human', 'robot'], hp: 4, weight: 4, group: 'elite', home: 'forest', guest: ['military'], follows: 'commando', beh: 'heli', tier: 'light', proj: 'bullet', range: 230, rate: 0.35, burst: 4, burstRest: 3.6, alt: 175, speed: 80, w: 84, h: 40, color: '#3c4a3c' },
+    jet:        { name: 'Fighter Jet', kinds: ['human', 'robot'], hp: 3, weight: 4, group: 'elite', home: 'carrier', guest: ['military'], beh: 'bomber', tier: 'heavy', proj: 'bomb', alt: 210, speed: 300, passWait: 7, w: 80, h: 26, color: '#778' },
     dale:       { name: 'Dale from Sales', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'office', guest: ['street'], follows: 'mike', beh: 'melee', tier: 'medium', reach: 40, rate: 1.4, speed: 120, immuneTo: ['mike'], hops: true, color: '#c9a227' },
     jen:        { name: 'Jen from Reception', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'office', guest: ['street'], follows: 'mike', beh: 'melee', tier: 'light', rate: 1.2, speed: 130, color: '#a0708a' },
     kane_fighter: { name: 'Kane Fighter', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'harlem', guest: ['street'], follows: 'glowfist', beh: 'melee', tier: 'medium', rate: 1.5, speed: 105, color: '#222' },

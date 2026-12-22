@@ -14,7 +14,7 @@ window.Screens = (function () {
     return hit;
   }
   S.btn = btn; S.txt = txt;
-  function go(name, arg) { G.scene = name; G.sceneT = 0; t = 0; Input.reset(); if (S[name] && S[name].enter) S[name].enter(arg); }
+  function go(name, arg) { G.scene = name; G.sceneT = 0; t = 0; S.wall0 = performance.now(); Input.reset(); if (S[name] && S[name].enter) S[name].enter(arg); }
   S.go = go;
   function bg(ctx) { const g = ctx.createLinearGradient(0, 0, 0, G.H); g.addColorStop(0, '#120828'); g.addColorStop(1, '#2a0f3a'); ctx.fillStyle = g; ctx.fillRect(0, 0, G.W, G.H); }
   function persist() { Save.saveCurrent(G.P); }
@@ -79,7 +79,10 @@ window.Screens = (function () {
       const a = S.scene.a; S.scene.ct += dt; Input.mode = 'menu';
       if (!Assets.drawFull(ctx, a.art || 'ui_opening', G.W, G.H, 0.5)) bg(ctx);
       for (let i = 0; i <= S.scene.i && i < a.lines.length; i++) txt(ctx, a.lines[i], G.W / 2, 60 + i * 26, i === S.scene.i ? 13 : 11, i === S.scene.i ? '#fff' : '#999');
-      txt(ctx, 'tap to continue', G.W / 2, G.H - 14, 9, '#777');
+      txt(ctx, 'tap for the next line', G.W / 2, G.H - 14, 9, '#777');
+      const shown = (performance.now() - S.wall0) / 1000 > 0.6;
+      if (shown && btn(ctx, G.W - 80, 8, 70, 24, 'SKIP \u25b6\u25b6')) { a.next(); return; }
+      if (shown && Input.keyPressed.Escape) { a.next(); return; }
       if (Input.taps.length || Input.btn.attack.pressed || Input.keyPressed.Enter || Input.keyPressed.Space) {
         S.scene.i++; if (S.scene.i >= a.lines.length) a.next();
       }
@@ -147,7 +150,8 @@ window.Screens = (function () {
         txt(ctx, year, G.W / 2, G.H / 2 + 24, 16, '#ffd23f');
         ctx.globalAlpha = 1;
       }
-      if (t > 2.6 || (t > 0.4 && (Input.taps.length || Input.keyPressed.Enter))) S.startBattle();
+      const wall = (performance.now() - S.wall0) / 1000;
+      if (wall > 2.5 || t > 2.5 || (wall > 0.3 && (Input.taps.length || Input.keyPressed.Enter || Input.btn.attack.pressed))) S.startBattle();
     }
   };
   S.startBattle = function () {

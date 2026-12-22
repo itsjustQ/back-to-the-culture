@@ -27,7 +27,7 @@ window.Battle = (function () {
     B.stars = Math.max(0, B.trueMeter + rnd(-D.nudge, D.nudge));
     B.label = B.stars + (B.wd.labelAdj || 0) + (B.wd.boss ? 0.5 : 0);
     B.buildPool();
-    B.waveT = D.waves.firstWaveDelay; B.waveN = 0;
+    B.waveT = B.mode.firstWave != null ? B.mode.firstWave : 8; B.walkMult = B.mode.walkMult || 1; B.waveN = 0;
     B.bossWorld = !!B.wd.boss; B.boss = null; B.bossDown = false;
     if (B.bossWorld) B.bossSpawnT = D.waves.bossDelay;
     FX.clear(); B.active = true;
@@ -62,10 +62,13 @@ window.Battle = (function () {
   };
   function rollGroup() {
     const odds = D.waves.odds, P = B.pool; let tot = 0; const c = [];
-    for (const g in odds) if (P.home[g].length || P.guest[g].length) { c.push(g); tot += odds[g]; }
+    const ramp = Math.min(1, B.t / (D.waves.bigRampTime || 1));
+    const w = {}; for (const g in odds) w[g] = (g === 'elite' || g === 'mini') ? odds[g] * ramp : odds[g];
+    if (B.waveN === 0) for (const g in w) if (!D.waves.firstWaveGroups.includes(g)) w[g] = 0;
+    for (const g in w) if (w[g] > 0 && (P.home[g].length || P.guest[g].length)) { c.push(g); tot += w[g]; }
     if (!c.length) return null;
     let r = Math.random() * tot;
-    for (const g of c) { r -= odds[g]; if (r <= 0) return g; }
+    for (const g of c) { r -= w[g]; if (r <= 0) return g; }
     return c[c.length - 1];
   }
   function pickFrom(g) {
@@ -76,7 +79,7 @@ window.Battle = (function () {
   B.spawnWave = function () {
     const halves = B.wd.summoner ? 1 : 2, wv = D.waves, s = B.stars;
     const hs = [];
-    for (let i = 0; i < halves; i++) { const g = rollGroup(); if (g) hs.push({ g, size: wv.halfBase[g] + wv.halfGrowth[g] * s }); }
+    for (let i = 0; i < halves; i++) { const g = rollGroup(); if (g) hs.push({ g, size: (wv.halfBase[g] + wv.halfGrowth[g] * s) * (g === 'mini' ? 1 : (B.mode.sizeMult || 1)) }); }
     // mini boss halves are summed then rounded down
     let miniSum = 0; for (const h of hs) if (h.g === 'mini') miniSum += h.size;
     let miniDone = false;
@@ -105,7 +108,7 @@ window.Battle = (function () {
     }
     if (B.wd.summoner) cost *= 2;
     const gap = Math.max(0, wv.baseGapAt0 * (1 - s / wv.baseGapZeroAtStars));
-    B.waveT = gap + wv.perCost * cost + (list.length ? 0 : 3);
+    B.waveT = gap + wv.perCost * cost + (B.mode.gapAdd || 0) + (list.length ? 0 : 3);
     B.waveN++;
   };
   // ---------------- enemies ----------------
@@ -500,6 +503,7 @@ window.Battle = (function () {
       if (h.id === 'djbooboo' && B.djLocked() && !h.isEcho) anim = 'flash';
       if (h.id === 'vox' && B.voxLocked && !h.isEcho) anim = 'locked';
       if (h.pin > 0) anim = 'pinned';
+      if (h.id === 'ace' && h.cd <= 0 && anim === 'idle' && Assets.has('hero_ace_ready')) anim = 'ready';
       key = (h.dark ? 'hero_' + h.id + '_dark' : 'hero_' + h.id + '_' + anim);
       if (!Assets.has(key)) key = 'hero_' + h.id + '_idle';
     }

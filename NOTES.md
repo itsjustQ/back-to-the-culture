@@ -9,7 +9,6 @@
 
 ## Rule choices (design doc ambiguous or silent)
 - All numbers live in js/data.js (tiers, health, modes, waves, runner, unlocks, boss health, heroes, enemies, worlds, debris, text).
-- First wave waits 8 s and bosses enter after 8 s (data: waves.firstWaveDelay, waves.bossDelay) so the Coupe is not killed at 10% before Dad can move. Tune freely.
 - Dad's folder swat CAN kill (type-bonus section says a pigeon dies to one swat); survivors flee for 3 s and come back.
 - D-JAYZ had no cast in the design doc: it uses the pop singer (common) and cup robot. Change `worlds.djayz.cast` to taste.
 - Guests: any enemy whose guest types include the world type may guest, even if its home world is still locked (design: "in Donkey Kong you could still see a ghost"). Followers appear as guests (1 in 5 rule) in any non-closed world while their hero is in the squad.
@@ -26,3 +25,21 @@
 ## Stubbed / simple
 - Opening and ending scenes are placeholder text (data: text.opening / text.ending). The opening never names the ultimate hero.
 - No audio beyond tiny optional beeps.
+
+## Balance pass (Dec 22) - only to-tune knobs; confirmed rules untouched
+Confirmed and unchanged: start 10%, +1%/s, damage tiers 3/7/15/32, mode car multipliers 0.5/0.75/1.0, star ranges, wave odds/half sizes/growth/costs.
+Knobs (all in js/data.js):
+| knob | Easy | Medium | Hard |
+|---|---|---|---|
+| modes.X.firstWave (s before first wave) | 12 | 12 | 10 |
+| modes.X.walkMult (enemy movement speed) | 0.6 | 0.6 | 0.85 |
+| modes.X.gapAdd (extra s between waves) | 3 | 5 | 2 |
+| modes.X.sizeMult (non-mini half sizes) | 1.0 | 0.6 | 0.85 |
+- waves.firstWaveGroups = swarm, squad (no elite or mini boss in a round's first wave).
+- waves.bigRampTime = 30: elite and mini boss odds ramp from 0 to full over the first 30 s of a round.
+- waves.bossDelay = 8 s before a boss walks in.
+- Police car: speed 65, wrecks itself after one ram (blocked by a tier 4 hero it backs off and retries).
+- Gangster/deputy fire every 3.2 s; guard soldier bursts 4 shots then rests 5 s; helicopter bursts 4 then rests 3.6 s.
+- Fighter jets: 7 s between passes; jets in the same wave stagger their first pass by 1.8 s each.
+Bot results (tools/balance.js, starters, 60 runs, total 0): Easy desert 100%, carrier 97%, forest 98%. Medium desert 95%, forest 62%, carrier 32% (carrier is the jets-vs-Ace-flyby puzzle; the bot is not smart about it). Hard desert ~23%.
+- Title card auto-advances after 2.5 s by wall clock (works even if the tab is throttled); a tap skips it. Scenes have a SKIP button after the first line shows.
