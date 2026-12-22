@@ -1,0 +1,161 @@
+// Time-jump runner: 3 lanes, swipe/arrows. One crash ends it; what you hit picks the next world.
+window.Runner = (function () {
+  const D = window.DATA;
+  const R = { active: false };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const FAR = 1000;
+
+  R.openWorlds = function (P) { // worlds whose debris may appear
+    const out = [];
+    for (const id in D.worlds) {
+      const w = D.worlds[id];
+      if (!w.debris.length) continue;
+      if (w.endgame) {
+        if (id === 'jersey' && P.unlocked.includes('dad')) out.push(id);
+        if (id === 'jls' && P.endgame.seanBeaten) out.push(id);
+        continue;
+      }
+      if (!w.owner || P.unlocked.includes(w.owner)) out.push(id);
+    }
+    return out;
+  };
+  R.randomWorld = function (P, boss) {
+    const open = R.openWorlds(P).filter(id => !D.worlds[id].endgame);
+    const c = open.filter(id => boss ? D.bossWorlds.includes(id) : !D.worlds[id].boss);
+    return pick(c.length ? c : open);
+  };
+  R.start = function (P) {
+    R.P = P; R.mode = D.modes[P.mode] || D.modes.easy;
+    R.t = 0; R.speed = R.mode.runnerStart; R.dist = 0; R.score = 0;
+    R.lane = 1; R.laneF = 1; R.objs = []; R.spawnT = 0.6; R.got = { cart: 0, vhs: 0 };
+    R.crashed = null; R.crashT = 0; R.done = false; R.gateOpen = P.endgame.seanBeaten && P.endgame.pigeonBeaten && !P.endgame.finished;
+    R.gateHit = false; R.whiteT = 0;
+    R.worlds = R.openWorlds(P);
+    R.debrisPool = []; for (const id in D.debris) if (R.worlds.includes(D.debris[id].world)) R.debrisPool.push(id);
+    R.active = true;
+  };
+  function add(type, lane, extra) { R.objs.push(Object.assign({ type, lane, d: FAR }, extra || {})); }
+  function spawnRow() {
+    const rc = D.runner, easy = R.t < rc.easyStretch;
+    const lanes = [0, 1, 2].sort(() => Math.random() - 0.5);
+    if (easy) {
+      add(Math.random() < rc.vhsChance ? 'vhs' : 'cart', lanes[0]);
+      if (Math.random() < 0.6) add('cart', lanes[0], { d: FAR + 60 });
+      if (R.t > 3 && Math.random() < 0.35) add('debris', lanes[1], { id: pick(R.debrisPool) });
+      return;
+    }
+    const r = Math.random();
+    if (r < rc.setPieceChance / 2) { // chrome sentry with a portal in a side lane next to it
+      const s = pick([0, 1, 2]); const side = s === 1 ? pick([0, 2]) : 1;
+      add('sentry', s); add('portal', side);
+      const other = [0, 1, 2].find(l => l !== s && l !== side); add('debris', other, { id: pick(R.debrisPool) });
+    } else if (r < rc.setPieceChance) {
+      add('parked', lanes[0]); add(Math.random() < rc.vhsChance * 2 ? 'vhs' : 'cart', lanes[1]);
+    } else {
+      const n = Math.random() < Math.min(0.6, R.t / 90) ? 2 : 1;
+      for (let i = 0; i < n; i++) add('debris', lanes[i], { id: pick(R.debrisPool) });
+      add(Math.random() < rc.vhsChance ? 'vhs' : 'cart', lanes[2]);
+      if (Math.random() < 0.4) add('cart', lanes[2], { d: FAR + 70 });
+    }
+  }
+  R.update = function (dt) {
+    if (!R.active) return;
+    const rc = D.runner;
+    if (R.crashed || R.gateHit) {
+      R.crashT += dt; if (R.gateHit) R.whiteT += dt;
+      if (R.crashT > (R.gateHit ? 2.2 : 1.4)) R.done = true;
+      return;
+    }
+    R.t += dt;
+    R.speed = Math.min(rc.maxSpeed, R.mode.runnerStart + rc.rampPerSec * R.t);
+    R.dist += R.speed * dt; R.score = Math.floor(R.dist * rc.scorePerUnit);
+    for (const s of Input.swipes) R.lane = Math.max(0, Math.min(2, R.lane + s));
+    const step = dt / rc.laneSwitchTime;
+    R.laneF += Math.max(-step, Math.min(step, R.lane - R.laneF));
+    // gate: 5000 after both Brother Sean and the boss pigeon are beaten
+    if (R.gateOpen && R.score >= rc.gate) { R.gateHit = true; R.crashT = 0; R.objs.length = 0; R.result = 'amazon'; FX.blip(1000, 0.6, 0.05); return; }
+    R.spawnT -= dt;
+    if (R.spawnT <= 0) {
+      spawnRow();
+      const k = Math.min(1, (R.speed - R.mode.runnerStart) / 700);
+      R.spawnT = rc.spawnGapStart - (rc.spawnGapStart - rc.spawnGapMin) * k + (R.t < rc.easyStretch ? -0.2 : 0);
+    }
+    const myLane = Math.round(R.laneF);
+    for (let i = R.objs.length - 1; i >= 0; i--) {
+      const o = R.objs[i]; o.d -= R.speed * dt;
+      if (o.d < 26 && o.d > -10 && o.lane === myLane && !o.hit) {
+        o.hit = true;
+        if (o.type === 'cart' || o.type === 'vhs') { R.got[o.type]++; FX.blip(o.type === 'vhs' ? 1300 : 990, 0.05); R.objs.splice(i, 1); continue; }
+        if (o.type === 'portal') { R.portalT = 0.4; FX.blip(600, 0.1); continue; }
+        crash(o); return;
+      }
+      if (o.d < -60) R.objs.splice(i, 1);
+    }
+    if (R.portalT > 0) R.portalT -= dt;
+  };
+  function crash(o) {
+    R.crashed = o; R.crashT = 0; FX.blip(70, 0.4, 0.06);
+    if (o.type === 'debris') R.result = D.debris[o.id].world;
+    else if (o.type === 'sentry') R.result = R.randomWorld(R.P, true);
+    else R.result = R.randomWorld(R.P, false);
+  }
+  // ---------- drawing ----------
+  function proj(d, lane) {
+    const W = G.W, H = G.H, hor = 120, bottom = H - 16;
+    const p = 1 / (1 + Math.max(-0.5, d) / 140);
+    const y = hor + (bottom - hor) * p;
+    const lw = 120;
+    return { x: W / 2 + (lane - 1) * lw * p, y, s: p };
+  }
+  R.draw = function (ctx) {
+    const W = G.W, H = G.H, hor = 120;
+    // tunnel sky
+    const g = ctx.createLinearGradient(0, 0, 0, hor); g.addColorStop(0, '#0a0220'); g.addColorStop(1, '#3a1060'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, hor);
+    ctx.fillStyle = '#12051f'; ctx.fillRect(0, hor, W, H - hor);
+    // speed lines
+    ctx.strokeStyle = 'rgba(120,200,255,.35)'; ctx.lineWidth = 1;
+    for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, k = ((R.t * R.speed / 400) + i * 0.37) % 1; const r1 = 30 + k * 400, r2 = r1 + 30; ctx.beginPath(); ctx.moveTo(W / 2 + Math.cos(a) * r1, hor + Math.sin(a) * r1 * 0.5); ctx.lineTo(W / 2 + Math.cos(a) * r2, hor + Math.sin(a) * r2 * 0.5); ctx.stroke(); }
+    // road
+    const a = proj(FAR, -0.5), b = proj(FAR, 2.5), c = proj(-10, 2.5), d = proj(-10, -0.5);
+    ctx.fillStyle = '#1c1c2c'; ctx.beginPath(); ctx.moveTo(a.x, hor); ctx.lineTo(b.x, hor); ctx.lineTo(c.x + 200, H); ctx.lineTo(d.x - 200, H); ctx.fill();
+    ctx.strokeStyle = '#3cf'; ctx.lineWidth = 2;
+    for (const l of [-0.5, 0.5, 1.5, 2.5]) { const p1 = proj(FAR, l), p2 = proj(-30, l); ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke(); }
+    ctx.fillStyle = '#3cf';
+    for (let i = 0; i < 12; i++) { const dd = ((i * 90 - R.dist) % 1080 + 1080) % 1080 - 40; for (const l of [0.5, 1.5]) { const p = proj(dd, l); ctx.fillRect(p.x - 1, p.y, 2, 6 * p.s); } }
+    // objects far to near
+    const objs = R.objs.slice().sort((p, q) => q.d - p.d);
+    for (const o of objs) {
+      const p = proj(o.d, o.lane), s = p.s;
+      let key, col, label, h = 60 * s, w;
+      if (o.type === 'cart') { key = 'pickup_cart'; col = '#888'; label = 'CART'; h = 26 * s; }
+      else if (o.type === 'vhs') { key = 'pickup_vhs'; col = '#222'; label = 'VHS'; h = 26 * s; }
+      else if (o.type === 'sentry') { key = 'sentry'; col = '#bbc'; label = 'SENTRY'; h = 90 * s; }
+      else if (o.type === 'portal') { key = 'portal'; col = '#a0f'; label = 'PORTAL'; h = 64 * s; }
+      else if (o.type === 'parked') { key = 'parked'; col = '#1aa6a6'; label = 'COUPE'; h = 56 * s; w = 90 * s; }
+      else { const dd = D.debris[o.id]; key = 'debris_' + dd.world + '_' + o.id; col = D.worlds[dd.world].ground; label = dd.name; h = 60 * s; w = 64 * s; }
+      Assets.draw(ctx, key, p.x, p.y, h, R.t, { color: col, label: s > 0.4 ? label : '', w: w || h * 0.9 });
+    }
+    // the Coupe
+    const cp = proj(0, R.laneF);
+    const key = R.crashed ? 'car_wrecked' : 'car_drive';
+    if (Assets.has(key)) Assets.draw(ctx, key, cp.x, cp.y + 6, 60, R.t, {});
+    else {
+      ctx.fillStyle = R.crashed ? '#555' : '#1aa6a6'; ctx.fillRect(cp.x - 36, cp.y - 34, 72, 30);
+      ctx.fillStyle = '#ccd'; ctx.fillRect(cp.x - 30, cp.y - 42, 60, 8);
+      ctx.fillStyle = '#6cf'; ctx.fillRect(cp.x - 30, cp.y - 22, 14, 5); ctx.fillRect(cp.x + 16, cp.y - 22, 14, 5);
+      ctx.fillStyle = '#ff8a20'; if (!R.crashed) for (let i = 0; i < 3; i++) ctx.fillRect(cp.x - 24 + i * 20, cp.y - 4, 8, 4 + Math.random() * 6);
+    }
+    if (R.crashed) { const k = Math.min(1, R.crashT * 2); ctx.fillStyle = 'rgba(255,120,0,' + (1 - k) + ')'; ctx.beginPath(); ctx.arc(cp.x, cp.y - 30, 30 + k * 60, 0, 7); ctx.fill(); }
+    if (R.portalT > 0) { ctx.fillStyle = 'rgba(180,0,255,' + R.portalT + ')'; ctx.fillRect(0, 0, W, H); }
+    // HUD
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'left';
+    ctx.fillText('CART ' + R.got.cart + '   VHS ' + R.got.vhs + '   (+' + (R.got.cart * D.collectibleValue.cart + R.got.vhs * D.collectibleValue.vhs) + ')', 10, 18);
+    ctx.textAlign = 'right'; ctx.fillText('DIST ' + R.score + (R.gateOpen ? ' / ' + D.runner.gate : ''), W - 10, 18);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#aaa'; ctx.font = '9px monospace';
+    if (R.t < 3) ctx.fillText('swipe or tap left/right (arrow keys) to change lanes', W / 2, 36);
+    if (R.crashed) { ctx.fillStyle = '#ff0'; ctx.font = 'bold 16px monospace'; ctx.fillText('CRASH!', W / 2, 70); }
+    if (R.gateHit) { ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, R.whiteT) + ')'; ctx.fillRect(0, 0, W, H); }
+  };
+  return R;
+})();

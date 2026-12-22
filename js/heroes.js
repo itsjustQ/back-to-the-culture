@@ -1,0 +1,406 @@
+// Hero attacks, combos and passives. Numbers come from DATA.heroes.
+window.Heroes = (function () {
+  const D = window.DATA;
+  const H = {};
+  const R = Math.random;
+  function setAnim(h, a, busy) { h.anim = a; h.animT = 0; if (busy != null) h.busy = busy; }
+  function step(h) { const s = h.combo; h.combo++; h.comboT = 0; return s; }
+  function autoFace(B, h, range) {
+    const n = B.nearest(h.x, h.y - 30, range || 160, { ground: false });
+    if (n) h.face = n.x >= h.x ? 1 : -1;
+    return n;
+  }
+  function melee(B, h, tier, range, src) {
+    const list = B.inRange(h.x, h.y - 30, range, { face: h.face, dy: 50 });
+    for (const e of list) B.hitEnemy(e, tier, Object.assign({ h }, src || {}));
+    return list.length;
+  }
+  function shot(B, h, tier, range, opts) {
+    opts = opts || {};
+    const sx = h.x + h.face * 16, sy = h.y - 36;
+    let vx = h.face * (opts.speed || 520), vy = 0;
+    const tgt = opts.aim ? B.nearest(sx, sy, range, { face: h.face }) : null;
+    if (tgt) { const dx = tgt.x - sx, dy = (tgt.y - tgt.h / 2) - sy, d = Math.hypot(dx, dy) || 1; vx = dx / d * (opts.speed || 520); vy = dy / d * (opts.speed || 520); }
+    return B.addProj({ x: sx, y: sy, vx, vy, friendly: true, kind: opts.kind || 'blaster', tier, srcInfo: Object.assign({ h }, opts.src || {}), life: range / (opts.speed || 520), r: opts.r || 4, onHit: opts.onHit, pierce: opts.pierce });
+  }
+  H.melee = melee; H.shot = shot;
+
+  // ---- Haulbot Max: 3 blaster shots (light) then truck spin-out (medium) on everything in range, then back to start ----
+  H.hauler = {
+    attack(B, h) {
+      const d = h.def;
+      autoFace(B, h, d.shotRange);
+      const s = step(h);
+      if (s < 3) { setAnim(h, 'shot' + (s + 1), d.stepTime); shot(B, h, d.shotTier, d.shotRange, { aim: true }); FX.blip(700, 0.03); }
+      else {
+        h.combo = 0; setAnim(h, 'transform', 9);
+        h.d.drive = { x0: h.x, phase: 0, dist: 0, hit: new Set(), dir: h.face };
+      }
+    },
+    update(B, h, dt) {
+      const dr = h.d.drive; if (!dr) return;
+      const sp = 460, d = h.def;
+      h.busy = 9;
+      if (dr.phase === 0) { // transform
+        if (h.animT > 0.15) { dr.phase = 1; setAnim(h, 'spin', 9); }
+      } else if (dr.phase === 1) {
+        h.x = Math.max(10, Math.min(B.W - 10, h.x + dr.dir * sp * dt)); dr.dist += sp * dt;
+        for (const e of B.inRange(h.x, h.y - 20, 34, { dy: 50 })) if (!dr.hit.has(e)) {
+          dr.hit.add(e); B.hitEnemy(e, d.spinTier, { h });
+          if (e.def.stunnable && !h.isEcho) { e.stun = D.stunMegatron; e.windup = 0; }
+        }
+        if (dr.dist >= d.spinRange || h.x <= 10 || h.x >= B.W - 10) dr.phase = 2;
+      } else if (dr.phase === 2) {
+        const dir = Math.sign(dr.x0 - h.x);
+        h.x += dir * sp * dt;
+        if (dir === 0 || Math.sign(dr.x0 - h.x) !== dir) { h.x = dr.x0; dr.phase = 3; setAnim(h, 'transform_back'); }
+      } else if (h.animT > 0.15) { h.d.drive = null; h.busy = 0; h.comboT = 0; }
+    },
+    onSwapOut(B, h) { if (h.d.drive) { h.d.drive = null; h.busy = 0; } }
+  };
+
+  // ---- Ace: flyby only, heavy 32 to everything on screen, 20 s cooldown that ticks while benched ----
+  H.ace = {
+    attack(B, h) {
+      if (h.cd > 0) { if (!h.isEcho) FX.text(h.x, h.y - 70, Math.ceil(h.cd) + 's', '#aaa'); return; }
+      h.cd = h.def.cooldown; setAnim(h, 'callin', 0.5);
+      B.flybys = B.flybys || [];
+      B.flybys.push({ t: 0, dir: h.face, mult: h.dmgMult, h, done: false });
+      FX.blip(300, 0.4, 0.04);
+    }
+  };
+  H.updateFlybys = function (B, dt) {
+    if (!B.flybys) return;
+    for (let i = B.flybys.length - 1; i >= 0; i--) {
+      const f = B.flybys[i]; f.t += dt;
+      if (!f.done && f.t > 0.55) {
+        f.done = true;
+        for (const e of B.enemies) if (!e.dead && !e.hidden && B.onScreen(e)) B.hitEnemy(e, D.heroes.ace.flybyTier, { h: f.h, mult: f.mult });
+      }
+      if (f.t > 1.2) B.flybys.splice(i, 1);
+    }
+  };
+
+  // ---- Sgt. Brick Stone: machine gun stream (superlight, single target); explosive arrow after sustained fire; kills helicopters that get close ----
+  H.commando = {
+    attack(B, h) { this.fire(B, h); },
+    hold(B, h, dt) { if (h.busy <= 0) this.fire(B, h); },
+    fire(B, h) {
+      const d = h.def;
+      autoFace(B, h, d.arrowRange);
+      h.d.shots = (h.d.shots || 0) + 1;
+      if (h.d.shots > d.arrowAfter) {
+        h.d.shots = 0; setAnim(h, 'bow', 0.45);
+        shot(B, h, d.arrowTier, d.arrowRange, { aim: true, kind: 'arrow', speed: 600, r: 5, onHit: (p, e) => {
+          B.hitEnemy(e, d.arrowTier, { h });
+          FX.boom(p.x, p.y, d.arrowBlast);
+          for (const o of B.inRange(p.x, p.y, d.arrowBlast, { dy: d.arrowBlast })) if (o !== e) B.hitEnemy(o, d.arrowTier, { h });
+        } });
+        FX.blip(200, 0.1);
+      } else {
+        setAnim(h, 'gun', 1 / d.fireRate); h.busy = 1 / d.fireRate;
+        shot(B, h, d.bulletTier, d.range, { aim: true, kind: 'bullet', speed: 700, r: 3 });
+        if (h.d.shots % 2) FX.blip(900, 0.02, 0.015);
+      }
+    },
+    update(B, h, dt, active) {
+      if (!active || h.ko) return;
+      for (const e of B.enemies) if (!e.dead && e.id === 'heli' && Math.abs(e.x - h.x) < h.def.heliKillRange && B.onScreen(e)) {
+        setAnim(h, 'helikill', 0.3); B.hitEnemy(e, 'heavy', { h, kill: true }); FX.text(e.x, e.y - 40, 'HELI DOWN', '#ff0');
+      }
+    }
+  };
+
+  // ---- Golden Dee: 4 medium hits then a heavy glowing kick; catches bullets ----
+  H.glowfist = {
+    attack(B, h) {
+      const d = h.def; autoFace(B, h, 120);
+      const s = step(h);
+      if (s < 4) { setAnim(h, 'hit' + (s + 1), d.stepTime); h.x += h.face * 6; melee(B, h, d.hitTier, d.range); }
+      else { h.combo = 0; setAnim(h, 'kick', 0.35); h.x += h.face * 10; melee(B, h, d.kickTier, d.range + 10); FX.ring(h.x + h.face * 20, h.y - 30, 26, '#ffd23f'); }
+      FX.spark(h.x + h.face * 22, h.y - 34, 'superlight');
+    },
+    update(B, h) { h.d.glow = true; }
+  };
+
+  // ---- Chompy: light, light, wind-up medium -> Mega Snack: weight 4, 3 medium + 1 heavy (good vs monsters) ----
+  H.chompy = {
+    attack(B, h) {
+      const d = h.def; autoFace(B, h, 120);
+      if (h.d.powered) {
+        const left = h.d.powered;
+        const tier = left > 1 ? 'medium' : 'heavy';
+        setAnim(h, left > 1 ? 'giant_hit' : 'giant_heavy', 0.3);
+        for (const e of B.inRange(h.x, h.y - 40, d.poweredRange, { face: h.face, dy: 70 })) {
+          if (e.def.family === 'spook') { B.hitEnemy(e, 'heavy', { h, kill: true }); FX.text(e.x, e.y - 30, '200', '#3ff'); }
+          else B.hitEnemy(e, tier, { h, good: d.goodPowered });
+        }
+        h.d.powered--; h.d.powerT = 8;
+        if (h.d.powered <= 0) this.shrink(B, h);
+        return;
+      }
+      const s = step(h);
+      if (s < 2) { setAnim(h, 'hit' + (s + 1), d.stepTime); melee(B, h, 'light', d.range); }
+      else {
+        h.combo = 0; setAnim(h, 'windup', d.windup + 0.15);
+        h.d.pending = d.windup;
+      }
+    },
+    update(B, h, dt) {
+      if (h.d.pending > 0) {
+        h.d.pending -= dt;
+        if (h.d.pending <= 0) {
+          melee(B, h, 'medium', h.def.range + 6);
+          h.d.powered = 4; h.d.powerT = 8; setAnim(h, 'grow', 0.3); FX.say(h, 'Mega Snack!', 1); FX.blip(330, 0.2);
+        }
+      }
+      if (h.d.powered) { h.d.powerT -= dt; if (h.d.powerT <= 0) this.shrink(B, h); }
+      // spooklings touching Chompy
+      if (h.isEcho || h.ko) return;
+      const bx = B.heroBox(h);
+      for (const e of B.enemies) {
+        if (e.dead || e.def.family !== 'spook') continue;
+        if (e.x + e.w / 2 > bx.x1 && e.x - e.w / 2 < bx.x2 && e.y > bx.y1 && e.y - e.h < bx.y2) {
+          if (h.d.powered) { B.hitEnemy(e, 'heavy', { h, kill: true }); }
+          else { B.ko(h, 'spook'); setAnim(h, 'death'); break; }
+        }
+      }
+    },
+    shrink(B, h) { if (h.d.powered) { h.d.powered = 0; setAnim(h, 'shrink', 0.2); } h.d.pending = 0; }
+  };
+
+  // ---- Volt Runner: ground light, light, medium; air combo: zip (medium), 3 light, shoulder tap (heavy) ----
+  H.voltrunner = {
+    attack(B, h) {
+      const d = h.def;
+      if (!h.onGround || h.d.air) {
+        if (!h.d.air) {
+          const tgt = B.nearest(h.x, h.y - 30, d.zipRange);
+          if (!tgt) { setAnim(h, 'air_punch', d.stepTime); melee(B, h, 'light', d.range); return; }
+          h.d.air = { tgt, n: 0, t: 0 }; h.d.hover = true; h.vy = 0;
+          FX.line(h.x, h.y - 36, tgt.x, tgt.y - tgt.h / 2, '#14c8c8', 0.2);
+          h.x = tgt.x - (tgt.x > h.x ? 1 : -1) * (tgt.w / 2 + 10); h.y = Math.min(B.gy, tgt.y - tgt.h / 2 + 32);
+          h.face = tgt.x >= h.x ? 1 : -1;
+          setAnim(h, 'zip', 0.2); B.hitEnemy(tgt, 'medium', { h });
+          return;
+        }
+        const a = h.d.air; a.n++; a.t = 0;
+        const t = a.tgt && !a.tgt.dead ? a.tgt : B.nearest(h.x, h.y - 30, 90);
+        if (a.n <= 3) { setAnim(h, 'air_punch', d.stepTime); if (t) B.hitEnemy(t, 'light', { h }); }
+        else {
+          setAnim(h, 'tap', 0.35); if (t) { B.hitEnemy(t, 'heavy', { h }); FX.ring(t.x, t.y - t.h / 2, 30, '#14c8c8'); FX.say(h, 'Hey.', 0.8); }
+          h.d.air = null; h.d.hover = false;
+        }
+        return;
+      }
+      autoFace(B, h, 120);
+      const s = step(h) % 3; if (s === 2) h.combo = 0;
+      setAnim(h, ['punch1', 'punch2', 'kick'][s], d.stepTime);
+      melee(B, h, s === 2 ? 'medium' : 'light', d.range);
+    },
+    update(B, h, dt) {
+      const a = h.d.air;
+      if (a) { a.t += dt; h.vy = 0; if (a.t > 1.2 || h.ko) { h.d.air = null; h.d.hover = false; } }
+    },
+    onSwapOut(B, h) { h.d.air = null; h.d.hover = false; }
+  };
+
+  // ---- Boomer Vox: six superlight sounds on everything in range, then a medium blast in a longer range ----
+  H.vox = {
+    attack(B, h) {
+      h.d.seq = { n: 0, t: 0 }; h.busy = 6 * h.def.burstTime + h.def.blastTime; h.d.lockMove = true;
+      FX.say(h, D.text.voxBursts[0], 1);
+      if (!h.d.gagged && !h.isEcho) { h.d.gagged = true; setTimeout(() => FX.say(h, D.text.voxGag, 1.5), 1200); }
+    },
+    update(B, h, dt) {
+      const q = h.d.seq; if (!q) return;
+      q.t -= dt;
+      if (q.t <= 0) {
+        if (q.n < 6) {
+          setAnim(h, 'burst', h.busy); q.t = h.def.burstTime; q.n++;
+          for (const e of B.inRange(h.x, h.y - 30, h.def.range, { dy: 90 })) B.hitEnemy(e, 'superlight', { h });
+          FX.ring(h.x, h.y - 36, h.def.range, '#c9f'); FX.blip(1200 + q.n * 100, 0.03, 0.02);
+        } else {
+          setAnim(h, 'blast', h.def.blastTime); FX.say(h, D.text.voxBursts[1], 1);
+          for (const e of B.inRange(h.x, h.y - 30, h.def.blastRange, { dy: 140 })) B.hitEnemy(e, 'medium', { h });
+          FX.ring(h.x, h.y - 36, h.def.blastRange, '#f6f'); FX.blip(140, 0.2);
+          h.d.seq = null; h.d.lockMove = false;
+        }
+      }
+    },
+    onSwapOut(B, h) { h.d.seq = null; h.d.lockMove = false; }
+  };
+
+  // ---- Manager Mike: heartbeat ticks (faster when close) on every enemy; joke (light) on humans, 5 s cooldown ----
+  H.mike = {
+    attack(B, h) {
+      if (h.cd > 0) return;
+      h.cd = h.def.cooldown; setAnim(h, 'joke', 0.5);
+      FX.say(h, B.pick(h.def.jokes), 1.8);
+      for (const e of B.inRange(h.x, h.y - 30, h.def.jokeRange, { dy: 200 })) if (e.kinds.includes('human')) B.hitEnemy(e, h.def.jokeTier, { h });
+      FX.ring(h.x, h.y - 40, h.def.jokeRange, '#ff0');
+    },
+    update(B, h, dt, active) {
+      if (h.ko) return;
+      const d = h.def;
+      for (const e of B.enemies) {
+        if (e.dead || e.hidden || !B.onScreen(e)) continue;
+        e.st.beat = (e.st.beat || 0) + dt;
+        const dist = Math.abs(e.x - h.x);
+        const iv = Math.min(d.beatMax, d.beatMin + dist * d.beatPerPx);
+        if (e.st.beat >= iv) { e.st.beat = 0; B.hitEnemy(e, d.beatTier, { h }); }
+      }
+    }
+  };
+
+  // ---- DJ Boo Boo: shout-outs (light to everything, good vs humans), rare banner heavy + one survivor retreats ----
+  H.djbooboo = {
+    attack(B, h) { if (h.cd > 0) return; this.shout(B, h, false); },
+    shout(B, h, free) {
+      const d = h.def;
+      if (!free) h.cd = d.cooldown;
+      setAnim(h, 'shout', 0.5);
+      if (R() < d.bannerChance) {
+        B.banner = { t: 0 };
+        for (const e of B.enemies) if (!e.dead && !e.hidden && B.onScreen(e)) B.hitEnemy(e, 'heavy', { h, noBonus: true });
+        const surv = B.alive().filter(e => e.def.group !== 'boss');
+        if (surv.length) { const s = B.pick(surv); s.flee = 4; FX.text(s.x, s.y - s.h, 'retreats', '#fff'); }
+      } else {
+        FX.say(h, B.pick(d.shouts), 1.6);
+        for (const e of B.enemies) if (!e.dead && !e.hidden && B.onScreen(e)) B.hitEnemy(e, d.shoutTier, { h, good: d.good });
+      }
+      FX.ring(h.x, h.y - 40, 300, '#36f'); FX.blip(500, 0.1);
+    }
+  };
+
+  // ---- Michael Scott Winslow (Dad): alternate folder swat (light, good vs animals, 3 s flee) and AI agents ----
+  H.dad = {
+    attack(B, h) {
+      const d = h.def;
+      h.d.alt = !h.d.alt;
+      if (h.d.alt) {
+        autoFace(B, h, 120);
+        setAnim(h, 'swat', 0.3);
+        const t = B.nearest(h.x + h.face * 20, h.y - 30, d.swatRange, { face: h.face });
+        if (t) {
+          B.hitEnemy(t, d.swatTier, { h, good: d.swatGood });
+          if (!t.dead && t.def.group !== 'boss') { t.flee = D.staggerTime; t.windup = 0; FX.text(t.x, t.y - t.h, 'swatted!', '#fff'); }
+        }
+        FX.blip(260, 0.05);
+      } else {
+        setAnim(h, 'summon', 0.3);
+        const mine = B.agents.filter(a => a.owner === h.id);
+        if (mine.length >= d.maxAgents) { FX.text(h.x, h.y - 70, 'max agents', '#aaa'); return; }
+        B.agents.push({ owner: h.id, x: h.x, y: h.y - 70 - R() * 30, t: 0, life: d.agentLife, zap: 0.4, mult: h.dmgMult, h });
+        FX.puff(h.x, h.y - 60);
+      }
+    },
+    update(B, h, dt) {
+      if (h.isEcho || h.ko) return;
+      const bx = B.heroBox(h);
+      for (const e of B.enemies) if (!e.dead && e.def.mauls === 'dad' && e.x + e.w / 2 > bx.x1 && e.x - e.w / 2 < bx.x2 && e.y > bx.y1) { B.ko(h, 'husky'); setAnim(h, 'mauled'); break; }
+    }
+  };
+  H.updateAgents = function (B, dt) {
+    H.updateFlybys(B, dt);
+    const d = D.heroes.dad;
+    for (let i = B.agents.length - 1; i >= 0; i--) {
+      const a = B.agents[i]; a.t += dt; a.zap -= dt;
+      const tgt = B.nearest(a.x, a.y, 9999);
+      if (tgt) { a.x += Math.sign(tgt.x - a.x) * Math.min(Math.abs(tgt.x - a.x) - 30, 90 * dt) || 0; }
+      if (a.zap <= 0) {
+        a.zap = d.agentEvery;
+        if (tgt) { FX.line(a.x, a.y, tgt.x, tgt.y - tgt.h / 2, '#6ff', 0.15); B.hitEnemy(tgt, tgt.kinds.includes('robot') ? d.agentRobotTier : d.agentTier, { h: a.h, mult: a.mult, noBonus: true }); }
+      }
+      if (a.t >= a.life) { B.agents.splice(i, 1); FX.puff(a.x, a.y + 20); }
+    }
+  };
+  H.drawAgents = function (ctx, B) {
+    for (const a of B.agents) {
+      if (Assets.has('agent')) Assets.draw(ctx, 'agent', a.x, a.y + 10, 22, a.t, {});
+      else { ctx.fillStyle = '#6ff'; ctx.beginPath(); ctx.arc(a.x, a.y, 7, 0, 7); ctx.fill(); ctx.fillStyle = '#033'; ctx.fillRect(a.x - 3, a.y - 2, 2, 2); ctx.fillRect(a.x + 1, a.y - 2, 2, 2); }
+    }
+    if (B.flybys) for (const f of B.flybys) {
+      const k = f.t / 1.2, x = f.dir > 0 ? -80 + k * (B.W + 160) : B.W + 80 - k * (B.W + 160);
+      if (Assets.has('fx_flyby_jet')) Assets.draw(ctx, 'fx_flyby_jet', x, 90, 40, f.t, { flip: f.dir < 0 });
+      else { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x + f.dir * 30, 70); ctx.lineTo(x - f.dir * 30, 60); ctx.lineTo(x - f.dir * 30, 80); ctx.fill(); ctx.fillStyle = '#f80'; ctx.fillRect(x - f.dir * 40 - 6, 68, 12, 4); }
+      if (f.t > 0.5 && f.t < 0.7) { ctx.fillStyle = 'rgba(255,255,255,' + (0.7 - (f.t - 0.5) * 3) + ')'; ctx.fillRect(0, 0, B.W, G.H); }
+    }
+    if (B.banner) {
+      B.banner.t += 1 / 60;
+      const t = B.banner.t; const x = B.W - t * 160;
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 60, B.W, 20); ctx.fillStyle = '#ff3'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'left';
+      ctx.fillText(D.text.banner[0] + (t > 1.2 ? '      ' + D.text.banner[1] : ''), Math.max(20, x), 74);
+      if (t > 4) B.banner = null;
+    }
+  };
+
+  // ---- Claude: tendril grab+pull (20% reprogram robots), medium, 2 superlight, wind-up pull, heavy area slam; good vs robots ----
+  H.claude = {
+    attack(B, h) {
+      const d = h.def; const s = step(h);
+      if (s === 0) {
+        const t = B.nearest(h.x, h.y - 30, d.grabRange);
+        setAnim(h, 'grab', 0.3);
+        if (!t) { h.combo = 0; return; }
+        h.face = t.x >= h.x ? 1 : -1;
+        FX.line(h.x, h.y - 30, t.x, t.y - t.h / 2, '#e07a3a', 0.25);
+        if (t.def.group !== 'boss' && t.weight <= 3) t.x = h.x + h.face * (20 + t.w / 2);
+        h.d.grabbed = t;
+        if (t.kinds.includes('robot') && t.def.group !== 'boss' && R() < d.reprogramChance && !h.isEcho) {
+          h.combo = 0; this.reprogram(B, t); return;
+        }
+        // the medium hit on the grabbed enemy
+        B.hitEnemy(t, 'medium', { h, good: d.good });
+      } else if (s === 1 || s === 2) {
+        setAnim(h, 'jab', 0.2);
+        const t = h.d.grabbed && !h.d.grabbed.dead ? h.d.grabbed : B.nearest(h.x, h.y - 30, d.range);
+        if (t) B.hitEnemy(t, 'superlight', { h, good: d.good });
+      } else {
+        h.combo = 0; setAnim(h, 'windup', d.windup + 0.3); h.d.slamT = d.windup;
+        for (const e of B.inRange(h.x, h.y - 30, d.pullRange, { dy: 80 })) if (e.def.group !== 'boss' && e.weight <= 3) e.x += Math.sign(h.x - e.x) * Math.min(Math.abs(h.x - e.x) - 20, 60);
+      }
+    },
+    reprogram(B, t) {
+      FX.text(t.x, t.y - t.h - 6, 'REPROGRAMMED', '#e07a3a');
+      t.reprog = { shots: 3, t: 0.2 }; t.noBlock = true; t.invuln = true;
+    },
+    update(B, h, dt) {
+      if (h.d.slamT > 0) {
+        h.d.slamT -= dt;
+        if (h.d.slamT <= 0) { setAnim(h, 'slam', 0.3); for (const e of B.inRange(h.x, h.y - 30, h.def.slamRange, { dy: 80 })) B.hitEnemy(e, 'heavy', { h }); FX.ring(h.x, h.y - 10, h.def.slamRange, '#e07a3a'); FX.blip(90, 0.2); }
+      }
+    },
+    onSwapOut(B, h) { h.d.slamT = 0; }
+  };
+  // reprogrammed robots fire 3 shots at their old allies, then break apart (called from Enemies update)
+  H.updateReprogram = function (B, e, dt) {
+    const r = e.reprog; r.t -= dt;
+    if (r.t <= 0) {
+      r.t = 0.35;
+      if (r.shots-- > 0) {
+        const tgt = B.nearest(e.x, e.y - e.h / 2, 9999, { filter: o => o !== e && !o.reprog });
+        if (tgt) { FX.line(e.x, e.y - e.h / 2, tgt.x, tgt.y - tgt.h / 2, '#e07a3a', 0.2); B.hitEnemy(tgt, e.def.tier || 'light', { mult: 1 }); }
+      } else { e.invuln = false; B.killEnemy(e); FX.boom(e.x, e.y - e.h / 2, 20); }
+    }
+  };
+
+  // ---- animal forms (Wizard cat zap, Grimvald tiger/rabbit/mongoose) ----
+  H.animalAttack = function (B, h, pressed) {
+    if (!pressed || h.busy > 0) return;
+    const a = D.animals[h.animal];
+    if (!a.canAttack && a.canAttack !== undefined) return;
+    if (!a.tier) return;
+    h.busy = 0.3;
+    const list = B.inRange(h.x, h.y - 20, 50, { face: h.face, dy: 50 });
+    for (const e of list) {
+      if (e.id === 'sorcerer' && e.st.form && e.st.form !== 'wizard') {
+        if (a.beats === e.st.form) { const ti = D.tierOrder.indexOf(a.tier) + 1; B.hitEnemy(e, D.tierOrder[Math.min(3, ti)], { h, noBonus: true }); }
+        else { B.ko(h, 'wrong form'); return; }
+      } else B.hitEnemy(e, a.tier, { h });
+    }
+  };
+  // every non-hero is listed for drawing overlays in battle (none now)
+  for (const id of D.heroOrder) if (!H[id]) H[id] = { attack() {} };
+  return H;
+})();

@@ -1,0 +1,368 @@
+// Bosses and special mini bosses. Each must be beaten to leave its world.
+window.Bosses = (function () {
+  const D = window.DATA;
+  const B = () => window.Battle;
+  const R = Math.random;
+  const X = {};
+  function approach(e, tx, dt, sp) {
+    const dx = tx - e.x; if (Math.abs(dx) < 2) { e.anim = 'idle'; return true; }
+    e.face = dx > 0 ? 1 : -1; e.anim = 'move'; e.x += Math.sign(dx) * Math.min(Math.abs(dx), sp * dt); return Math.abs(tx - e.x) < 2;
+  }
+  function between(e, h) { const b = B(); return (h.x - e.x) * (b.car.x - h.x) > 0 && Math.abs(h.y - b.gy) < 90; }
+  function heroNear(e, r) { const b = B(), h = b.hero(); return !h.ko && b.swapT <= 0 && Math.abs(h.x - e.x) < r && Math.abs(h.y - e.y) < 80 ? h : null; }
+
+  X.spawnBoss = function (b, id) {
+    const side = id === 'bosssean' || id === 'hexking' || id === 'brothersean' ? 1 : (R() < 0.5 ? -1 : 1);
+    const e = b.spawnEnemy(id, side, 0);
+    b.boss = e;
+    FX.say(e, e.def.name, 2.5);
+  };
+  X.drawBar = function (ctx, b) {
+    const e = b.boss, W = b.W, bw = 220, x = W / 2 - bw / 2, y = G.H - 18;
+    ctx.fillStyle = '#000'; ctx.fillRect(x - 2, y - 2, bw + 4, 12);
+    if (e.id === 'worldeater') {
+      const n = D.worldeater.chunks, left = e.st.chunks;
+      for (let i = 0; i < n; i++) { ctx.fillStyle = i < left ? '#a050ff' : '#222'; ctx.fillRect(x + i * bw / n + 1, y, bw / n - 2, 8); }
+    } else { ctx.fillStyle = '#c2f'; ctx.fillRect(x, y, bw * Math.max(0, e.hp / e.maxHp), 8); }
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center'; ctx.fillText(e.def.name.toUpperCase(), W / 2, y - 4);
+  };
+
+  // ---- Warlord Kane (Harlem): punches the car; wind-up stun punch on Golden Dee up close ----
+  X.shogun = {
+    update(e, dt) {
+      const b = B(), h = b.hero();
+      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 70); if (t && t.id === 'glowfist') { t.stun = 3; FX.text(t.x, t.y - 70, 'STUNNED', '#ff0'); } else if (e.st.carPunch) b.dmgCar(e.def.tier); } e.st.cancelled = false; return; }
+      const near = heroNear(e, 60);
+      if (near && near.id === 'glowfist' && (e.st.cd || 0) <= 0) { e.windup = 1; e.st.carPunch = false; e.st.cd = 3; e.anim = 'punch_windup'; return; }
+      e.st.cd = (e.st.cd || 0) - dt;
+      if (e.blocked > 0) return;
+      if (approach(e, b.carEdge(e), dt, e.def.speed)) { e.at -= dt; if (e.at <= 0) { e.at = 2.2; e.windup = 0.5; e.st.carPunch = true; e.anim = 'punch_windup'; } }
+    }
+  };
+  // ---- Brother Sean (South Jersey): stays back sending huskies; wind-up grab and slam (1 s stun) if reached ----
+  X.brothersean = {
+    update(e, dt) {
+      const b = B();
+      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 55); if (t) { t.stun = 1; FX.text(t.x, t.y - 70, 'SLAM!', '#f80'); } else FX.text(e.x, e.y - 80, 'missed', '#aaa'); } e.st.cancelled = false; return; }
+      approach(e, b.W - 50, dt, e.def.speed); e.face = -1;
+      e.st.sp = (e.st.sp || 1.5) - dt;
+      if (e.st.sp <= 0) { e.st.sp = e.def.spawnEvery; e.anim = 'command'; b.spawnEnemy('husky', 1, 0, { x: e.x - 20 }); if (R() < 0.3) FX.say(e, 'Get him!', 1); }
+      if (heroNear(e, 50)) { e.windup = 0.9; e.anim = 'grab_windup'; }
+    }
+  };
+  // ---- Giant Boss Pigeon (Jack London Square): lands on the car, fails to lift it, drops it (heavy), flaps off; folder slap ----
+  X.bosspigeon = {
+    init(e) { e.noBlock = true; e.st.ph = 'edge'; e.st.t = 2; e.air = true; },
+    update(e, dt) {
+      const b = B(), s = e.st, top = b.gy - b.car.h;
+      if (s.ph === 'edge') {
+        e.y += (b.gy - e.y) * Math.min(1, dt * 3);
+        const edgeX = e.x < b.car.x ? 60 : b.W - 60; approach(e, edgeX, dt, e.def.speed);
+        s.t -= dt;
+        const h = heroNear(e, 75);
+        if (h && !e.windup && (s.slapCd || 0) <= 0) { e.windup = 1.6; e.anim = 'slap_windup'; }
+        s.slapCd = (s.slapCd || 0) - dt;
+        if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { const t = heroNear(e, 85); if (t) { t.x = Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * 260)); FX.text(t.x, t.y - 70, 'SLAPPED!', '#fff'); FX.say(e, 'Coo!', 1); } s.slapCd = 3; } s.cancelled = false; return; }
+        if (s.t <= 0) { s.ph = 'fly'; }
+      } else if (s.ph === 'fly') {
+        e.y += ((b.gy - 150) - e.y) * Math.min(1, dt * 3); e.anim = 'fly';
+        if (approach(e, b.car.x, dt, e.def.speed)) { s.ph = 'land'; }
+      } else if (s.ph === 'land') {
+        e.y += (top - e.y) * Math.min(1, dt * 4); e.anim = 'land';
+        if (Math.abs(e.y - top) < 3) { s.ph = 'lift'; s.t = 2.2; FX.say(e, 'hnnng...', 1.5); }
+      } else if (s.ph === 'lift') {
+        s.t -= dt; e.anim = 'lift'; e.y = top - (s.t < 1.2 ? 10 * Math.abs(Math.sin(s.t * 10)) : 0);
+        if (s.t <= 0) { b.dmgCar(e.def.tier); FX.boom(b.car.x, b.gy - 10, 40); s.ph = 'off'; e.anim = 'flap_off'; s.dest = R() < 0.5 ? 60 : b.W - 60; }
+      } else if (s.ph === 'off') {
+        e.y += ((b.gy - 120) - e.y) * Math.min(1, dt * 3);
+        if (approach(e, s.dest, dt, e.def.speed)) { s.ph = 'edge'; s.t = 3.5; }
+      }
+    }
+  };
+  // ---- Boss Sean (Amazon offices): no damage himself; You're fired, dark hero, waste time, replace one with three, summons ----
+  X.bosssean = {
+    init(e) { e.st.t = 3; },
+    update(e, dt) {
+      const b = B();
+      approach(e, b.W - 46, dt, e.def.speed); e.face = -1;
+      e.st.t -= dt;
+      if (e.st.t > 0) return;
+      e.st.t = e.def.every * (0.8 + R() * 0.4);
+      const moves = ['fired', 'dark', 'waste', 'replace', 'summon', 'summon'];
+      const m = moves[Math.floor(R() * moves.length)];
+      if (m === 'fired') { FX.say(e, D.text.fired, 1.6); e.anim = 'fired'; b.startSwap(true); }
+      else if (m === 'dark') { e.anim = 'summon_dark'; X.spawnDark(b, e); }
+      else if (m === 'waste') { e.anim = 'waste_time'; FX.say(e, "Let's schedule a meeting about it.", 2); b.car.freeze = D.car.freezeDuration; }
+      else if (m === 'replace') {
+        const c = b.alive().filter(o => o.def.group !== 'boss' && !o.isDark && !o.weaker && typeof o.def.hp === 'number');
+        if (!c.length) return X.bosssean.summon(b, e);
+        const o = c[Math.floor(R() * c.length)]; e.anim = 'replace';
+        FX.say(e, 'Restructuring!', 1.5); FX.puff(o.x, o.y);
+        const hp = D.hpTiers[Math.max(1, o.def.hp - 1)];
+        o.gone = true; b.enemies.splice(b.enemies.indexOf(o), 1);
+        for (let i = 0; i < 3; i++) b.spawnEnemy(o.id, o.x < b.car.x ? -1 : 1, 0, { x: o.x + (i - 1) * 18, hp, extra: { weaker: true } });
+      } else X.bosssean.summon(b, e);
+    },
+    summon(b, e) {
+      e.anim = 'summon';
+      if (R() < 0.12) { // rarely: any non-boss enemy from earlier worlds
+        const ids = Object.keys(D.enemies).filter(k => ['swarm', 'squad', 'elite'].includes(D.enemies[k].group) && D.enemies[k].home !== 'amazon');
+        const id = ids[Math.floor(R() * ids.length)]; b.spawnEnemy(id, R() < 0.5 ? -1 : 1, 0); FX.say(e, 'Remember this one?', 1.5);
+      } else { for (let i = 0; i < 2; i++) b.spawnEnemy(R() < 0.5 ? 'popsinger' : 'engineer', R() < 0.5 ? -1 : 1, i); }
+    }
+  };
+  // ---- dark hero: heads for the car, lands one combo (half damage), then turns and fights for you ~3 s ----
+  const darkCombo = { hauler: ['light', 'light', 'light', 'medium'], ace: ['heavy'], commando: ['superlight', 'superlight', 'superlight', 'heavy'], glowfist: ['medium', 'medium', 'medium', 'medium', 'heavy'],
+    chompy: ['light', 'light', 'medium'], voltrunner: ['light', 'light', 'medium'], vox: ['superlight', 'superlight', 'superlight', 'superlight', 'superlight', 'superlight', 'medium'], mike: ['light'], claude: ['medium', 'superlight', 'superlight', 'heavy'] };
+  X.spawnDark = function (b, boss) {
+    const pool = D.heroOrder.filter(id => id !== 'dad' && id !== 'djbooboo');
+    const hid = pool[Math.floor(R() * pool.length)], hd = D.heroes[hid];
+    const def = { name: 'Dark ' + hd.name, kinds: [], hpRaw: D.hpTiers[hd.weight], weight: hd.weight, group: 'spawned', beh: 'darkhero', speed: hd.speed * 0.6, w: 30, h: 64, color: '#203' };
+    const side = R() < 0.5 ? -1 : 1;
+    const e = { id: 'dark_' + hid, hero: hid, def, side, x: side < 0 ? -30 : b.W + 30, y: b.gy, w: 30, h: 64, hp: def.hpRaw, maxHp: def.hpRaw, weight: hd.weight, kinds: [], face: -side, t: 0, at: 0, stun: 0, flee: 0, windup: 0, dead: false, st: {}, hitFlash: 0, isDark: true, half: true };
+    b.enemies.push(e); FX.say(e, 'Dark ' + hd.name + '!', 1.5);
+  };
+  X.darkhero = {
+    update(e, dt) {
+      const b = B();
+      if (e.st.combo) {
+        e.st.ct -= dt;
+        if (e.st.ct <= 0) {
+          const tier = e.st.combo.shift(); b.dmgCar(tier, { half: true }); FX.spark(b.carEdge(e), b.gy - 20, tier); e.st.ct = 0.3;
+          if (!e.st.combo.length) X.turn(b, e);
+        }
+        return;
+      }
+      if (approach(e, b.carEdge(e), dt, e.def.speed)) { e.st.combo = (darkCombo[e.hero] || ['medium']).slice(); e.st.ct = 0.3; e.anim = 'attack'; }
+    },
+    onHit(e, tier, src) {
+      const amt = D.dmg[tier] * (src.mult != null ? src.mult : (src.h ? src.h.dmgMult : 1));
+      e.hp -= amt; e.hitFlash = 0.12; FX.spark(e.x, e.y - 30, tier);
+      if (e.hp <= 0 && !e.dead) { FX.text(e.x, e.y - 70, 'turned!', '#6f6'); X.turn(B(), e); }
+      return false;
+    },
+    draw(ctx, e) {
+      const key = Assets.has('hero_' + e.hero + '_dark') ? 'hero_' + e.hero + '_dark' : 'hero_' + e.hero + '_idle';
+      Assets.draw(ctx, key, e.x, e.y, 64, e.t, { flip: e.face < 0, color: '#203', label: 'DARK', w: 30, tint: Assets.has('hero_' + e.hero + '_dark') ? null : 'rgba(30,0,50,.6)' });
+      return true;
+    }
+  };
+  X.turn = function (b, e) {
+    if (e.dead) return;
+    e.dead = true; e.deathT = 0.59; // vanish as an enemy...
+    const bs = b.boss;
+    const h = b.makeHero(e.hero); // ...and fight for you like a crossfade echo, at half damage
+    Object.assign(h, { x: e.x, y: b.gy, face: bs ? Math.sign(bs.x - e.x) || 1 : 1, isEcho: true, dark: true, dmgMult: 0.5, cd: 0, echoT: 3, d: {} });
+    b.echoes.push(h);
+  };
+  // ---- The World Eater: hidden arena boss; a piece (health tier 3) every 15 s; destroying one takes a tenth ----
+  X.worldeater = {
+    init(e) { e.hidden = true; e.st.chunks = D.worldeater.chunks; e.st.pt = 3; e.st.hz = 12; },
+    update(e, dt) {
+      const b = B();
+      e.st.pt -= dt;
+      if (e.st.pt <= 0) { e.st.pt = D.worldeater.pieceEvery; b.spawnEnemy('eaterpiece', R() < 0.5 ? -1 : 1, 0); FX.text(b.W / 2, 60, 'A piece breaks loose!', '#c8f'); }
+      e.st.hz -= dt;
+      if (e.st.hz <= 0) { // map hazard: falling gear (any hero under it blocks it)
+        e.st.hz = 14 + R() * 8;
+        b.addProj({ x: b.car.x + (R() - 0.5) * b.car.w, y: -10, vx: 0, vy: 160, kind: 'blast', tier: 'light', r: 8, life: 4 });
+      }
+    },
+    draw() { return true; }
+  };
+  X.chunkDestroyed = function () {
+    const b = B(), boss = b.boss; if (!boss || boss.id !== 'worldeater') return;
+    boss.st.chunks--; FX.text(b.W / 2, 80, 'CHUNK DESTROYED', '#ff0');
+    boss.hp = boss.maxHp * boss.st.chunks / D.worldeater.chunks;
+    if (boss.st.chunks <= 0) { boss.hidden = false; b.killEnemy(boss); boss.hidden = true; }
+  };
+  // ---- Wizard Mordrel (Valewick): cat zap, smoke teleports toward the car, 2 s potion wind-up (3 x medium) ----
+  X.wizard = {
+    init(e) { e.st.ph = 'zap'; e.st.t = 2; },
+    update(e, dt) {
+      const b = B(), s = e.st, h = b.hero();
+      const homeX = e.x < b.car.x ? 50 : b.W - 50;
+      if (s.ticks > 0) { s.tt -= dt; if (s.tt <= 0) { s.ticks--; s.tt = 0.4; b.dmgCar(e.def.tier); } }
+      if (s.ph === 'zap') {
+        approach(e, homeX, dt, 60); s.t -= dt;
+        if (s.t <= 0) {
+          e.anim = 'zap'; faceTo(e, h);
+          if (!h.animal) {
+            const sx = e.x, sy = e.y - 50, dx = h.x - sx, dy = (h.y - 30) - sy, d = Math.hypot(dx, dy) || 1;
+            b.addProj({ x: sx, y: sy, vx: dx / d * 200, vy: dy / d * 200, kind: 'zap', tier: 'light', r: 6, life: 3, onHero: (p, hh) => { hh.animal = 'cat'; hh.animalT = 5; FX.puff(hh.x, hh.y); FX.text(hh.x, hh.y - 50, 'meow', '#fff'); } });
+          }
+          s.ph = 'tp'; s.t = 0.9;
+        }
+      } else if (s.ph === 'tp') {
+        s.t -= dt;
+        if (s.t <= 0) {
+          if (h.animal && h.animal !== 'cat') { s.t = 0.8; return; } // won't teleport while you are a tiger/rabbit/mongoose
+          FX.puff(e.x, e.y); const side = R() < 0.5 ? -1 : 1; e.x = b.car.x + side * (b.car.w / 2 + 70); FX.puff(e.x, e.y); faceTo(e, { x: b.car.x });
+          s.ph = 'check'; s.t = 0.5; e.anim = 'smoke';
+        }
+      } else if (s.ph === 'check') {
+        s.t -= dt; if (s.t > 0) return;
+        if (between(e, h) && !h.ko) { if (h.animal === 'cat') s.ph = 'standoff'; else { s.ph = 'tp'; s.t = 0.1; s.tries = (s.tries || 0) + 1; if (s.tries > 4) { s.tries = 0; goHome(e, b); } } }
+        else { e.windup = 2; s.ph = 'potion'; e.anim = 'potion_windup'; FX.say(e, 'A potion for your little car...', 1.8); }
+      } else if (s.ph === 'potion') {
+        if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { if (between(e, h) && !h.ko) FX.text(h.x, h.y - 60, 'blocked!', '#fff'); else { s.ticks = 3; s.tt = 0; e.anim = 'potion'; } goHome(e, b); } return; }
+        s.cancelled = false; goHome(e, b);
+      } else if (s.ph === 'standoff') {
+        if (h.animal !== 'cat' || !between(e, h)) goHome(e, b);
+      }
+    }
+  };
+  function faceTo(e, o) { e.face = o.x >= e.x ? 1 : -1; }
+  function goHome(e, b) { FX.puff(e.x, e.y); e.x = R() < 0.5 ? 50 : b.W - 50; FX.puff(e.x, e.y); e.st.ph = 'zap'; e.st.t = 1.6; e.windup = 0; e.st.cancelled = false; }
+  // ---- Vexmoor the Hex King (Hexmoor): summons his crew, 3 s long-range bolt (medium) ----
+  X.hexking = {
+    init(e) { e.st.sum = 1; e.st.first = true; e.st.bolt = 6; },
+    update(e, dt) {
+      const b = B(), s = e.st;
+      approach(e, b.W - 50, dt, 40); e.face = -1;
+      s.sum -= dt;
+      if (s.sum <= 0) {
+        e.anim = 'summon';
+        const crew = s.first ? ['fangor'] : shuffle(['fangor', 'ogrok', 'rivet']).slice(0, 2);
+        s.first = false;
+        crew.forEach((id, i) => { const side = R() < 0.5 ? -1 : 1; b.spawnEnemy(id, side, i); FX.puff(side < 0 ? 20 : b.W - 20, b.gy); });
+        const gap = Math.max(0, D.waves.baseGapAt0 * (1 - b.stars / D.waves.baseGapZeroAtStars));
+        s.sum = gap + D.waves.perCost * 2 * crew.length + 4;
+      }
+      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { e.anim = 'bolt'; b.enemyShot(e, 'blast', 'medium', { speed: 380 }); } s.cancelled = false; return; }
+      s.bolt -= dt; if (s.bolt <= 0) { s.bolt = 7; e.windup = 3; e.anim = 'bolt_charge'; }
+    }
+  };
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  // ---- Overseer 2099 (Neo City): cages the hero in the way (5 s) then medium on car; else heavy swing; always re-cages a free Volt Runner ----
+  X.overseer = {
+    init(e) { e.noBlock = true; e.st.ph = 'edge'; e.st.t = 2; },
+    update(e, dt) {
+      const b = B(), s = e.st, h = b.hero(), d = e.def;
+      if (s.ph === 'edge') {
+        approach(e, e.x < b.car.x ? 40 : b.W - 40, dt, d.speed * 0.5); s.t -= dt;
+        if (s.t <= 0) {
+          if ((h.id === 'voltrunner' && b.cage <= 0 && !h.ko) || (between(e, h) && b.cage <= 0 && !h.ko)) { s.ph = 'leap'; s.tx = h.x; e.anim = 'leap'; }
+          else { s.ph = 'swing'; e.anim = 'swing'; }
+        }
+      } else if (s.ph === 'leap') {
+        e.y = b.gy - 60 * Math.sin(Math.min(1, Math.abs(e.x - s.tx) / 200) * Math.PI);
+        if (approach(e, s.tx, dt, d.speed * 1.4)) {
+          e.y = b.gy;
+          if (Math.abs(h.x - e.x) < 40 && h.onGround && !h.ko) { b.cage = 5; FX.text(h.x, h.y - 70, 'CAGED', '#f33'); }
+          else FX.text(e.x, e.y - 80, 'dodged!', '#fff');
+          if (h.id === 'voltrunner') { s.ph = 'retreat'; } else { s.ph = 'hit'; s.tier = 'medium'; }
+        }
+      } else if (s.ph === 'swing') {
+        e.y = b.gy - 30;
+        if (approach(e, b.carEdge(e), dt, d.speed)) { s.ph = 'hit'; s.tier = 'heavy'; }
+      } else if (s.ph === 'hit') {
+        if (approach(e, b.carEdge(e), dt, d.speed)) { e.y = b.gy; b.dmgCar(s.tier); FX.spark(b.carEdge(e), b.gy - 20, s.tier); s.ph = 'retreat'; }
+      } else if (s.ph === 'retreat') {
+        e.y = b.gy; if (approach(e, e.x < b.car.x ? 40 : b.W - 40, dt, d.speed * 0.7)) { s.ph = 'edge'; s.t = 3; }
+      }
+    }
+  };
+  // ---- Splat Titan (Robot Factory): splits into flying pieces that cross the screen (light each on the car); heavy on a piece drops them all ----
+  X.splat = {
+    init(e) { e.st.ph = 'idle'; e.st.t = 3; e.st.side = e.x < B().car.x ? -1 : 1; },
+    update(e, dt) {
+      const b = B(), s = e.st;
+      const homeX = s.side < 0 ? 50 : b.W - 50;
+      if (s.ph === 'idle') {
+        e.hidden = false; approach(e, homeX, dt, 80); e.face = -s.side; s.t -= dt;
+        if (s.t <= 0) { s.ph = 'split'; s.pieces = []; s.n = 0; s.st = 0; e.anim = 'split'; }
+      } else if (s.ph === 'split') {
+        e.hidden = s.n >= 3; s.st -= dt;
+        if (s.n < 8 && s.st <= 0) {
+          s.st = 0.35; s.n++;
+          const heights = [20, 45, 70, 30, 90, 55, 25, 110];
+          const p = { id: 'splatpiece', def: { name: 'Splat piece', beh: 'splatpiece', group: 'spawned', color: '#f80' }, parent: e, x: homeX, y: b.gy - heights[s.n - 1], w: 26, h: 26, hp: 1, maxHp: 1, weight: 4, kinds: ['robot'], face: -s.side, t: 0, at: 0, stun: 0, flee: 0, windup: 0, dead: false, st: { hitCar: false }, hitFlash: 0, air: true, noBlock: true, vx: -s.side * 230 };
+          b.enemies.push(p); s.pieces.push(p);
+        }
+        if (s.n >= 8 && s.pieces.every(p => p.dead || p.gone)) { s.side *= -1; e.x = s.side < 0 ? 50 : b.W - 50; s.ph = 'idle'; s.t = 3.5; e.hidden = false; e.anim = 'reform'; }
+      }
+    },
+    onHit(e, tier) { if (e.hidden) return false; return true; },
+    dropAll(e) {
+      const b = B(), s = e.st; for (const p of (s.pieces || [])) if (!p.dead) { p.dead = true; p.deathT = 0; }
+      s.n = 8; FX.text(e.x, b.gy - 120, 'PIECES DROPPED', '#ff0');
+      s.ph = 'idle'; s.t = 4; e.hidden = false;
+    }
+  };
+  X.splatpiece = {
+    update(p, dt) {
+      const b = B();
+      p.x += p.vx * dt; p.face = Math.sign(p.vx);
+      if (!p.st.hitCar && Math.abs(p.x - b.car.x) < b.car.w / 2 && p.y > b.gy - b.car.h - 10) { p.st.hitCar = true; b.dmgCar('light'); }
+      if (p.x < -40 || p.x > b.W + 40) { p.dead = true; p.deathT = 0.6; }
+    },
+    onHit(p, tier, src) {
+      const b = B(), boss = p.parent;
+      const amt = D.dmg[tier] * (src.mult != null ? src.mult : (src.h ? src.h.dmgMult : 1));
+      boss.hp -= amt; FX.spark(p.x, p.y - 12, tier); p.hitFlash = 0.1;
+      if (boss.hp <= 0) { boss.hidden = false; b.killEnemy(boss); X.splat.dropAll(boss); }
+      else if (tier === 'heavy') X.splat.dropAll(boss);
+      return false;
+    },
+    draw(ctx, p) {
+      if (Assets.has('boss_splat_piece')) Assets.draw(ctx, 'boss_splat_piece', p.x, p.y, 26, p.t, { flip: p.face < 0 });
+      else { ctx.fillStyle = p.hitFlash > 0 ? '#fff' : '#f80'; ctx.beginPath(); ctx.arc(p.x, p.y - 13, 13, 0, 7); ctx.fill(); }
+      return true;
+    }
+  };
+  // ---- Grimvald (mini boss): wizard zap turns your three heroes into tiger/rabbit/mongoose for 5 s; forms by health ----
+  const formWeight = { wizard: 2, winged: 3, cobra: 1, dragon: 4 };
+  const formAtk = { winged: 'medium', cobra: 'light', dragon: 'heavy' };
+  X.sorcerer = {
+    init(e) { e.st.form = 'wizard'; e.st.zap = 2; e.st.returned = false; },
+    update(e, dt) {
+      const b = B(), s = e.st, h = b.hero();
+      if (e.reprog) { Heroes.updateReprogram(b, e, dt); return; }
+      if (e.hidden) { s.away -= dt; if (s.away <= 0) { e.hidden = false; e.hp = e.maxHp / 2; s.returned = true; s.form = 'dragon'; e.weight = 4; FX.say(e, D.text.sorcererReturn, 2.5); e.x = R() < 0.5 ? 30 : b.W - 30; } return; }
+      // form: stays a wizard while you are not an animal (or a cat); else his health decides
+      const pct = e.hp / e.maxHp;
+      let f = s.returned ? 'dragon' : (!h.animal || h.animal === 'cat') ? 'wizard' : pct > 0.6 ? 'winged' : 'cobra';
+      if (f !== s.form) { s.form = f; FX.puff(e.x, e.y); }
+      e.weight = formWeight[s.form]; e.anim = s.form === 'wizard' ? 'move' : s.form;
+      if (s.form === 'wizard') {
+        s.zap -= dt;
+        if (s.zap <= 0 && !h.animal) {
+          s.zap = 4; e.anim = 'attack';
+          const sx = e.x, sy = e.y - 50, dx = h.x - sx, dy = (h.y - 30) - sy, d = Math.hypot(dx, dy) || 1;
+          b.addProj({ x: sx, y: sy, vx: dx / d * 210, vy: dy / d * 210, kind: 'zap', tier: 'light', r: 6, life: 3, onHero: () => {
+            const forms = shuffle(['tiger', 'rabbit', 'mongoose']);
+            b.squad.forEach((hh, i) => { hh.animal = forms[i]; hh.animalT = 5; }); FX.puff(h.x, h.y); FX.text(h.x, h.y - 60, 'transformed!', '#f0f');
+          } });
+        }
+        if (e.blocked > 0) return;
+        approach(e, b.carEdge(e), dt, e.def.speed);
+        return;
+      }
+      if (e.blocked > 0 && !e.windup) return;
+      if (approach(e, b.carEdge(e), dt, s.form === 'dragon' ? 40 : 70)) {
+        if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { b.dmgCar('heavy'); FX.boom(b.carEdge(e), b.gy - 20, 30); e.at = 3; } s.cancelled = false; return; }
+        e.at -= dt;
+        if (e.at <= 0) { if (s.form === 'dragon') { e.windup = 1.5; e.anim = 'dragon_fire'; } else { b.dmgCar(formAtk[s.form]); e.at = 2; } }
+      }
+    },
+    onHit(e, tier, src) {
+      if (e.st.returned) return true;
+      const amt = D.dmg[tier] * (src.mult != null ? src.mult : (src.h ? src.h.dmgMult : 1));
+      if (e.hp - amt <= e.maxHp * 0.2) { // ring of fire: vanish for 10 s
+        e.hp = e.maxHp * 0.2; e.hidden = true; e.st.away = 10; e.windup = 0; FX.ring(e.x, e.y - 30, 40, '#f60'); FX.boom(e.x, e.y - 20, 30); FX.text(e.x, e.y - 80, 'vanished!', '#f80');
+        return false;
+      }
+      return true;
+    },
+    draw(ctx, e) {
+      const s = e.st; const key = 'enemy_sorcerer_' + (s.form === 'wizard' ? 'move' : s.form);
+      const sz = { wizard: 66, winged: 70, cobra: 40, dragon: 90 }[s.form];
+      Assets.draw(ctx, Assets.has(key) ? key : 'enemy_sorcerer_move', e.x, e.y, sz, e.t, { flip: e.face < 0, color: { wizard: '#2a4ad0', winged: '#6a2', cobra: '#3a3', dragon: '#c22' }[s.form], label: s.form, w: sz * 0.7, tint: e.hitFlash > 0 ? 'rgba(255,255,255,.6)' : null });
+      if (e.windup > 0) { ctx.fillStyle = '#ff0'; ctx.fillRect(e.x - 3, e.y - sz - 12, 6, 8); }
+      ctx.fillStyle = '#000'; ctx.fillRect(e.x - 15, e.y - sz - 5, 30, 3); ctx.fillStyle = '#f44'; ctx.fillRect(e.x - 15, e.y - sz - 5, 30 * e.hp / e.maxHp, 3);
+      return true;
+    }
+  };
+  return X;
+})();

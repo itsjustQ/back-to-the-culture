@@ -1,0 +1,263 @@
+// Menus, scenes and the round flow: title -> slots/mode -> opening -> squad -> title card -> battle -> runner -> reveals -> squad...
+window.Screens = (function () {
+  const D = window.DATA;
+  const S = {};
+  let t = 0;
+  function txt(ctx, s, x, y, size, col, align) { ctx.fillStyle = col || '#fff'; ctx.font = 'bold ' + (size || 12) + 'px monospace'; ctx.textAlign = align || 'center'; ctx.fillText(s, x, y); }
+  function btn(ctx, x, y, w, h, label, opts) {
+    opts = opts || {};
+    const hit = !opts.disabled && Input.tapIn(x, y, w, h);
+    ctx.fillStyle = opts.disabled ? '#333' : opts.on ? '#ffd23f' : (opts.col || '#2a2a48'); ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = opts.on ? '#fff' : '#6a6aa0'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+    txt(ctx, label, x + w / 2, y + h / 2 + 4, opts.size || 11, opts.on ? '#000' : opts.disabled ? '#777' : '#fff');
+    if (hit) FX.blip(660, 0.04);
+    return hit;
+  }
+  S.btn = btn; S.txt = txt;
+  function go(name, arg) { G.scene = name; G.sceneT = 0; t = 0; Input.reset(); if (S[name] && S[name].enter) S[name].enter(arg); }
+  S.go = go;
+  function bg(ctx) { const g = ctx.createLinearGradient(0, 0, 0, G.H); g.addColorStop(0, '#120828'); g.addColorStop(1, '#2a0f3a'); ctx.fillStyle = g; ctx.fillRect(0, 0, G.W, G.H); }
+  function persist() { Save.saveCurrent(G.P); }
+
+  // ---------- title ----------
+  S.title = {
+    frame(ctx, dt) {
+      t += dt; Input.mode = 'menu';
+      if (!Assets.drawFull(ctx, 'ui_title', G.W, G.H)) {
+        bg(ctx);
+        // sunset grid
+        ctx.strokeStyle = 'rgba(255,60,200,.4)'; for (let i = 0; i < 12; i++) { const y = 200 + i * i * 1.5 + (t * 20 % 12); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(G.W, y); ctx.stroke(); }
+        ctx.fillStyle = '#ff7a30'; ctx.beginPath(); ctx.arc(G.W / 2, 200, 60, Math.PI, 0); ctx.fill();
+      }
+      txt(ctx, D.text.title, G.W / 2, 80, 30, '#ffd23f');
+      txt(ctx, 'a Christmas time-jump brawler', G.W / 2, 100, 10, '#f9c');
+      const cur = Save.loadCurrent();
+      let y = 200;
+      if (cur && !cur.endgame.finished && btn(ctx, G.W / 2 - 90, y, 180, 28, 'CONTINUE (' + D.modes[cur.mode].name + ', ' + cur.total + ')')) { G.P = cur; go('squad'); }
+      if (cur && !cur.endgame.finished) y += 34;
+      if (btn(ctx, G.W / 2 - 90, y, 180, 28, 'NEW GAME')) go('mode');
+      if (btn(ctx, G.W / 2 - 90, y + 34, 180, 28, 'LOAD SAVE')) go('slots', { mode: 'load', back: 'title' });
+      if (!Save.storageOk) txt(ctx, 'Saving is blocked in this browser - progress lasts until you close it.', G.W / 2, G.H - 10, 8, '#f88');
+    }
+  };
+  // ---------- mode ----------
+  S.mode = {
+    frame(ctx) {
+      bg(ctx); txt(ctx, 'Choose a mode', G.W / 2, 60, 18, '#ffd23f');
+      txt(ctx, 'Locked for this playthrough. Sets enemy toughness, car damage and runner speed.', G.W / 2, 80, 8, '#ccc');
+      const ms = ['easy', 'medium', 'hard'];
+      ms.forEach((m, i) => {
+        const md = D.modes[m];
+        if (btn(ctx, G.W / 2 - 240 + i * 165, 120, 150, 90, md.name.toUpperCase(), { size: 14 })) { G.P = Save.fresh(m); persist(); go('scene', { lines: D.text.opening, next: () => { G.P.seenOpening = true; persist(); go('squad'); } }); }
+        txt(ctx, 'stars ' + md.stars[0] + '-' + md.stars[1] + ', car dmg x' + md.carMult, G.W / 2 - 165 + i * 165, 228, 8, '#aaa');
+      });
+      if (btn(ctx, 10, 10, 60, 22, 'BACK')) go('title');
+    }
+  };
+  // ---------- save slots ----------
+  S.slots = {
+    enter(a) { S.slots.a = a || { mode: 'load' }; },
+    frame(ctx) {
+      const a = S.slots.a; bg(ctx);
+      txt(ctx, a.mode === 'save' ? 'Save to which slot?' : 'Load which save?', G.W / 2, 40, 16, '#ffd23f');
+      for (let i = 0; i < 3; i++) {
+        const info = Save.slotInfo(i), y = 70 + i * 74;
+        const label = info ? ('Slot ' + (i + 1) + ': ' + D.modes[info.p.mode].name + '  |  ' + info.p.total + ' collected  |  ' + info.p.unlocked.length + ' heroes  |  ' + info.p.bossesBeaten.length + ' bosses') : 'Slot ' + (i + 1) + ': empty';
+        if (btn(ctx, 40, y, G.W - 80, 56, label, { disabled: a.mode === 'load' && !info, size: 10 })) {
+          if (a.mode === 'save') { Save.saveSlot(i, G.P); G.P.lastSlot = i; persist(); S.toast = 'Saved to slot ' + (i + 1); go(a.back || 'squad'); }
+          else { G.P = Save.loadSlot(i); persist(); go('squad'); }
+        }
+        if (info) txt(ctx, new Date(info.when).toLocaleString() + '  -  next: ' + D.worlds[info.p.world].name, G.W / 2, y + 48, 8, '#aaa');
+      }
+      if (btn(ctx, 10, 10, 60, 22, 'BACK')) go(a.back || 'title');
+    }
+  };
+  // ---------- text scenes (opening / ending; placeholders until written) ----------
+  S.scene = {
+    enter(a) { S.scene.a = a; S.scene.i = 0; S.scene.ct = 0; },
+    frame(ctx, dt) {
+      const a = S.scene.a; S.scene.ct += dt; Input.mode = 'menu';
+      if (!Assets.drawFull(ctx, a.art || 'ui_opening', G.W, G.H, 0.5)) bg(ctx);
+      for (let i = 0; i <= S.scene.i && i < a.lines.length; i++) txt(ctx, a.lines[i], G.W / 2, 60 + i * 26, i === S.scene.i ? 13 : 11, i === S.scene.i ? '#fff' : '#999');
+      txt(ctx, 'tap to continue', G.W / 2, G.H - 14, 9, '#777');
+      if (Input.taps.length || Input.btn.attack.pressed || Input.keyPressed.Enter || Input.keyPressed.Space) {
+        S.scene.i++; if (S.scene.i >= a.lines.length) a.next();
+      }
+    }
+  };
+  // ---------- squad select (between rounds; save here) ----------
+  S.squad = {
+    enter() {
+      const P = G.P; Input.mode = 'menu';
+      const fixed = S.fixedSquad(P);
+      S.squad.sel = fixed || P.squad.filter(id => P.unlocked.includes(id)).slice(0, 3);
+      if (P.unlocked.includes('dad') && !S.squad.sel.includes('dad')) S.squad.sel = ['dad'].concat(S.squad.sel).slice(0, 3);
+      for (const id of D.heroOrder) if (S.squad.sel.length < 3 && P.unlocked.includes(id) && !S.squad.sel.includes(id)) S.squad.sel.push(id);
+    },
+    frame(ctx, dt) {
+      const P = G.P; bg(ctx); Input.mode = 'menu';
+      const wd = D.worlds[P.world], fixed = S.fixedSquad(P);
+      txt(ctx, 'Pick your squad of three', G.W / 2, 22, 15, '#ffd23f');
+      txt(ctx, 'Next: ' + (P.carBroken !== false ? 'the Coupe is wrecked (10%)' : '') + '  |  Collected ' + P.total + ' (cart ' + P.carts + ', VHS ' + P.vhs + ')  |  ' + D.modes[P.mode].name, G.W / 2, 38, 8, '#aaa');
+      const ids = D.heroOrder, cols = 6, cw = Math.min(96, (G.W - 40) / cols), ch = 70;
+      ids.forEach((id, i) => {
+        const x = 20 + (i % cols) * cw + (G.W - 40 - cols * cw) / 2, y = 50 + Math.floor(i / cols) * (ch + 6);
+        const un = P.unlocked.includes(id), on = S.squad.sel.includes(id), hd = D.heroes[id];
+        ctx.fillStyle = on ? '#ffd23f' : '#222'; ctx.fillRect(x, y, cw - 6, ch);
+        if (un) {
+          if (Assets.has('hero_' + id + '_portrait')) Assets.draw(ctx, 'hero_' + id + '_portrait', x + (cw - 6) / 2, y + 46, 40, 0, {});
+          else { ctx.fillStyle = hd.color; ctx.fillRect(x + (cw - 6) / 2 - 18, y + 6, 36, 40); }
+          txt(ctx, hd.name.length > 13 ? hd.name.split(' ').slice(-1)[0] : hd.name, x + (cw - 6) / 2, y + 60, 8, on ? '#000' : '#fff');
+          if (on) txt(ctx, String(S.squad.sel.indexOf(id) + 1), x + 8, y + 12, 10, '#000');
+          const locked = (id === 'dad' && P.unlocked.includes('dad')) || fixed;
+          if (!locked && Input.tapIn(x, y, cw - 6, ch)) {
+            if (on) S.squad.sel.splice(S.squad.sel.indexOf(id), 1);
+            else if (S.squad.sel.length < 3) S.squad.sel.push(id);
+            FX.blip(700, 0.03);
+          }
+        } else {
+          if (Assets.has('hero_' + id + '_silhouette')) Assets.draw(ctx, 'hero_' + id + '_silhouette', x + (cw - 6) / 2, y + 50, 44, 0, {});
+          else { ctx.fillStyle = '#000'; ctx.fillRect(x + (cw - 6) / 2 - 18, y + 6, 36, 40); }
+          const u = D.unlocks.find(u => u.hero === id);
+          txt(ctx, '???  ' + (u ? u.at : ''), x + (cw - 6) / 2, y + 60, 8, '#777');
+        }
+      });
+      if (fixed) txt(ctx, 'The final squad is set.', G.W / 2, 216, 9, '#f9c');
+      else if (P.unlocked.includes('dad')) txt(ctx, 'Michael Scott Winslow is always in the squad now.', G.W / 2, 216, 9, '#f9c');
+      else { const nx = D.unlocks.find(u => !P.unlocked.includes(u.hero)); if (nx) txt(ctx, 'Next hero at ' + nx.at + ' collected', G.W / 2, 216, 9, '#9cf'); }
+      const ready = S.squad.sel.length === 3 || (S.squad.sel.length > 0 && S.squad.sel.length === P.unlocked.length);
+      if (btn(ctx, G.W - 170, G.H - 46, 150, 34, 'START \u25b6', { disabled: !ready, col: '#2a6a2a', size: 13 })) {
+        P.squad = S.squad.sel.slice(); persist(); go('card');
+      }
+      if (btn(ctx, 20, G.H - 46, 90, 34, 'SAVE')) go('slots', { mode: 'save', back: 'squad' });
+      if (btn(ctx, 120, G.H - 46, 90, 34, 'TITLE')) go('title');
+      if (S.toast) { txt(ctx, S.toast, G.W / 2, G.H - 60, 10, '#6f6'); S.toastT = (S.toastT || 0) + dt; if (S.toastT > 2) { S.toast = null; S.toastT = 0; } }
+    }
+  };
+  S.fixedSquad = function (P) { return P.world === 'amazon' ? ['dad', 'djbooboo', 'claude'] : null; };
+  // ---------- title card ----------
+  S.card = {
+    frame(ctx, dt) {
+      t += dt; const wd = D.worlds[G.P.world];
+      if (!Assets.drawFull(ctx, 'titlecard_' + G.P.world, G.W, G.H)) {
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, G.W, G.H);
+        const parts = wd.card.split(', '), year = parts.pop();
+        ctx.globalAlpha = Math.min(1, t * 1.5);
+        txt(ctx, parts.join(', '), G.W / 2, G.H / 2 - 4, 20, '#fff');
+        txt(ctx, year, G.W / 2, G.H / 2 + 24, 16, '#ffd23f');
+        ctx.globalAlpha = 1;
+      }
+      if (t > 2.6 || (t > 0.4 && (Input.taps.length || Input.keyPressed.Enter))) S.startBattle();
+    }
+  };
+  S.startBattle = function () {
+    const P = G.P;
+    Battle.start(P, P.world, { squad: S.fixedSquad(P) || P.squad });
+    go('battle');
+  };
+  // ---------- battle ----------
+  S.battle = {
+    frame(ctx, dt) {
+      Input.mode = 'battle';
+      if (S.paused) { Battle.draw(ctx); return S.pauseMenu(ctx); }
+      if (Input.tapIn(G.W - 34, 0, 34, 26) || Input.keyPressed.Escape || Input.keyPressed.KeyP) { S.paused = true; return; }
+      Battle.update(dt); Battle.draw(ctx);
+      if (Battle.result === 'win' && Battle.endT > 1.4) S.roundWon();
+      if (Battle.result === 'lose' && Battle.endT > 2.2) go('lost');
+    }
+  };
+  S.pauseMenu = function (ctx) {
+    Input.mode = 'menu';
+    ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(0, 0, G.W, G.H);
+    txt(ctx, 'PAUSED', G.W / 2, 90, 20, '#ffd23f');
+    if (btn(ctx, G.W / 2 - 80, 130, 160, 30, 'RESUME') || Input.keyPressed.Escape) S.paused = false;
+    if (btn(ctx, G.W / 2 - 80, 170, 160, 30, 'QUIT TO TITLE')) { S.paused = false; Battle.active = false; go('title'); }
+    txt(ctx, 'Quitting keeps your progress from before this round.', G.W / 2, 220, 8, '#aaa');
+  };
+  S.roundWon = function () {
+    const P = G.P, wd = D.worlds[P.world];
+    if (wd.boss) {
+      if (!P.bossesBeaten.includes(wd.boss)) P.bossesBeaten.push(wd.boss);
+      if (P.world === 'jersey') P.endgame.seanBeaten = true;
+      if (P.world === 'jls') P.endgame.pigeonBeaten = true;
+      if (P.world === 'amazon') { P.endgame.finished = true; persist(); return go('scene', { lines: D.text.ending, art: 'ui_ending', next: () => go('title') }); }
+    }
+    P.rounds++; persist();
+    Runner.start(P); go('runner');
+  };
+  // ---------- lost: the Coupe exploded -> back to the last save ----------
+  S.lost = {
+    frame(ctx, dt) {
+      t += dt; Input.mode = 'menu';
+      ctx.fillStyle = '#200'; ctx.fillRect(0, 0, G.W, G.H);
+      txt(ctx, 'The Chrono Coupe exploded!', G.W / 2, 100, 18, '#f66');
+      const P = G.P, has = P.lastSlot != null && Save.slotInfo(P.lastSlot);
+      txt(ctx, has ? 'Going back to your last save (slot ' + (P.lastSlot + 1) + ').' : 'No save yet - starting over with the first three heroes.', G.W / 2, 130, 10, '#fff');
+      if (t > 0.8 && btn(ctx, G.W / 2 - 80, 170, 160, 32, 'OK')) {
+        if (has) G.P = Save.loadSlot(P.lastSlot); else { const m = P.mode; G.P = Save.fresh(m); G.P.seenOpening = true; }
+        persist(); go('squad');
+      }
+    }
+  };
+  // ---------- runner ----------
+  S.runner = {
+    frame(ctx, dt) {
+      Input.mode = 'runner';
+      Runner.update(dt); Runner.draw(ctx); FX.update(dt);
+      if (Runner.done) S.runDone();
+    }
+  };
+  S.runDone = function () {
+    const P = G.P, R = Runner;
+    const before = P.total;
+    P.carts += R.got.cart; P.vhs += R.got.vhs;
+    P.total = P.carts * D.collectibleValue.cart + P.vhs * D.collectibleValue.vhs;
+    P.world = R.result || R.randomWorld(P, false);
+    P.carBroken = true;
+    const newly = [];
+    for (const u of D.unlocks) if (P.total >= u.at && !P.unlocked.includes(u.hero)) { P.unlocked.push(u.hero); newly.push(u.hero); }
+    persist();
+    go('runresult', { before, newly, gate: R.gateHit });
+  };
+  S.runresult = {
+    enter(a) { S.runresult.a = a; },
+    frame(ctx, dt) {
+      t += dt; const a = S.runresult.a, P = G.P; Input.mode = 'menu';
+      if (a.gate) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, G.W, G.H); txt(ctx, 'The light fades...', G.W / 2, 120, 16, '#000'); }
+      else { bg(ctx); txt(ctx, 'Time jump complete', G.W / 2, 60, 16, '#ffd23f'); }
+      const col = a.gate ? '#000' : '#fff';
+      txt(ctx, 'Cartridges +' + Runner.got.cart + '   VHS +' + Runner.got.vhs + '   Distance ' + Runner.score, G.W / 2, 150, 11, col);
+      txt(ctx, 'Collected this playthrough: ' + a.before + ' \u2192 ' + P.total, G.W / 2, 172, 11, col);
+      txt(ctx, Runner.crashed ? 'You crashed into: ' + crashName(Runner.crashed) : '', G.W / 2, 196, 10, a.gate ? '#000' : '#f9c');
+      if (t > 0.8 && (btn(ctx, G.W / 2 - 70, 230, 140, 30, 'NEXT') || Input.keyPressed.Enter)) {
+        if (a.newly.length) go('reveal', { list: a.newly.slice() }); else go('squad');
+      }
+    }
+  };
+  function crashName(o) { return o.type === 'debris' ? D.debris[o.id].name : o.type === 'sentry' ? 'the chrome sentry' : o.type === 'parked' ? 'the parked Coupe' : o.type; }
+  // ---------- unlock reveal: silhouette, then the name drops in one word at a time ----------
+  S.reveal = {
+    enter(a) { S.reveal.a = a; S.reveal.ct = 0; },
+    frame(ctx, dt) {
+      const a = S.reveal.a, id = a.list[0], hd = D.heroes[id]; S.reveal.ct += dt; const ct = S.reveal.ct;
+      Input.mode = 'menu';
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, G.W, G.H);
+      txt(ctx, 'NEW HERO', G.W / 2, 40, 14, '#ffd23f');
+      const showArt = ct > 1.2 + hd.words.length * 0.7;
+      const k = showArt ? 'hero_' + id + '_idle' : 'hero_' + id + '_silhouette';
+      if (Assets.has(k)) Assets.draw(ctx, k, G.W / 2, 220, 120, ct, {});
+      else { ctx.fillStyle = showArt ? hd.color : '#222'; ctx.fillRect(G.W / 2 - 35, 100, 70, 120); ctx.strokeStyle = '#555'; ctx.strokeRect(G.W / 2 - 35, 100, 70, 120); }
+      const n = Math.max(0, Math.min(hd.words.length, Math.floor((ct - 1.2) / 0.7) + 1));
+      if (ct > 1.2) {
+        const shown = hd.words.slice(0, n);
+        const drop = ((ct - 1.2) % 0.7) / 0.7;
+        shown.forEach((w, i) => { const last = i === n - 1 && n <= hd.words.length && ct - 1.2 < hd.words.length * 0.7; txt(ctx, w, G.W / 2 - (shown.length - 1) * 60 + i * 120, 260 - (last ? (1 - Math.min(1, drop * 2)) * 40 : 0), 22, '#fff'); });
+      }
+      if (showArt && ct > 2 + hd.words.length * 0.7) {
+        txt(ctx, 'tap to continue', G.W / 2, G.H - 14, 9, '#777');
+        if (Input.taps.length || Input.keyPressed.Enter) { a.list.shift(); if (a.list.length) go('reveal', a); else go('squad'); }
+      }
+    }
+  };
+  return S;
+})();

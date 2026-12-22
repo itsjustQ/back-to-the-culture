@@ -1,0 +1,586 @@
+// The brawl: Chrono Coupe in the middle, squad of three, waves from the sides.
+window.Battle = (function () {
+  const D = window.DATA;
+  const B = { active: false };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  B.rnd = rnd; B.pick = pick;
+
+  // ---------------- setup ----------------
+  B.start = function (P, worldId, opts) {
+    opts = opts || {};
+    const W = G.W, gy = D.physics.groundY;
+    B.P = P; B.world = worldId; B.wd = D.worlds[worldId];
+    B.mode = D.modes[P.mode] || D.modes.easy;
+    B.W = W; B.gy = gy; B.t = 0; B.result = null; B.endT = 0; B.paused = false;
+    B.car = { x: W / 2, w: D.car.width, h: D.car.height, cond: D.car.start, slows: [], freeze: 0, flash: 0, dmgFlash: 0 };
+    B.enemies = []; B.projs = []; B.agents = []; B.echoes = []; B.cage = 0; B.bossDefs = [];
+    B.platforms = [];
+    for (const p of (B.wd.platforms || [])) B.platforms.push({ x1: p[0] * W, x2: (p[0] + p[2]) * W, y: p[1] });
+    B.squadIds = (opts.squad || P.squad).slice(0, 3);
+    B.squad = B.squadIds.map(id => B.makeHero(id));
+    B.ai = 0; B.swapT = 0; B.spooksScared = 0;
+    const h = B.squad[0]; h.x = B.car.x - 90; h.y = gy; h.fieldTime = 0;
+    // difficulty
+    const m = B.mode, f = Math.min(1, P.total / D.meterFullAt);
+    B.trueMeter = m.stars[0] + (m.stars[1] - m.stars[0]) * f;
+    B.stars = Math.max(0, B.trueMeter + rnd(-D.nudge, D.nudge));
+    B.label = B.stars + (B.wd.labelAdj || 0) + (B.wd.boss ? 0.5 : 0);
+    B.buildPool();
+    B.waveT = D.waves.firstWaveDelay; B.waveN = 0;
+    B.bossWorld = !!B.wd.boss; B.boss = null; B.bossDown = false;
+    if (B.bossWorld) B.bossSpawnT = 1.5;
+    FX.clear(); B.active = true;
+  };
+  B.makeHero = function (id) {
+    const def = D.heroes[id];
+    return { id, def, x: 0, y: D.physics.groundY, vy: 0, vx: 0, face: 1, onGround: true, w: 28, h: 64, ko: false, koWhy: '', bullets: 0,
+      stun: 0, pin: 0, animal: null, animalT: 0, combo: 0, comboT: 9, busy: 0, cd: 0, t: 0, anim: 'idle', animT: 0, fieldTime: 0,
+      dmgMult: 1, d: {}, isEcho: false };
+  };
+  B.hero = function () { return B.squad[B.ai]; };
+  B.heroWeight = function (h) {
+    if (h.animal) return D.animals[h.animal].weight;
+    if (h.id === 'chompy' && h.d.powered) return D.heroes.chompy.poweredWeight;
+    return h.def.weight;
+  };
+  // ---------------- enemy pool + waves ----------------
+  B.buildPool = function () {
+    const wd = B.wd, groups = ['swarm', 'squad', 'elite', 'mini'];
+    const home = {}, guest = {};
+    for (const g of groups) { home[g] = []; guest[g] = []; }
+    for (const id in D.enemies) {
+      const e = D.enemies[id];
+      if (!home[e.group]) continue;
+      if (wd.cast.includes(id)) { home[e.group].push(id); continue; }
+      if (wd.closed) continue;
+      const follower = e.follows && B.squadIds.includes(e.follows);
+      const typeGuest = (e.guest || []).includes(wd.type) && !(D.worlds[e.home] && D.worlds[e.home].closed);
+      if (follower || typeGuest) guest[e.group].push(id);
+    }
+    B.pool = { home, guest };
+  };
+  function rollGroup() {
+    const odds = D.waves.odds, P = B.pool; let tot = 0; const c = [];
+    for (const g in odds) if (P.home[g].length || P.guest[g].length) { c.push(g); tot += odds[g]; }
+    if (!c.length) return null;
+    let r = Math.random() * tot;
+    for (const g of c) { r -= odds[g]; if (r <= 0) return g; }
+    return c[c.length - 1];
+  }
+  function pickFrom(g) {
+    const P = B.pool, hm = P.home[g], gs = P.guest[g];
+    if (gs.length && (!hm.length || Math.random() < D.waves.guestChance)) return pick(gs);
+    return hm.length ? pick(hm) : null;
+  }
+  B.spawnWave = function () {
+    const halves = B.wd.summoner ? 1 : 2, wv = D.waves, s = B.stars;
+    const hs = [];
+    for (let i = 0; i < halves; i++) { const g = rollGroup(); if (g) hs.push({ g, size: wv.halfBase[g] + wv.halfGrowth[g] * s }); }
+    // mini boss halves are summed then rounded down
+    let miniSum = 0; for (const h of hs) if (h.g === 'mini') miniSum += h.size;
+    let miniDone = false;
+    const side = Math.random() < 0.5 ? -1 : 1, list = [];
+    for (const h of hs) {
+      let n;
+      if (h.g === 'mini') { if (miniDone) continue; n = Math.floor(miniSum); miniDone = true; }
+      else n = Math.round(h.size);
+      let fam = null, famIdx = 0;
+      for (let i = 0; i < n; i++) {
+        let id;
+        if (fam) { id = fam[famIdx++ % fam.length]; }
+        else {
+          id = pickFrom(h.g); if (!id) break;
+          const famName = D.enemies[id].family;
+          if (famName && h.g === 'squad') { fam = Object.keys(D.enemies).filter(k => D.enemies[k].family === famName); famIdx = fam.indexOf(id) + 1; }
+        }
+        list.push(id);
+      }
+    }
+    let cost = 0, i = 0;
+    for (const id of list) {
+      if (B.enemies.length >= wv.maxOnField) break;
+      cost += wv.cost[D.enemies[id].group] || 0;
+      B.spawnEnemy(id, side, i++);
+    }
+    if (B.wd.summoner) cost *= 2;
+    const gap = Math.max(0, wv.baseGapAt0 * (1 - s / wv.baseGapZeroAtStars));
+    B.waveT = gap + wv.perCost * cost + (list.length ? 0 : 3);
+    B.waveN++;
+  };
+  // ---------------- enemies ----------------
+  B.spawnEnemy = function (id, side, idx, opts) {
+    const def = D.enemies[id]; if (!def) return null;
+    opts = opts || {};
+    const hp = def.hpRaw || (typeof def.hp === 'number' ? D.hpTiers[def.hp] : 18);
+    const e = { id, def, side, x: opts.x != null ? opts.x : (side < 0 ? -30 - (idx || 0) * 30 : B.W + 30 + (idx || 0) * 30),
+      y: B.gy - (def.alt || 0), w: def.w || 34, h: def.h || 60, hp, maxHp: hp, weight: def.weight, kinds: def.kinds || [],
+      face: side < 0 ? 1 : -1, t: 0, at: rnd(0, 0.5), stun: 0, flee: 0, windup: 0, dead: false, deathT: 0, st: {}, hitFlash: 0, air: !!def.alt };
+    if (opts.hp) { e.hp = e.maxHp = opts.hp; }
+    Object.assign(e, opts.extra || {});
+    B.enemies.push(e);
+    const beh = Enemies[def.beh] || Bosses[def.beh];
+    if (beh && beh.init) beh.init(e);
+    return e;
+  };
+  B.alive = function () { return B.enemies.filter(e => !e.dead && !e.hidden); };
+  B.onScreen = function (e) { return e.x > -10 && e.x < B.W + 10; };
+  B.carEdge = function (e) { return B.car.x + (e.x < B.car.x ? -1 : 1) * (B.car.w / 2 + e.w / 2 - 6); };
+  // damage an enemy. src: {h (hero obj), good:[kinds], mult, kill, swat, noBonus}
+  B.hitEnemy = function (e, tier, src) {
+    if (!e || e.dead || e.hidden || e.invuln) return 0;
+    src = src || {};
+    const h = src.h;
+    if (h && e.def.immuneTo && e.def.immuneTo.includes(h.id)) { FX.text(e.x, e.y - e.h, 'immune', '#aaa'); return 0; }
+    let ti = D.tierOrder.indexOf(tier), bonus = false;
+    if (!src.noBonus && src.good && src.good.some(k => e.kinds.includes(k)) && ti < 3) { ti++; bonus = true; }
+    const t2 = D.tierOrder[ti];
+    if (Bosses[e.def.beh] && Bosses[e.def.beh].onHit && Bosses[e.def.beh].onHit(e, t2, src) === false) return 0;
+    let amt = src.kill ? e.hp : D.dmg[t2] * (src.mult != null ? src.mult : (h ? h.dmgMult : 1));
+    if (t2 === 'heavy' && (src.mult == null || src.mult >= 1) && e.windup > 0) { e.windup = 0; e.st.cancelled = true; FX.text(e.x, e.y - e.h - 10, 'CANCEL', '#0ff'); }
+    if (t2 === 'heavy' && e.windup > 0) { e.windup = 0; e.st.cancelled = true; }
+    e.hp -= amt; e.hitFlash = 0.12;
+    FX.spark(e.x + rnd(-6, 6), e.y - e.h / 2 + rnd(-8, 8), t2, bonus);
+    if (e.hp <= 0) B.killEnemy(e, src);
+    return amt;
+  };
+  B.killEnemy = function (e, src) {
+    if (e.dead) return;
+    e.dead = true; e.deathT = 0; e.hp = 0; e.windup = 0;
+    const beh = Enemies[e.def.beh] || Bosses[e.def.beh];
+    if (beh && beh.onDeath) beh.onDeath(e, src || {});
+    if (e.id === 'heli') FX.text(e.x, e.y, 'pilot bails!', '#fff');
+    FX.blip(180, 0.08);
+  };
+  // ---------------- car ----------------
+  B.dmgCar = function (tier, opts) {
+    if (B.result) return;
+    opts = opts || {};
+    let amt = (typeof tier === 'number' ? tier : D.dmg[tier]) * B.mode.carMult * (opts.half ? 0.5 : 1);
+    B.car.cond -= amt; B.car.dmgFlash = 0.15;
+    FX.text(B.car.x + rnd(-30, 30), B.gy - B.car.h - 6, '-' + (Math.round(amt * 10) / 10) + '%', '#f44');
+    if (opts.slow) B.addSlow();
+    if (B.car.cond <= 0) { B.car.cond = 0; B.lose(); }
+  };
+  B.addSlow = function () {
+    const c = B.car; c.slows.push(D.car.slowDuration);
+    if (c.slows.length > D.car.slowMaxStacks) c.slows.sort((a, b) => b - a).length = D.car.slowMaxStacks;
+  };
+  B.lose = function () { if (B.result) return; B.result = 'lose'; B.endT = 0; FX.boom(B.car.x, B.gy - 20, 70); FX.blip(80, 0.5, 0.06); };
+  B.win = function () { if (B.result) return; B.result = 'win'; B.endT = 0; FX.blip(880, 0.2); };
+  // ---------------- heroes ----------------
+  B.ko = function (h, why) {
+    if (h.ko || h.isEcho) return;
+    h.ko = true; h.koWhy = why || 'KO'; h.busy = 0; h.d.hover = false;
+    FX.text(h.x, h.y - h.h - 4, 'KO! swap', '#f66');
+    FX.blip(120, 0.15);
+  };
+  B.canAct = function (h) { return !h.ko && h.stun <= 0 && !(h.id === 'vox' && B.voxLocked) && !(h.id === 'djbooboo' && B.djLocked()); };
+  B.djLocked = function () { const c = B.car.cond, d = D.heroes.djbooboo; return c >= d.lockLow && c <= d.lockHigh; };
+  B.heroBox = function (h) { const w = h.id === 'chompy' && h.d.powered ? 46 : (h.animal ? 30 : h.w), hh = h.id === 'chompy' && h.d.powered ? 96 : (h.animal ? 34 : h.h); return { x1: h.x - w / 2, x2: h.x + w / 2, y1: h.y - hh, y2: h.y }; };
+  B.startSwap = function (forced) {
+    if (B.swapT > 0) return;
+    const h = B.hero();
+    if (h.id === 'djbooboo' && !B.djLocked() && !h.ko) Heroes.djbooboo.shout(B, h, true);
+    h.anim = 'swapout'; h.animT = 0;
+    B.swapT = D.swapOut; B.swapForced = !!forced;
+    FX.blip(520, 0.05);
+  };
+  function finishSwap() {
+    const out = B.hero();
+    const next = (B.ai + 1) % B.squad.length;
+    const h = B.squad[next];
+    h.x = out.x; h.y = out.y; h.vy = out.vy; h.onGround = out.onGround; h.face = out.face;
+    h.ko = false; h.bullets = 0; h.fieldTime = 0; h.busy = 0; h.combo = 0; h.comboT = 9; h.pin = 0; h.stun = 0; h.anim = 'recover'; h.animT = 0; h.d.hover = false;
+    if (out.id === 'chompy') Heroes.chompy.shrink(B, out);
+    if (Heroes[out.id].onSwapOut) Heroes[out.id].onSwapOut(B, out);
+    B.ai = next;
+    if (Heroes[h.id].onSwapIn) Heroes[h.id].onSwapIn(B, h);
+    // DJ Boo Boo crossfade: the hero you left keeps fighting 3 s at half damage, cooldowns reset
+    if (h.id === 'djbooboo' && !B.djLocked() && !out.ko && out.id !== 'djbooboo') {
+      const e = B.makeHero(out.id); Object.assign(e, { x: out.x, y: out.y, face: out.face, onGround: out.onGround, isEcho: true, dmgMult: 0.5, cd: 0, echoT: D.heroes.djbooboo.crossfade, d: {} });
+      B.echoes.push(e); FX.say(h, 'Crossfade!', 1.2);
+    }
+  }
+  function updateHeroPhysics(h, dt, mx, jumpPressed) {
+    const def = h.def;
+    let sp = def.speed * (h.animal ? 0.9 : 1);
+    const blocked = h.ko || h.stun > 0 || h.pin > 0 || B.cage > 0 || (h.id === 'vox' && B.voxLocked) || (h.id === 'djbooboo' && B.djLocked()) || h.d.locked;
+    if (blocked) mx = 0;
+    if (h.busy > 0 && h.d.lockMove) mx = 0; else if (h.busy > 0) mx *= 0.4;
+    if (h.d.drive) mx = 0;
+    h.vx = mx * sp + (h.push || 0); h.push = 0;
+    if (mx) h.face = mx > 0 ? 1 : -1;
+    if (jumpPressed && h.onGround && !blocked) { h.vy = -Math.sqrt(2 * D.physics.gravity * def.jump); h.onGround = false; }
+    const prevY = h.y;
+    h.x = Math.max(12, Math.min(B.W - 12, h.x + h.vx * dt));
+    if (!h.d.hover) { h.vy += D.physics.gravity * dt; h.y += h.vy * dt; }
+    h.onGround = false;
+    if (h.y >= B.gy) { h.y = B.gy; h.vy = 0; h.onGround = true; }
+    else if (h.vy >= 0) {
+      const tops = B.platforms.concat([{ x1: B.car.x - B.car.w / 2 + 6, x2: B.car.x + B.car.w / 2 - 6, y: B.gy - B.car.h }]);
+      for (const p of tops) if (h.x > p.x1 && h.x < p.x2 && prevY <= p.y + 1 && h.y >= p.y) { h.y = p.y; h.vy = 0; h.onGround = true; break; }
+    }
+  }
+  // ---------------- update ----------------
+  B.update = function (dt) {
+    if (!B.active) return;
+    B.t += dt;
+    FX.update(dt);
+    if (B.result) { B.endT += dt; updateEnemies(dt * 0.3); return; }
+    const c = B.car;
+    // car repair
+    for (let i = c.slows.length - 1; i >= 0; i--) { c.slows[i] -= dt; if (c.slows[i] <= 0) c.slows.splice(i, 1); }
+    if (c.freeze > 0) c.freeze -= dt;
+    else c.cond = Math.min(D.car.max, c.cond + D.car.repairPerSec * (1 - D.car.slowPerStack * c.slows.length) * dt);
+    c.dmgFlash = Math.max(0, c.dmgFlash - dt);
+    if (c.cond >= D.car.max && !B.bossWorld) { B.win(); return; }
+    // boss spawn
+    if (B.bossWorld && B.bossSpawnT != null) { B.bossSpawnT -= dt; if (B.bossSpawnT <= 0) { B.bossSpawnT = null; Bosses.spawnBoss(B, B.wd.boss); } }
+    // waves
+    B.waveT -= dt;
+    if (B.waveT <= 0) B.spawnWave();
+    // lockouts
+    B.voxLocked = B.enemies.some(e => !e.dead && e.def.locksOut === 'vox' && B.onScreen(e));
+    B.cage = Math.max(0, B.cage - dt);
+    // squad timers
+    for (const h of B.squad) { h.cd = Math.max(0, h.cd - dt); if (h.animal) { h.animalT -= dt; if (h.animalT <= 0) { h.animal = null; FX.puff(h.x, h.y); } } }
+    const h = B.hero();
+    h.t += dt; h.animT += dt;
+    h.stun = Math.max(0, h.stun - dt); h.pin = Math.max(0, h.pin - dt);
+    h.busy = Math.max(0, h.busy - dt); if (h.busy <= 0) h.comboT += dt;
+    if (h.comboT > D.comboWindow && h.busy <= 0) h.combo = 0;
+    // swapping
+    let mx = Input.moveX, jp = Input.btn.jump.pressed, ap = Input.btn.attack.pressed, ah = Input.btn.attack.down;
+    if (B.swapT > 0) {
+      B.swapT -= dt; mx = 0; jp = ap = ah = false;
+      if (B.swapT <= 0) { B.swapT = 0; finishSwap(); }
+    } else if (Input.btn.swap.pressed) { B.startSwap(); }
+    const hh = B.hero();
+    if (B.swapT <= 0) {
+      hh.fieldTime += dt;
+      // Claude glitch: after 15 s on the field he acts randomly
+      if (hh.id === 'claude' && hh.fieldTime > D.heroes.claude.glitchAfter) {
+        if (!hh.d.gT || hh.d.gT <= 0) { hh.d.gT = rnd(0.4, 1); hh.d.gMx = pick([-1, 0, 1]); hh.d.gA = Math.random() < 0.5; }
+        hh.d.gT -= dt; mx = hh.d.gMx; ap = hh.d.gA && Math.random() < 0.1; ah = false;
+      }
+    }
+    updateHeroPhysics(hh, dt, mx, jp);
+    // anim choice
+    if (B.swapT <= 0 && hh.busy <= 0 && !(hh.anim === 'recover' && hh.animT < 0.3)) {
+      const na = hh.ko ? 'ko' : !hh.onGround ? (hh.vy < 0 ? 'jump_up' : 'jump_down') : Math.abs(hh.vx) > 5 ? 'walk' : 'idle';
+      if (na !== hh.anim) { hh.anim = na; hh.animT = 0; }
+    }
+    const H = Heroes[hh.id];
+    const caged = B.cage > 0, bodyFree = ['ace', 'mike', 'djbooboo'].includes(hh.id);
+    if (B.swapT <= 0 && B.canAct(hh) && (!caged || bodyFree)) {
+      if (hh.animal) Heroes.animalAttack(B, hh, ap);
+      else {
+        if (ap) hh.buffer = 0.25;
+        if (hh.buffer > 0 && hh.busy <= 0) { hh.buffer = 0; H.attack(B, hh); }
+        if (ah && H.hold) H.hold(B, hh, dt);
+      }
+    }
+    if (hh.buffer > 0) hh.buffer -= dt;
+    if (H.update) H.update(B, hh, dt, true);
+    // ace cooldowns keep ticking for everyone (done above); passive updates for benched heroes
+    for (const o of B.squad) if (o !== hh && Heroes[o.id].bench) Heroes[o.id].bench(B, o, dt);
+    // echoes (crossfade / turned dark heroes)
+    for (let i = B.echoes.length - 1; i >= 0; i--) {
+      const e = B.echoes[i]; e.echoT -= dt; e.t += dt; e.animT += dt; e.busy = Math.max(0, e.busy - dt); if (e.busy <= 0) e.comboT += dt;
+      if (e.comboT > D.comboWindow && e.busy <= 0) e.combo = 0;
+      const EH = Heroes[e.id];
+      if (e.busy <= 0 && !(e.id === 'ace' && e.cd > 0)) EH.attack(B, e);
+      if (EH.hold) EH.hold(B, e, dt);
+      e.cd = Math.max(0, e.cd - dt);
+      if (EH.update) EH.update(B, e, dt, false);
+      if (!e.d.drive) { e.vy += D.physics.gravity * dt; e.y = Math.min(B.gy, e.y + e.vy * dt); if (e.y >= B.gy) e.vy = 0; }
+      if (e.echoT <= 0) { B.echoes.splice(i, 1); FX.puff(e.x, e.y); }
+    }
+    // agents
+    Heroes.updateAgents(B, dt);
+    updateEnemies(dt);
+    updateProjs(dt);
+    if (B.boss && B.boss.dead && !B.bossDown) { B.bossDown = true; B.bossDownT = 0; }
+    if (B.bossDown) { B.bossDownT += dt; if (B.bossDownT > 1.6) B.win(); }
+  };
+  function updateEnemies(dt) {
+    const hh = B.hero();
+    B.spooksScared = B.squad.some(h => h.id === 'chompy' && h.d.powered) && B.hero().id === 'chompy';
+    for (let i = B.enemies.length - 1; i >= 0; i--) {
+      const e = B.enemies[i];
+      e.t += dt; e.hitFlash = Math.max(0, e.hitFlash - dt);
+      if (e.dead) { e.deathT += dt; if (e.air) e.y = Math.min(B.gy, e.y + 160 * dt); if (e.deathT > 0.6) { e.gone = true; B.enemies.splice(i, 1); } continue; }
+      if (e.hidden) { const bh = Bosses[e.def.beh]; if (bh && bh.update) bh.update(e, dt); continue; }
+      if (e.stun > 0) { e.stun -= dt; continue; }
+      if (e.flee > 0) { // swatted: run away, come back after
+        e.flee -= dt; const away = e.x < B.car.x ? -1 : 1; e.face = away; e.x += away * Math.max(60, (e.def.speed || 60)) * dt; e.windup = 0; continue;
+      }
+      const beh = Enemies[e.def.beh] || Bosses[e.def.beh];
+      if (beh && beh.update) beh.update(e, dt);
+    }
+    // body blocking by the active hero
+    if (!hh.ko && B.swapT <= 0) {
+      const w = B.heroWeight(hh), bx = B.heroBox(hh);
+      for (const e of B.enemies) {
+        if (e.dead || e.hidden || e.weight > w || e.noBlock) continue;
+        if (e.y - e.h > bx.y2 || e.y < bx.y1 + 8) continue; // vertical overlap
+        const half = (bx.x2 - bx.x1) / 2 + e.w / 2 - 4;
+        const dx = e.x - hh.x;
+        const towardCar = Math.sign(B.car.x - e.x);
+        if (Math.abs(dx) < half && Math.sign(-dx) === towardCar && Math.abs(e.x - B.car.x) > Math.abs(hh.x - B.car.x) - 2) {
+          e.x = hh.x - towardCar * half; e.blocked = 0.1;
+          if (e.def.beh === 'roller') { B.killEnemy(e); FX.text(e.x, e.y - 20, 'blocked', '#fff'); }
+        }
+      }
+    }
+    for (const e of B.enemies) if (e.blocked > 0) e.blocked -= dt;
+  }
+  // ---------------- projectiles ----------------
+  // p: {x,y,vx,vy,kind,tier,friendly,src,life,r,onHit, slow, gravity, targetHero}
+  B.addProj = function (p) { p.t = 0; p.life = p.life || 4; p.r = p.r || 4; B.projs.push(p); return p; };
+  B.enemyShot = function (e, kind, tier, opts) {
+    opts = opts || {};
+    const tx = B.car.x + (e.x < B.car.x ? -B.car.w / 3 : B.car.w / 3), ty = B.gy - B.car.h / 2;
+    const sx = e.x + e.face * e.w / 2, sy = e.y - e.h * 0.6;
+    const sp = opts.speed || (kind === 'bullet' ? 300 : kind === 'cannon' ? 220 : 200);
+    const dx = tx - sx, dy = ty - sy, d = Math.hypot(dx, dy) || 1;
+    return B.addProj({ x: sx, y: sy, vx: dx / d * sp, vy: dy / d * sp, kind, tier, src: e, half: !!e.half, r: kind === 'cannon' || kind === 'bubble' ? 7 : 4, life: 5, slow: kind === 'goo' || kind === 'hotfix' });
+  };
+  function updateProjs(dt) {
+    const hh = B.hero(), hb = B.heroBox(hh), c = B.car;
+    for (let i = B.projs.length - 1; i >= 0; i--) {
+      const p = B.projs[i]; p.t += dt;
+      if (p.gravity) p.vy += p.gravity * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      let dead = p.t > p.life || p.x < -60 || p.x > B.W + 60 || p.y > B.gy + 4;
+      if (p.friendly) {
+        if (p.update) p.update(p, dt);
+        for (const e of B.enemies) {
+          if (dead) break;
+          if (e.dead || e.hidden || (p.hitSet && p.hitSet.has(e))) continue;
+          if (p.x > e.x - e.w / 2 - p.r && p.x < e.x + e.w / 2 + p.r && p.y > e.y - e.h - p.r && p.y < e.y + p.r) {
+            if (p.onHit) p.onHit(p, e); else B.hitEnemy(e, p.tier, p.srcInfo);
+            if (p.pierce) { p.hitSet = p.hitSet || new Set(); p.hitSet.add(e); } else dead = true;
+          }
+        }
+        if (p.y > B.gy && p.onGround) { p.onGround(p); dead = true; }
+      } else {
+        // hits the active hero standing in the way?
+        if (!hh.ko && B.swapT <= 0 && p.x > hb.x1 - p.r && p.x < hb.x2 + p.r && p.y > hb.y1 - p.r && p.y < hb.y2 + p.r) {
+          heroTakesProj(hh, p); dead = true;
+        } else if (p.kind !== 'zap' && p.x > c.x - c.w / 2 && p.x < c.x + c.w / 2 && p.y > B.gy - c.h - 4) {
+          if (p.kind === 'bomb') FX.boom(p.x, B.gy - 10, 34);
+          else if (p.kind === 'cannon' || p.kind === 'bubble') FX.boom(p.x, p.y, 18);
+          B.dmgCar(p.tier, { half: p.half, slow: p.slow });
+          if (p.onCar) p.onCar(p);
+          dead = true;
+        } else if (p.y >= B.gy && p.kind === 'bomb') { FX.boom(p.x, B.gy - 8, 26); dead = true; }
+      }
+      if (dead) B.projs.splice(i, 1);
+    }
+  }
+  function heroTakesProj(h, p) {
+    const w = B.heroWeight(h);
+    const k = p.kind;
+    if (k === 'bullet') {
+      if (h.def.catchesBullets && !h.animal) { FX.text(h.x, h.y - h.h - 4, 'caught!', '#ffd23f'); h.anim = 'catch'; h.animT = 0; return; }
+      if (w >= 4) { FX.spark(p.x, p.y, 'superlight'); return; }
+      h.bullets++;
+      const need = w <= 2 ? D.knockout.bulletsTier2 : D.knockout.bulletsTier3;
+      FX.spark(p.x, p.y, 'light');
+      if (h.bullets >= need) B.ko(h, 'shot');
+    } else if (k === 'cannon' || k === 'bomb' || k === 'bubble') {
+      FX.boom(p.x, p.y, 20); B.ko(h, k);
+    } else if (k === 'goo') {
+      h.pin = 3; FX.text(h.x, h.y - h.h, 'pinned!', '#8f8');
+    } else if (k === 'zap') { // Wizard's cat zap
+      if (p.onHero) p.onHero(p, h);
+    } else { FX.spark(p.x, p.y, 'light'); } // blasts, hotfix, bolts are simply blocked
+  }
+  // ---------------- queries ----------------
+  B.nearest = function (x, y, range, opts) {
+    opts = opts || {}; let best = null, bd = 1e9;
+    for (const e of B.enemies) {
+      if (e.dead || e.hidden || !B.onScreen(e)) continue;
+      if (opts.face && Math.sign(e.x - x) !== opts.face && Math.abs(e.x - x) > 10) continue;
+      if (opts.ground && e.air && e.y < B.gy - 120) continue;
+      if (opts.filter && !opts.filter(e)) continue;
+      const d = Math.hypot(e.x - x, (e.y - e.h / 2) - y);
+      if (d < range && d < bd) { bd = d; best = e; }
+    }
+    return best;
+  };
+  B.inRange = function (x, y, range, opts) {
+    opts = opts || {};
+    return B.enemies.filter(e => !e.dead && !e.hidden && B.onScreen(e) && (!opts.face || Math.sign(e.x - x) === opts.face || Math.abs(e.x - x) < 12)
+      && Math.abs(e.x - x) < range + e.w / 2 && (opts.dy == null || Math.abs((e.y - e.h / 2) - y) < opts.dy + e.h / 2));
+  };
+  // ---------------- drawing ----------------
+  B.draw = function (ctx) {
+    const W = B.W, gy = B.gy, wd = B.wd;
+    // background
+    if (!Assets.drawFull(ctx, 'bg_' + B.world, W, G.H)) {
+      const g = ctx.createLinearGradient(0, 0, 0, gy); g.addColorStop(0, wd.sky); g.addColorStop(1, '#000'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, gy);
+      ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.font = 'bold 28px monospace'; ctx.textAlign = 'center'; ctx.fillText(wd.name.toUpperCase(), W / 2, 120);
+      if (wd.type === 'arcade' || B.world === 'starfield') { ctx.fillStyle = '#fff'; for (let i = 0; i < 50; i++) ctx.fillRect((i * 97 + Math.floor(B.t * (i % 3 + 1) * 8)) % W, (i * 53) % gy, 1, 1); }
+      ctx.fillStyle = wd.ground; ctx.fillRect(0, gy, W, G.H - gy);
+    }
+    // platforms
+    ctx.fillStyle = '#8a6a4a';
+    for (const p of B.platforms) { ctx.fillStyle = wd.type === 'arcade' ? '#d03060' : '#667'; ctx.fillRect(p.x1, p.y, p.x2 - p.x1, 6); }
+    drawCar(ctx);
+    if (Bosses.drawBack) Bosses.drawBack(ctx);
+    // enemies
+    for (const e of B.enemies) drawEnemy(ctx, e);
+    // agents
+    Heroes.drawAgents(ctx, B);
+    // echoes
+    for (const e of B.echoes) drawHero(ctx, e, 0.45);
+    // hero
+    if (B.swapT <= 0 || B.swapT > 0) drawHero(ctx, B.hero(), 1);
+    // projectiles
+    for (const p of B.projs) drawProj(ctx, p);
+    if (Heroes.drawOverlay) Heroes.drawOverlay(ctx, B);
+    FX.draw(ctx);
+    FX.drawBubbles(ctx, W);
+    drawHUD(ctx);
+    if (B.result === 'lose') { ctx.fillStyle = 'rgba(0,0,0,' + Math.min(0.6, B.endT * 0.4) + ')'; ctx.fillRect(0, 0, W, G.H); }
+    if (B.result === 'win') { ctx.fillStyle = 'rgba(255,255,255,' + Math.min(0.9, B.endT * 0.6) + ')'; ctx.fillRect(0, 0, W, G.H); }
+  };
+  function drawCar(ctx) {
+    const c = B.car, gy = B.gy;
+    const key = B.result === 'lose' ? 'car_explode' : c.cond >= 100 || B.result === 'win' ? 'car_repaired' : c.cond < 25 ? 'car_heavy' : c.cond < 60 ? 'car_damaged' : 'car_intact';
+    if (B.result === 'win') { // flame trail
+      ctx.fillStyle = '#ff8a20'; for (let i = 0; i < 6; i++) ctx.fillRect(c.x - c.w / 2 - 20 - i * 18 - B.endT * 200, gy - 8 - (i % 2) * 4, 16, 6);
+    }
+    if (Assets.has(key)) Assets.draw(ctx, key, c.x, gy, c.h * 1.5, B.t, {});
+    else {
+      ctx.fillStyle = c.dmgFlash > 0 ? '#fff' : '#1aa6a6';
+      ctx.beginPath(); ctx.moveTo(c.x - c.w / 2, gy - 8); ctx.lineTo(c.x - c.w / 2 + 6, gy - c.h * 0.55); ctx.lineTo(c.x - 8, gy - c.h); ctx.lineTo(c.x + c.w / 2 - 20, gy - c.h); ctx.lineTo(c.x + c.w / 2, gy - c.h * 0.5); ctx.lineTo(c.x + c.w / 2, gy - 8); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ccd'; ctx.fillRect(c.x - 6, gy - c.h - 4, 30, 4);
+      ctx.fillStyle = (Math.floor(B.t * 4) % 2 && c.cond < 30) ? '#f33' : '#6cf'; ctx.fillRect(c.x - c.w / 2 + 10, gy - c.h * 0.45, 26, 5); ctx.fillRect(c.x + 12, gy - c.h * 0.45, 26, 5);
+      ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(c.x - c.w / 3, gy - 6, 9, 0, 7); ctx.arc(c.x + c.w / 3, gy - 6, 9, 0, 7); ctx.fill();
+      if (c.cond < 40) { ctx.fillStyle = 'rgba(80,80,80,.6)'; for (let i = 0; i < 3; i++) { const k = (B.t * 0.7 + i / 3) % 1; ctx.beginPath(); ctx.arc(c.x + 20 + k * 10, gy - c.h - k * 40, 4 + k * 8, 0, 7); ctx.fill(); } }
+    }
+  }
+  const tierCol = { superlight: '#fff', light: '#ffe060', medium: '#ff9a30', heavy: '#ff3030' };
+  function drawEnemy(ctx, e) {
+    const beh = Enemies[e.def.beh] || Bosses[e.def.beh];
+    if (e.hidden) return;
+    if (beh && beh.draw && beh.draw(ctx, e) === true) return;
+    const isBoss = e.def.group === 'boss';
+    const prefix = isBoss ? 'boss_' : 'enemy_';
+    let anim = e.dead ? 'defeated' : e.hitFlash > 0 ? 'hurt' : e.anim || 'move';
+    if (!isBoss && anim === 'idle') anim = 'move';
+    let key = prefix + e.id + '_' + anim;
+    if (!Assets.has(key)) key = prefix + e.id + '_move';
+    let col = e.def.color, label = e.def.name;
+    if (e.def.family === 'spook' && B.spooksScared) { col = '#2233aa'; key = 'enemy_spook_red_blue'; }
+    ctx.save();
+    if (e.dead) ctx.globalAlpha = Math.max(0, 1 - e.deathT / 0.6);
+    Assets.draw(ctx, key, e.x, e.y, e.h, e.t, { flip: e.face < 0, color: col, label, w: e.w, tint: e.hitFlash > 0 ? 'rgba(255,255,255,.6)' : e.stun > 0 ? 'rgba(120,120,255,.35)' : null });
+    ctx.restore();
+    if (e.windup > 0) { ctx.fillStyle = Math.floor(B.t * 10) % 2 ? '#ff0' : '#f00'; ctx.fillRect(e.x - 3, e.y - e.h - 14, 6, 8); }
+    if (e.stun > 0) { ctx.fillStyle = '#ff0'; ctx.font = '9px monospace'; ctx.textAlign = 'center'; ctx.fillText('* *', e.x, e.y - e.h - 4); }
+    if (!e.dead && e.hp < e.maxHp && !isBoss) {
+      ctx.fillStyle = '#000'; ctx.fillRect(e.x - 12, e.y - e.h - 5, 24, 3);
+      ctx.fillStyle = '#f44'; ctx.fillRect(e.x - 12, e.y - e.h - 5, 24 * Math.max(0, e.hp / e.maxHp), 3);
+    }
+  }
+  function drawHero(ctx, h, alpha) {
+    const giant = h.id === 'chompy' && h.d.powered;
+    const size = giant ? 100 : h.animal ? 40 : 64;
+    let key, anim = h.anim;
+    if (h.animal) key = 'animal_' + h.animal + '_' + (Math.abs(h.vx) > 5 ? 'walk' : 'idle');
+    else {
+      if (giant) anim = 'giant_' + (anim === 'walk' ? 'walk' : h.busy > 0 ? 'hit' : 'idle');
+      if (h.id === 'djbooboo' && B.djLocked() && !h.isEcho) anim = 'flash';
+      if (h.id === 'vox' && B.voxLocked && !h.isEcho) anim = 'locked';
+      if (h.pin > 0) anim = 'pinned';
+      key = (h.dark ? 'hero_' + h.id + '_dark' : 'hero_' + h.id + '_' + anim);
+      if (!Assets.has(key)) key = 'hero_' + h.id + '_idle';
+    }
+    let tint = null;
+    if (h.isEcho && !h.dark) tint = 'rgba(160,200,255,.35)';
+    if (h.dark) tint = 'rgba(20,0,40,.6)';
+    if (h.id === 'claude' && h.fieldTime > D.heroes.claude.glitchAfter && !h.isEcho) tint = 'rgba(255,0,0,.45)';
+    if (h.id === 'djbooboo' && B.djLocked() && !h.isEcho) tint = 'rgba(255,0,0,.5)';
+    if (h.ko) tint = 'rgba(0,0,0,.45)';
+    const swapping = !h.isEcho && B.swapT > 0;
+    Assets.draw(ctx, key, h.x, h.y, size, h.animT, { flip: h.face < 0, color: h.def.color, label: h.animal ? h.animal : h.def.name.split(' ').pop(), w: giant ? 70 : h.animal ? 34 : 30, alpha: swapping ? 0.4 + 0.6 * (B.swapT / D.swapOut) : alpha, tint });
+    if (h.d.glow) { ctx.save(); ctx.globalAlpha = 0.25 + 0.1 * Math.sin(B.t * 8); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(h.x, h.y - size / 2, 22, size / 2 + 4, 0, 0, 7); ctx.fill(); ctx.restore(); }
+    if (h.isEcho) return;
+    ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center';
+    if (h.ko) { ctx.fillStyle = '#f55'; ctx.fillText('KO - SWAP', h.x, h.y - size - 6); }
+    else if (h.stun > 0) { ctx.fillStyle = '#ff0'; ctx.fillText('stunned', h.x, h.y - size - 6); }
+    else if (h.pin > 0) { ctx.fillStyle = '#8f8'; ctx.fillText('pinned', h.x, h.y - size - 6); }
+    if (B.cage > 0) { ctx.strokeStyle = '#f33'; ctx.lineWidth = 2; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(h.x + i * 8, h.y - size - 4); ctx.lineTo(h.x + i * 8, h.y); ctx.stroke(); } ctx.strokeRect(h.x - 18, h.y - size - 4, 36, size + 4); }
+    if (h.id === 'djbooboo' && B.djLocked()) { FX.bubble(ctx, h.x, h.y - size - 14, D.text.flash, B.W); }
+    if (h.id === 'vox' && B.voxLocked) { ctx.fillStyle = '#f9f'; ctx.fillText('LOCKED (Zorbo)', h.x, h.y - size - 16); }
+  }
+  function drawProj(ctx, p) {
+    if (p.draw) return p.draw(ctx, p);
+    const key = 'fx_' + p.kind;
+    if (Assets.has(key)) { Assets.draw(ctx, key, p.x, p.y + p.r * 2, p.r * 4, p.t, { flip: p.vx < 0 }); return; }
+    const col = { bullet: '#ff0', cannon: '#c6f', bomb: '#333', goo: '#8f4', bubble: '#9ef', blast: '#f6c', hotfix: '#4cf', bolt: '#6f6', zap: '#f0f', blaster: '#6cf', arrow: '#fa0', potion: '#a3f' }[p.kind] || '#fff';
+    ctx.fillStyle = col;
+    if (p.kind === 'blaster' || p.kind === 'arrow') ctx.fillRect(p.x - 6, p.y - 1, 12, 3);
+    else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+  }
+  function drawHUD(ctx) {
+    const W = B.W, c = B.car;
+    // condition bar
+    const bw = 170, bx = W / 2 - bw / 2, by = 8;
+    ctx.fillStyle = '#000'; ctx.fillRect(bx - 2, by - 2, bw + 4, 14);
+    const col = c.cond > 60 ? '#3c3' : c.cond > 30 ? '#fc3' : '#f33';
+    ctx.fillStyle = col; ctx.fillRect(bx, by, bw * c.cond / 100, 10);
+    if (c.freeze > 0) { ctx.fillStyle = 'rgba(120,180,255,.6)'; ctx.fillRect(bx, by, bw, 10); }
+    // DJ lockout band 51-80
+    if (B.squadIds.includes('djbooboo')) { ctx.fillStyle = 'rgba(255,0,0,.25)'; ctx.fillRect(bx + bw * 0.51, by, bw * 0.29, 10); }
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center';
+    ctx.fillText('COUPE ' + Math.floor(c.cond) + '%' + (B.bossWorld ? '' : ''), W / 2, by + 8);
+    if (c.slows.length) { ctx.fillStyle = '#8f8'; ctx.textAlign = 'left'; ctx.fillText('drag x' + c.slows.length, bx + bw + 6, by + 8); }
+    if (c.freeze > 0) { ctx.fillStyle = '#9cf'; ctx.textAlign = 'right'; ctx.fillText('FROZEN', bx - 6, by + 8); }
+    // stars label
+    ctx.textAlign = 'left'; ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 9px monospace';
+    ctx.fillText('\u2605 ' + (Math.round(B.label * 2) / 2).toFixed(1), 6, 12);
+    ctx.fillStyle = '#ccc'; ctx.fillText('wave ' + B.waveN, 6, 24);
+    // squad portraits
+    for (let i = 0; i < B.squad.length; i++) {
+      const h = B.squad[i], x = 6 + i * 38, y = 30;
+      ctx.fillStyle = i === B.ai ? '#ffd23f' : '#333'; ctx.fillRect(x - 1, y - 1, 34, 34);
+      if (!Assets.drawFull) {}
+      if (Assets.has('hero_' + h.id + '_portrait')) Assets.draw(ctx, 'hero_' + h.id + '_portrait', x + 16, y + 32, 32, 0, {});
+      else { ctx.fillStyle = h.def.color; ctx.fillRect(x, y, 32, 32); ctx.fillStyle = '#fff'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center'; ctx.fillText(h.def.name.split(' ').pop().slice(0, 6), x + 16, y + 19); }
+      const cdMax = h.def.cooldown || 0;
+      if (h.cd > 0 && cdMax) { ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x, y, 32, 32 * h.cd / cdMax); ctx.fillStyle = '#fff'; ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center'; ctx.fillText(Math.ceil(h.cd), x + 16, y + 28); }
+      if (h.ko) { ctx.fillStyle = 'rgba(255,0,0,.5)'; ctx.fillRect(x, y, 32, 32); }
+      if (h.animal) { ctx.fillStyle = '#fff'; ctx.font = '8px monospace'; ctx.textAlign = 'center'; ctx.fillText(h.animal, x + 16, y + 8); }
+    }
+    // boss bar
+    if (B.boss && !B.boss.gone) Bosses.drawBar(ctx, B);
+    // controls
+    const L = Input.layout();
+    ctx.save(); ctx.globalAlpha = 0.5;
+    for (const k in L) {
+      const b = L[k], down = Input.btn[k].down;
+      if (Assets.has('ui_btn_' + k)) Assets.draw(ctx, 'ui_btn_' + k, b.x, b.y + b.r, b.r * 2, 0, { alpha: down ? 1 : 0.8 });
+      else {
+        ctx.fillStyle = down ? '#fff' : k === 'attack' ? '#c33' : k === 'jump' ? '#36c' : '#3a3';
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill();
+        ctx.fillStyle = '#000'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center'; ctx.fillText(b.label, b.x, b.y + 4);
+      }
+    }
+    if (Input.joy) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(Input.joy.bx, Input.joy.by, 40, 0, 7); ctx.fill();
+      ctx.globalAlpha = 0.8; ctx.fillStyle = '#aaa';
+      const dx = Math.max(-40, Math.min(40, Input.joy.x - Input.joy.bx)), dy = Math.max(-40, Math.min(40, Input.joy.y - Input.joy.by));
+      ctx.beginPath(); ctx.arc(Input.joy.bx + dx, Input.joy.by + dy, 18, 0, 7); ctx.fill();
+    } else { ctx.globalAlpha = 0.25; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(80, G.H - 70, 40, 0, 7); ctx.stroke(); }
+    ctx.restore();
+    // pause button
+    ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(W - 30, 4, 26, 18); ctx.fillStyle = '#fff'; ctx.fillRect(W - 22, 8, 3, 10); ctx.fillRect(W - 15, 8, 3, 10);
+  }
+  return B;
+})();

@@ -39,7 +39,7 @@ window.DATA = {
     cost: { swarm: 1, squad: 2, elite: 5, mini: 10 },
     baseGapAt0: 10, baseGapZeroAtStars: 6, perCost: 0.5,
     guestChance: 0.2,        // 1 in 5 enemies may be a guest
-    firstWaveDelay: 2,
+    firstWaveDelay: 8,
     maxOnField: 40           // safety cap for phones
   },
   // ---------- runner ----------

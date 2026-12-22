@@ -1,15 +1,17 @@
 # Art progress
 
-Current batch: 1 (Haulbot Max idle + walk) - COMPLETE, waiting for Manager style review
-Current asset: none (next: hauler attacks / truck form, after approval)
+Current batch: 3 (Ace Calloway)
+Current asset: starting Ace
 
 ## Done
-- art/heroes/hero_hauler_idle.png (4 frames, 64x64)
-- art/heroes/hero_hauler_walk.png (6 frames, 64x64)
+- Batch 1: hero_hauler_idle, hero_hauler_walk
+- Batch 2: all 18 manifest hauler files (jump_up/down, swapout, ko, recover, pinned, shot1-3, transform, truck, spin, transform_back (reversed transform), portrait 48x48, silhouette + dark (derived by art_tools/derive.py))
 
 ## Failed
 - none
 
+## Images generated: 8 (batch1 3, batch2 5)
+
 ## Notes
-- ChatGPT chat: "Haulbot Max Sprite Sheet" (style rules pasted at the start)
-- Raw downloads + tools: art_tools/ (process_sheet.py in.png out.png N targetH)
+- Hauler chat: https://chatgpt.com/c/6b2aca7f-1540-83e9-85b1-643ecadc6284
+- Tools: art_tools/sheet.py (job json, multi-row), record.py, derive.py (silhouette/dark), preview.py
