@@ -23,14 +23,18 @@ window.Screens = (function () {
   S.title = {
     frame(ctx, dt) {
       t += dt; Input.mode = 'menu';
-      if (!Assets.drawFull(ctx, 'ui_title', G.W, G.H)) {
+      // ui_title has the logo painted in: anchor it at the top so the logo is never cropped, and skip the text title
+      const art = Assets.drawFull(ctx, 'ui_title', G.W, G.H, null, 0, 0, null, [0, 0]);
+      if (!art) {
         bg(ctx);
         // sunset grid
         ctx.strokeStyle = 'rgba(255,60,200,.4)'; for (let i = 0; i < 12; i++) { const y = 200 + i * i * 1.5 + (t * 20 % 12); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(G.W, y); ctx.stroke(); }
         ctx.fillStyle = '#ff7a30'; ctx.beginPath(); ctx.arc(G.W / 2, 200, 60, Math.PI, 0); ctx.fill();
       }
-      txt(ctx, D.text.title, G.W / 2, 80, 30, '#ffd23f');
-      txt(ctx, 'a Christmas time-jump brawler', G.W / 2, 100, 10, '#f9c');
+      if (!art) {
+        txt(ctx, D.text.title, G.W / 2, 80, 30, '#ffd23f');
+        txt(ctx, 'a Christmas time-jump brawler', G.W / 2, 100, 10, '#f9c');
+      }
       const cur = Save.loadCurrent();
       let y = 200;
       if (cur && !cur.endgame.finished && btn(ctx, G.W / 2 - 90, y, 180, 28, 'CONTINUE (' + D.modes[cur.mode].name + ', ' + cur.total + ')')) { G.P = cur; go('squad'); }

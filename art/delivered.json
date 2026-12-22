@@ -3094,5 +3094,491 @@
     "frameW": 128,
     "frameH": 128,
     "status": "done"
+  },
+  "art/bosses/boss_brothersean_command.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_fly.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_worldeater_hazard.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_wizard_smoke.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_wizard_potion.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_hexking_summon.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_overseer_leap.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_overseer_cage.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_land.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_lift.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_drop.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_flap_off.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosssean_fired.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosssean_summon_dark.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosssean_waste_time.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosssean_replace.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_recover.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_pinned.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_swapout.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_recover.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_pinned.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_swapout.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_voltrunner_recover.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_voltrunner_pinned.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_voltrunner_swapout.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_vox_recover.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_vox_pinned.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_vox_swapout.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_mike_recover.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_mike_pinned.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_mike_swapout.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_recover.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_pinned.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_swapout.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_recover.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_pinned.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_swapout.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_recover.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_pinned.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_swapout.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_stun.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_shrink.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_glitch.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_flash.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_vox_locked.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_hit2.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_hit3.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_hit4.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_kick.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_catch.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_hit2.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_windup.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_grow.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_giant_idle.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_giant_walk.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_giant_hit.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_giant_heavy.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_chompy_death.png": {
+    "frames": 8,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_roll.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_grab.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_jab.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_windup.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_slam.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_crossfade.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_summon.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_mauled.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_voltrunner_punch2.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_voltrunner_kick.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_voltrunner_zip.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_voltrunner_air_hit.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_voltrunner_air_punch.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_voltrunner_tap.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_voltrunner_caged.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_vox_blast.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/agent.png": {
+    "frames": 6,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/bosses/boss_splat_split.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_splat_drop.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_splat_reform.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/ui/ui_title.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/ui/ui_opening.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/ui/ui_ending.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
   }
 }

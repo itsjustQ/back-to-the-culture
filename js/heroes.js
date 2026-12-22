@@ -316,7 +316,7 @@ window.Heroes = (function () {
   };
   H.drawAgents = function (ctx, B) {
     for (const a of B.agents) {
-      if (Assets.has('agent')) Assets.draw(ctx, 'agent', a.x, a.y + 10, 22, a.t, {});
+      if (Assets.has('agent')) Assets.draw(ctx, 'agent', a.x, a.y + 16, 32, a.t, {});
       else { ctx.fillStyle = '#6ff'; ctx.beginPath(); ctx.arc(a.x, a.y, 7, 0, 7); ctx.fill(); ctx.fillStyle = '#033'; ctx.fillRect(a.x - 3, a.y - 2, 2, 2); ctx.fillRect(a.x + 1, a.y - 2, 2, 2); }
     }
     if (B.flybys) for (const f of B.flybys) {

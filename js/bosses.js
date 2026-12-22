@@ -66,8 +66,9 @@ window.Bosses = (function () {
         if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { const t = heroNear(e, 85); if (t) { t.x = Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * 260)); FX.text(t.x, t.y - 70, 'SLAPPED!', '#fff'); } s.slapCd = 3; } s.cancelled = false; return; }
         if (s.t <= 0) { s.ph = 'fly'; }
       } else if (s.ph === 'fly') {
-        e.y += ((b.gy - 150) - e.y) * Math.min(1, dt * 3); e.anim = 'fly';
-        if (approach(e, b.car.x, dt, e.def.speed)) { s.ph = 'land'; }
+        e.y += ((b.gy - 150) - e.y) * Math.min(1, dt * 3);
+        const there = approach(e, b.car.x, dt, e.def.speed); e.anim = 'fly';
+        if (there) { s.ph = 'land'; }
       } else if (s.ph === 'land') {
         e.y += (top - e.y) * Math.min(1, dt * 4); e.anim = 'land';
         if (Math.abs(e.y - top) < 3) { s.ph = 'lift'; s.t = 2.2; e.windup = 2.2; s.cancelled = false; }
@@ -75,10 +76,12 @@ window.Bosses = (function () {
         // trying to lift the car is his wind-up: a heavy hit cancels it (doc: heavy hits cancel any charging attack)
         if (s.cancelled) { s.cancelled = false; e.windup = 0; s.ph = 'off'; e.anim = 'flap_off'; s.dest = R() < 0.5 ? PARK() : b.W - PARK(); return; }
         s.t -= dt; e.windup = Math.max(0.01, s.t); e.anim = 'lift'; e.y = top - (s.t < 1.2 ? 10 * Math.abs(Math.sin(s.t * 10)) : 0);
-        if (s.t <= 0) { e.windup = 0; b.dmgCar(e.def.tier); FX.boom(b.car.x, b.gy - 10, 40); s.ph = 'off'; e.anim = 'flap_off'; s.dest = R() < 0.5 ? PARK() : b.W - PARK(); }
+        if (s.t <= 0) { e.windup = 0; b.dmgCar(e.def.tier); FX.boom(b.car.x, b.gy - 10, 40); s.ph = 'off'; e.anim = 'drop'; s.dropT = 0.5; s.dest = R() < 0.5 ? PARK() : b.W - PARK(); }
       } else if (s.ph === 'off') {
         e.y += ((b.gy - 120) - e.y) * Math.min(1, dt * 3);
-        if (approach(e, s.dest, dt, e.def.speed)) { s.ph = 'edge'; s.t = e.def.restTime || 3.5; }
+        const there = approach(e, s.dest, dt, e.def.speed);
+        s.dropT = (s.dropT || 0) - dt; e.anim = s.dropT > 0 ? 'drop' : 'flap_off'; // approach() would show the walk sheet
+        if (there) { s.ph = 'edge'; s.t = e.def.restTime || 3.5; }
       }
     }
   };
@@ -251,7 +254,8 @@ window.Bosses = (function () {
         }
       } else if (s.ph === 'leap') {
         e.y = b.gy - 60 * Math.sin(Math.min(1, Math.abs(e.x - s.tx) / 200) * Math.PI);
-        if (approach(e, s.tx, dt, d.speed * 1.4)) {
+        const landed = approach(e, s.tx, dt, d.speed * 1.4); e.anim = 'leap'; // approach() would show the walk sheet
+        if (landed) {
           e.y = b.gy;
           if (Math.abs(h.x - e.x) < 40 && h.onGround && !h.ko) { b.cage = 5; FX.text(h.x, h.y - 70, 'CAGED', '#f33'); }
           else FX.text(e.x, e.y - 80, 'dodged!', '#fff');
@@ -275,6 +279,7 @@ window.Bosses = (function () {
       const homeX = s.side < 0 ? PARK() : b.W - PARK();
       if (s.ph === 'idle') {
         e.hidden = false; approach(e, homeX, dt, 80); e.face = -s.side; s.t -= dt;
+        if (s.dropT > 0) { s.dropT -= dt; e.anim = 'drop'; }
         if (s.t <= 0) { s.ph = 'split'; s.pieces = []; s.n = 0; s.st = 0; e.anim = 'split'; }
       } else if (s.ph === 'split') {
         e.hidden = s.n >= 3; s.st -= dt;
@@ -291,7 +296,7 @@ window.Bosses = (function () {
     dropAll(e) {
       const b = B(), s = e.st; for (const p of (s.pieces || [])) if (!p.dead) { p.dead = true; p.deathT = 0; }
       s.n = 8; FX.text(e.x, b.gy - 120, 'PIECES DROPPED', '#ff0');
-      s.ph = 'idle'; s.t = 4; e.hidden = false;
+      s.ph = 'idle'; s.t = 4; e.hidden = false; e.anim = 'drop'; s.dropT = 0.8;
     }
   };
   X.splatpiece = {

@@ -92,7 +92,7 @@ window.DATA = {
       shouts: ['Boo boo, boo boo', 'Are you not entertained?', 'Black in America'] },
     dad: { name: 'Michael Scott Winslow', look: "Michael Scott Winslow (Dad): as in the design doc and his reference pictures", sprite: 'hero_dad', main: 'swat', words: ['Michael', 'Scott', 'Winslow'], weight: 2, jump: 85, speed: 150, color: '#d04040',
       swatRange: 64, swatTier: 'light', swatGood: ['animal'], maxAgents: 5, agentLife: 10, agentEvery: 2, agentTier: 'light', agentRobotTier: 'medium' },
-    claude: { name: 'Claude', look: "Claude: rolling orange starburst blob with stretchy tendrils", sprite: 'hero_claude', main: 'hit', words: ['Claude'], weight: 3, jump: 90, speed: 140, color: '#e07a3a',
+    claude: { name: 'Claude', look: "Claude: rolling orange starburst blob with stretchy tendrils", sprite: 'hero_claude', main: 'hit', walkAnim: 'roll', words: ['Claude'], weight: 3, jump: 90, speed: 140, color: '#e07a3a',
       grabRange: 200, range: 70, slamRange: 110, pullRange: 170, windup: 0.6, good: ['robot'], reprogramChance: 0.2, glitchAfter: 15 }
   },
   heroOrder: ['hauler', 'ace', 'commando', 'glowfist', 'chompy', 'voltrunner', 'vox', 'mike', 'claude', 'djbooboo', 'dad'],

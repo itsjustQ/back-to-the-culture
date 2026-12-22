@@ -125,3 +125,10 @@ Re-read design_doc.txt and coding_prompt.txt and checked them against data.js an
 - Every enemy now has move/attack/hurt/defeated sheets; they resolve directly (no fallback needed). Bosses still fall back to idle + KO rotate for defeated until their sheets land.
 - Design doc 805: "every enemy needs a spawn-in or arrival from the screen edge". Enemies play `<sprite>_intro` (mini bosses) for `DATA.entrance.intro` s, else `<sprite>_arrive` for `DATA.entrance.arrive` s after spawning, when delivered. Hurt/defeated override it.
 - `boss_splat_piece` replaces the placeholder circles for Splat Titan's flying pieces.
+
+## Final art wiring (Dec 22, ART DONE)
+- Title: when `ui_title` (logo painted in) is delivered it is drawn anchored at the top and the text title is skipped; buttons keep their solid backing.
+- Heroes: Claude walks with `roll` (`heroes.claude.walkAnim`), shows `glitch` once glitching (red tint only without that sheet); giant Chompy keeps `giant_heavy`/`grow`; Volt Runner `caged` while caged; `stun` when stunned; DJ Boo Boo `crossfade` on swap-out; Dad's agents drawn at native 32 px.
+- Animal forms: `attack` while attacking and `ko` after a wrong-form match.
+- Bosses: boss pigeon `drop` (0.5 s) after slamming the car, Splat Titan `drop` (0.8 s) when its pieces are dropped; `defeated` sheets for all 9 bosses.
+- Fix: `approach()` sets move/idle every frame, which hid the boss pigeon's `fly`/`flap_off` and the overseer's `leap` sheets. Those phases now set their anim after moving.

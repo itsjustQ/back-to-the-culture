@@ -571,9 +571,20 @@ window.Battle = (function () {
     const giant = h.id === 'chompy' && h.d.powered;
     const size = giant ? 100 : h.animal ? 40 : 64;
     let key, anim = h.anim, fx = null;
-    if (h.animal) key = 'animal_' + h.animal + '_' + (Math.abs(h.vx) > 5 ? 'walk' : 'idle');
+    if (h.animal) {
+      const ap = 'animal_' + h.animal + '_', moving = Math.abs(h.vx) > 5 ? 'walk' : 'idle';
+      const want = h.ko ? 'ko' : h.busy > 0 ? 'attack' : moving; // ko = knocked out by a wrong-form match
+      key = Assets.has(ap + want) ? ap + want : ap + moving;
+    }
     else {
-      if (giant) anim = 'giant_' + (anim === 'walk' ? 'walk' : h.busy > 0 ? 'hit' : 'idle');
+      const sp = h.def.sprite, got = a => Assets.has(sp + '_' + a);
+      if (giant) anim = /^(giant_|grow$)/.test(anim) ? anim : 'giant_' + (anim === 'walk' ? 'walk' : h.busy > 0 ? 'hit' : 'idle');
+      else if (anim === 'walk' && h.def.walkAnim && got(h.def.walkAnim)) anim = h.def.walkAnim; // Claude rolls around
+      const glitching = h.id === 'claude' && h.fieldTime > D.heroes.claude.glitchAfter && !h.isEcho;
+      if (glitching && (anim === 'idle' || anim === 'walk' || anim === h.def.walkAnim) && got('glitch')) anim = 'glitch';
+      if (h.id === 'djbooboo' && anim === 'swapout' && got('crossfade')) anim = 'crossfade';
+      if (h.stun > 0 && got('stun')) anim = 'stun';
+      if (B.cage > 0 && !h.isEcho && !['ace', 'mike', 'djbooboo'].includes(h.id) && got('caged')) anim = 'caged';
       if (h.id === 'djbooboo' && B.djLocked() && !h.isEcho) anim = 'flash';
       if (h.id === 'vox' && B.voxLocked && !h.isEcho) anim = 'locked';
       if (h.pin > 0) anim = 'pinned';
@@ -586,7 +597,7 @@ window.Battle = (function () {
     if (fx === 'tint' && h.pin > 0) tint = 'rgba(120,255,120,.35)';
     if (h.isEcho && !h.dark) tint = 'rgba(160,200,255,.35)';
     if (h.dark) tint = 'rgba(20,0,40,.6)';
-    if (h.id === 'claude' && h.fieldTime > D.heroes.claude.glitchAfter && !h.isEcho) tint = 'rgba(255,0,0,.45)';
+    if (h.id === 'claude' && h.fieldTime > D.heroes.claude.glitchAfter && !h.isEcho && !/glitch$/.test(key || '')) tint = 'rgba(255,0,0,.45)';
     if (h.id === 'djbooboo' && B.djLocked() && !h.isEcho) tint = 'rgba(255,0,0,.5)';
     if (h.ko) tint = 'rgba(0,0,0,.45)';
     const swapping = !h.isEcho && B.swapT > 0;
