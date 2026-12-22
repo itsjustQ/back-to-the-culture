@@ -6,10 +6,11 @@ window.DATA = {
   tierOrder: ['superlight', 'light', 'medium', 'heavy'],
   hpTiers: { 1: 9, 2: 18, 3: 30, 4: 60, 5: 120 },
   modes: {
-    easy:   { name: 'Easy',   carMult: 0.5,  stars: [0, 4], runnerStart: 260, firstWave: 12, walkMult: 0.6, gapAdd: 3, sizeMult: 0.6, pace: 1.3 },
-    medium: { name: 'Medium', carMult: 0.75, stars: [2, 5], runnerStart: 320, firstWave: 12, walkMult: 0.6, gapAdd: 4, sizeMult: 0.8, pace: 0.8, bossPace: 1.3,
-              worldSize: { desert: 1.5, worldeater: 1.4, hexmoor: 1.4, factory: 1.4, girders: 1.6, starfield: 1.6, harlem: 1.5, maze: 1.6, office: 1.3, jersey: 1.4 } },
-    hard:   { name: 'Hard',   carMult: 1.0,  stars: [3, 6], runnerStart: 380, firstWave: 10, walkMult: 0.85, gapAdd: 2, sizeMult: 0.85 }
+    easy:   { name: 'Easy',   carMult: 0.5,  stars: [0, 4], runnerStart: 260, firstWave: 12, walkMult: 0.6, gapAdd: 3, sizeMult: 0.6, pace: 1.3, bossPace: 1.8 },
+    medium: { name: 'Medium', carMult: 0.75, stars: [2, 5], runnerStart: 320, firstWave: 12, walkMult: 0.6, gapAdd: 4, sizeMult: 0.8, pace: 1.05, bossPace: 1.6,
+              worldSize: { desert: 1.5, worldeater: 1.4, hexmoor: 1.4, factory: 1.4, girders: 1.6, starfield: 1.6, harlem: 1.5, maze: 1.6, office: 1.3, jersey: 1.4, forest: 0.7, gearhold: 0.8, neocity: 0.4, carrier: 0.7 } },
+    hard:   { name: 'Hard',   carMult: 1.0,  stars: [3, 6], runnerStart: 380, firstWave: 18, walkMult: 0.75, gapAdd: 3, sizeMult: 0.65, pace: 1.3, bossPace: 1.8,
+              worldSize: { jls: 0.4, djayz: 0.4, neocity: 0.35, amazon: 0.35, carrier: 0.3, gearhold: 0.45, forest: 0.3, harlem: 0.7, desert: 0.6, valewick: 0.6 } }
   },
   meterFullAt: 355,          // lifetime total where the star meter reaches the mode ceiling
   nudge: 0.5,                // +/- random nudge per round
@@ -44,7 +45,7 @@ window.DATA = {
     // to-tune generosity knobs (mode.firstWave = seconds before the first wave, mode.walkMult = enemy movement speed)
     firstWaveGroups: ['swarm', 'squad'], // no elite or mini boss in a round's first wave
     bigRampTime: 45,         // elite and mini boss odds ramp from 0 to full over the first 45 s of a round
-    bossDelay: { easy: 15, medium: 15, hard: 10 }, // seconds before a boss enters
+    bossDelay: { easy: 15, medium: 25, hard: 25 }, // seconds before a boss enters
     maxOnField: 40           // safety cap for phones
   },
   // ---------- runner ----------
@@ -66,29 +67,29 @@ window.DATA = {
   // ---------- heroes ----------
   // weight: body-block tier. jump: px height. range in px. Attack logic lives in js/heroes.js keyed by id.
   heroes: {
-    hauler: { name: 'Haulbot Max', words: ['Haulbot', 'Max'], weight: 4, jump: 80, speed: 130, color: '#2e8b3a',
+    hauler: { name: 'Haulbot Max', sprite: 'hero_hauler', main: 'shot1', words: ['Haulbot', 'Max'], weight: 4, jump: 80, speed: 130, color: '#2e8b3a',
       shotRange: 230, shotTier: 'light', spinTier: 'medium', spinRange: 170, stepTime: 0.28 },
-    ace: { name: 'Ace Calloway', words: ['Ace', 'Calloway'], weight: 2, jump: 90, speed: 150, color: '#f08a24',
+    ace: { name: 'Ace Calloway', sprite: 'hero_ace', main: 'callin', words: ['Ace', 'Calloway'], weight: 2, jump: 90, speed: 150, color: '#f08a24',
       flybyTier: 'heavy', cooldown: 20 },
-    commando: { name: 'Sgt. Brick Stone', words: ['Sgt.', 'Brick', 'Stone'], weight: 3, jump: 85, speed: 140, color: '#a88a55',
+    commando: { name: 'Sgt. Brick Stone', sprite: 'hero_commando', main: 'gun', words: ['Sgt.', 'Brick', 'Stone'], weight: 3, jump: 85, speed: 140, color: '#a88a55',
       range: 320, fireRate: 9, bulletTier: 'superlight', arrowAfter: 18, arrowTier: 'heavy', arrowRange: 520, arrowBlast: 40, heliKillRange: 130 },
-    glowfist: { name: 'Golden Dee', words: ['Golden', 'Dee'], weight: 3, jump: 95, speed: 160, color: '#ffd23f',
+    glowfist: { name: 'Golden Dee', sprite: 'hero_glowfist', main: 'hit1', words: ['Golden', 'Dee'], weight: 3, jump: 95, speed: 160, color: '#ffd23f',
       range: 56, hitTier: 'medium', kickTier: 'heavy', stepTime: 0.22, catchesBullets: true },
-    chompy: { name: 'Chompy', words: ['Chompy'], weight: 2, poweredWeight: 4, jump: 85, speed: 150, color: '#9b4dff',
+    chompy: { name: 'Chompy', sprite: 'hero_chompy', main: 'hit1', words: ['Chompy'], weight: 2, poweredWeight: 4, jump: 85, speed: 150, color: '#9b4dff',
       range: 54, poweredRange: 80, stepTime: 0.24, windup: 0.35, goodPowered: ['monster'] },
-    voltrunner: { name: 'Volt Runner', words: ['Volt', 'Runner'], weight: 2, jump: 210, speed: 175, color: '#14c8c8',
+    voltrunner: { name: 'Volt Runner', sprite: 'hero_voltrunner', main: 'punch1', words: ['Volt', 'Runner'], weight: 2, jump: 210, speed: 175, color: '#14c8c8',
       range: 54, zipRange: 400, stepTime: 0.2 },
-    vox: { name: 'Boomer Vox', words: ['Boomer', 'Vox'], weight: 2, jump: 85, speed: 145, color: '#8b3fbf',
+    vox: { name: 'Boomer Vox', sprite: 'hero_vox', main: 'burst', words: ['Boomer', 'Vox'], weight: 2, jump: 85, speed: 145, color: '#8b3fbf',
       range: 130, blastRange: 240, burstTime: 0.12, blastTime: 0.4 },
-    mike: { name: 'Manager Mike', words: ['Manager', 'Mike'], weight: 2, jump: 80, speed: 135, color: '#e0c020',
+    mike: { name: 'Manager Mike', sprite: 'hero_mike', main: 'joke', words: ['Manager', 'Mike'], weight: 2, jump: 80, speed: 135, color: '#e0c020',
       jokeTier: 'light', jokeRange: 260, cooldown: 5, beatTier: 'superlight', beatMin: 0.6, beatMax: 4, beatPerPx: 0.012,
       jokes: ['Ho ho ho, pimp', "That's what she said", 'Well, well, well, how the turntables', 'No, God, no! Please no!'] },
-    djbooboo: { name: 'DJ Boo Boo', words: ['DJ', 'Boo', 'Boo'], weight: 2, jump: 85, speed: 145, color: '#3060ff',
+    djbooboo: { name: 'DJ Boo Boo', sprite: 'hero_djbooboo', main: 'shout', words: ['DJ', 'Boo', 'Boo'], weight: 2, jump: 85, speed: 145, color: '#3060ff',
       cooldown: 8, shoutTier: 'light', bannerChance: 0.05, crossfade: 3, lockLow: 51, lockHigh: 80, good: ['human'],
       shouts: ['Boo boo, boo boo', 'Are you not entertained?', 'Black in America'] },
-    dad: { name: 'Michael Scott Winslow', words: ['Michael', 'Scott', 'Winslow'], weight: 2, jump: 85, speed: 150, color: '#d04040',
+    dad: { name: 'Michael Scott Winslow', sprite: 'hero_dad', main: 'swat', words: ['Michael', 'Scott', 'Winslow'], weight: 2, jump: 85, speed: 150, color: '#d04040',
       swatRange: 64, swatTier: 'light', swatGood: ['animal'], maxAgents: 5, agentLife: 10, agentEvery: 2, agentTier: 'light', agentRobotTier: 'medium' },
-    claude: { name: 'Claude', words: ['Claude'], weight: 3, jump: 90, speed: 140, color: '#e07a3a',
+    claude: { name: 'Claude', sprite: 'hero_claude', main: 'hit', words: ['Claude'], weight: 3, jump: 90, speed: 140, color: '#e07a3a',
       grabRange: 200, range: 70, slamRange: 110, pullRange: 170, windup: 0.6, good: ['robot'], reprogramChance: 0.2, glitchAfter: 15 }
   },
   heroOrder: ['hauler', 'ace', 'commando', 'glowfist', 'chompy', 'voltrunner', 'vox', 'mike', 'claude', 'djbooboo', 'dad'],
@@ -106,11 +107,11 @@ window.DATA = {
     deputy:     { name: 'Deputy', kinds: ['human'], hp: 3, weight: 2, group: 'squad', home: 'forest', guest: ['military'], follows: 'commando', beh: 'shooter', tier: 'light', proj: 'bullet', range: 210, rate: 3.2, speed: 55, color: '#6b5a2a' },
     soldier:    { name: 'Guard Soldier', kinds: ['human'], hp: 4, weight: 3, group: 'squad', home: 'forest', guest: ['military'], follows: 'commando', beh: 'shooter', tier: 'superlight', proj: 'bullet', range: 240, rate: 0.35, burst: 4, burstRest: 5, speed: 45, color: '#4a5a32' },
     heli:       { name: 'Helicopter', kinds: ['human', 'robot'], hp: 4, weight: 4, group: 'elite', home: 'forest', guest: ['military'], follows: 'commando', beh: 'heli', tier: 'light', proj: 'bullet', range: 230, rate: 0.35, burst: 4, burstRest: 3.6, alt: 175, speed: 80, w: 84, h: 40, color: '#3c4a3c' },
-    jet:        { name: 'Fighter Jet', kinds: ['human', 'robot'], hp: 3, weight: 4, group: 'elite', home: 'carrier', guest: ['military'], beh: 'bomber', tier: 'heavy', proj: 'bomb', alt: 210, speed: 300, passWait: 9, warnTime: 1.5, bombGravity: 200, maxAlive: { easy: 1, medium: 1, hard: 2 }, passes: 1, w: 80, h: 26, color: '#778' },
+    jet:        { name: 'Fighter Jet', kinds: ['human', 'robot'], hp: 3, weight: 4, group: 'elite', home: 'carrier', guest: ['military'], beh: 'bomber', tier: 'heavy', proj: 'bomb', alt: 210, speed: 300, passWait: 9, warnTime: 1.5, bombGravity: 200, maxAlive: { easy: 1, medium: 1, hard: 1 }, passes: 1, w: 80, h: 26, color: '#778' },
     dale:       { name: 'Dale from Sales', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'office', guest: ['street'], follows: 'mike', beh: 'melee', tier: 'medium', reach: 40, rate: 2.5, speed: 120, immuneTo: ['mike'], hops: true, color: '#c9a227' },
     jen:        { name: 'Jen from Reception', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'office', guest: ['street'], follows: 'mike', beh: 'melee', tier: 'light', rate: 2.2, speed: 130, color: '#a0708a' },
     kane_fighter: { name: 'Kane Fighter', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'harlem', guest: ['street'], follows: 'glowfist', beh: 'melee', tier: 'medium', rate: 2.5, speed: 105, color: '#222' },
-    leaper:     { name: 'Crimson Leaper', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'neocity', guest: ['anim', 'street'], follows: 'voltrunner', beh: 'hitrun', tier: 'medium', speed: 170, restTime: 4, hops: true, color: '#c02020' },
+    leaper:     { name: 'Crimson Leaper', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'neocity', guest: ['anim', 'street'], follows: 'voltrunner', beh: 'hitrun', tier: 'medium', speed: 170, restTime: 4, maxAlive: { easy: 2, medium: 2, hard: 1 }, hops: true, color: '#c02020' },
     goo_gunner: { name: 'Goo Gunner', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'neocity', guest: ['anim', 'street'], follows: 'voltrunner', beh: 'shooter', tier: 'light', proj: 'goo', range: 230, rate: 3, speed: 60, color: '#5a8a2a' },
     spook_red:    { name: 'Spookling', family: 'spook', kinds: ['monster'], hp: 2, weight: 3, group: 'squad', home: 'maze', guest: ['arcade'], follows: 'chompy', beh: 'ghost', tier: 'medium', rate: 2.5, speed: 70, color: '#f33' },
     spook_pink:   { name: 'Spookling', family: 'spook', kinds: ['monster'], hp: 2, weight: 3, group: 'squad', home: 'maze', guest: ['arcade'], follows: 'chompy', beh: 'ghost', tier: 'medium', rate: 2.5, speed: 70, color: '#f9c' },
@@ -128,7 +129,7 @@ window.DATA = {
     fanbot:     { name: 'Fanbot', kinds: ['robot'], hp: 2, weight: 2, group: 'squad', home: 'factory', guest: ['anim'], beh: 'fan', tier: 'light', range: 170, pinEvery: 0.5, push: 140, speed: 60, color: '#58a' },
     bubbler:    { name: 'Bubbler', kinds: ['robot'], hp: 4, weight: 3, group: 'mini', home: 'factory', guest: ['anim'], beh: 'shooter', tier: 'medium', proj: 'bubble', range: 260, rate: 3.5, speed: 45, w: 52, h: 64, color: '#2a8' },
     tyrant:     { name: 'Gunmetal Tyrant', kinds: ['robot'], hp: 4, weight: 4, group: 'mini', home: 'gearhold', guest: ['anim'], follows: 'hauler', beh: 'shooter', tier: 'medium', proj: 'cannon', range: 260, rate: 4, speed: 40, w: 60, h: 76, stunnable: true, color: '#777' },
-    skyshriek:  { name: 'Skyshriek', kinds: ['robot'], hp: 3, weight: 4, group: 'elite', home: 'gearhold', guest: ['anim'], follows: 'hauler', beh: 'strafer', tier: 'light', proj: 'bullet', alt: 190, rate: 0.6, speed: 260, passWait: 7, passes: 2, maxAlive: { easy: 1, medium: 1, hard: 2 }, w: 70, h: 30, color: '#c33' },
+    skyshriek:  { name: 'Skyshriek', kinds: ['robot'], hp: 3, weight: 4, group: 'elite', home: 'gearhold', guest: ['anim'], follows: 'hauler', beh: 'strafer', tier: 'light', proj: 'bullet', alt: 190, rate: 0.6, speed: 260, passWait: 7, passes: 2, maxAlive: { easy: 1, medium: 1, hard: 1 }, w: 70, h: 30, color: '#c33' },
     tapedeck:   { name: 'Tape Deck', kinds: ['robot'], hp: 4, weight: 4, group: 'mini', home: 'gearhold', guest: ['anim'], follows: 'hauler', beh: 'spawner', spawn: 'cassette', range: 300, rate: 4, speed: 35, w: 60, h: 64, color: '#335' },
     cassette:   { name: 'Cassette', kinds: ['robot'], hp: 1, weight: 1, group: 'spawned', beh: 'melee', tier: 'light', rate: 2.2, speed: 140, w: 24, h: 16, color: '#222' },
     reborn:     { name: 'Reborn Tyrant', kinds: ['robot'], hp: 5, weight: 4, group: 'mini', home: 'worldeater', guest: ['anim'], follows: 'hauler', beh: 'shooter', tier: 'heavy', proj: 'cannon', range: 270, rate: 5, speed: 38, w: 64, h: 80, color: '#7a4ab0' },
@@ -140,7 +141,7 @@ window.DATA = {
     rivet:      { name: 'Rivet', kinds: ['human', 'robot'], hp: 2, weight: 2, group: 'elite', home: 'hexmoor', guest: ['anim'], guestRare: true, beh: 'rivet', tier: 'light', closeTier: 'heavy', proj: 'bullet', range: 190, rate: 2.2, speed: 55, color: '#556' },
     husky:      { name: 'Husky', kinds: ['animal'], hp: 2, weight: 1, group: 'spawned', beh: 'melee', tier: 'light', rate: 2.2, speed: 170, mauls: 'dad', w: 40, h: 28, color: '#bbc' },
     bikethief:  { name: 'Bike Thief', kinds: ['human'], hp: 2, weight: 2, group: 'elite', home: 'jersey', guest: [], beh: 'melee', tier: 'light', rate: 2.2, speed: 200, slowAfterHop: 90, color: '#3a6' },
-    popsinger:  { name: 'Pop Singer', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'singer', tier: 'medium', range: 330, windup: 3, rate: 7, maxAlive: { easy: 3, medium: 4, hard: 6 }, speed: 55, line: "it's now live on Amazon Music", color: '#f6c' },
+    popsinger:  { name: 'Pop Singer', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'singer', tier: 'medium', range: 330, windup: 3, rate: 7, maxAlive: { easy: 2, medium: 3, hard: 3 }, speed: 55, line: "it's now live on Amazon Music", color: '#f6c' },
     engineer:   { name: 'Software Engineer', kinds: ['human', 'robot'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'shooter', tier: 'light', proj: 'hotfix', range: 220, rate: 3, speed: 55, color: '#48c' },
     // ---- bosses (group boss; own health; never guest or follow) ----
     shogun:      { name: 'Warlord Kane', kinds: ['human'], hpRaw: 250, weight: 4, group: 'boss', beh: 'shogun', tier: 'medium', speed: 70, w: 50, h: 76, color: '#b01010' },
@@ -151,7 +152,7 @@ window.DATA = {
     eaterpiece:  { name: 'Gear Chunk', kinds: ['robot'], hp: 3, weight: 4, group: 'spawned', beh: 'piece', tier: 'medium', speed: 50, w: 44, h: 44, color: '#a050ff' },
     wizard:      { name: 'Wizard Mordrel', kinds: ['human'], hpRaw: 200, weight: 3, group: 'boss', beh: 'wizard', tier: 'medium', zapWait: 8, w: 44, h: 70, color: '#222' },
     hexking:     { name: 'Vexmoor the Hex King', kinds: ['human'], hpRaw: 200, weight: 3, group: 'boss', beh: 'hexking', tier: 'medium', w: 48, h: 80, color: '#7020a0' },
-    overseer:    { name: 'Overseer 2099', kinds: ['human'], hpRaw: 250, weight: 3, group: 'boss', beh: 'overseer', speed: 220, restTime: 9, w: 46, h: 72, color: '#9ab' },
+    overseer:    { name: 'Overseer 2099', kinds: ['human'], hpRaw: 250, weight: 3, group: 'boss', beh: 'overseer', speed: 220, restTime: 12, w: 46, h: 72, color: '#9ab' },
     splat:       { name: 'Splat Titan', kinds: ['robot'], hpRaw: 200, weight: 4, group: 'boss', beh: 'splat', tier: 'light', w: 90, h: 110, color: '#f80' }
   },
   // ---------- worlds ----------
@@ -206,7 +207,6 @@ window.DATA = {
     flash: 'Windows 11 does not support Flash',
     banner: ['Will you marry me?', 'No'],
     voxBursts: ['Pew pew pew', 'Ka-boom!'],
-    voxGag: 'Not the real Michael.',
     sorcererReturn: 'I was hiding under the floorboards.',
     fired: "You're fired",
     cupLine: 'Connected successfully',
@@ -228,3 +228,9 @@ window.DATA = {
     ]
   }
 };
+// Every hero, enemy and boss keeps its display name, sprite file prefix and stats in this file.
+// sprite = file name prefix: art files are <sprite>_<animation>.png (e.g. hero_hauler_idle.png). Change it here to swap a sprite set.
+(function (D) {
+  for (const id in D.heroes) { const h = D.heroes[id]; h.sprite = h.sprite || 'hero_' + id; h.main = h.main || 'attack'; }
+  for (const id in D.enemies) { const e = D.enemies[id]; e.sprite = e.sprite || (e.group === 'boss' ? 'boss_' : 'enemy_') + id; e.main = e.main || 'attack'; }
+})(window.DATA);

@@ -1,0 +1,110 @@
+{
+  "art/titlecards/titlecard_desert.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_carrier.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_forest.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_harlem.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_neocity.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_office.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_djayz.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_jersey.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_jls.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_amazon.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_gearhold.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_worldeater.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_hexmoor.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_valewick.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_factory.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_maze.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_girders.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/titlecards/titlecard_starfield.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  }
+}

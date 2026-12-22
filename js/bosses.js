@@ -16,7 +16,7 @@ window.Bosses = (function () {
     const side = id === 'bosssean' || id === 'hexking' || id === 'brothersean' ? 1 : (R() < 0.5 ? -1 : 1);
     const e = b.spawnEnemy(id, side, 0);
     b.boss = e;
-    FX.say(e, e.def.name, 2.5);
+    FX.text(e.x < b.W / 2 ? 120 : b.W - 120, b.gy - 110, e.def.name.toUpperCase(), '#f6f'); // name label on entry (no entrance lines, per the doc)
   };
   X.drawBar = function (ctx, b) {
     const e = b.boss, W = b.W, bw = 220, x = W / 2 - bw / 2, y = G.H - 18;
@@ -70,10 +70,12 @@ window.Bosses = (function () {
         if (approach(e, b.car.x, dt, e.def.speed)) { s.ph = 'land'; }
       } else if (s.ph === 'land') {
         e.y += (top - e.y) * Math.min(1, dt * 4); e.anim = 'land';
-        if (Math.abs(e.y - top) < 3) { s.ph = 'lift'; s.t = 2.2; }
+        if (Math.abs(e.y - top) < 3) { s.ph = 'lift'; s.t = 2.2; e.windup = 2.2; s.cancelled = false; }
       } else if (s.ph === 'lift') {
-        s.t -= dt; e.anim = 'lift'; e.y = top - (s.t < 1.2 ? 10 * Math.abs(Math.sin(s.t * 10)) : 0);
-        if (s.t <= 0) { b.dmgCar(e.def.tier); FX.boom(b.car.x, b.gy - 10, 40); s.ph = 'off'; e.anim = 'flap_off'; s.dest = R() < 0.5 ? PARK() : b.W - PARK(); }
+        // trying to lift the car is his wind-up: a heavy hit cancels it (doc: heavy hits cancel any charging attack)
+        if (s.cancelled) { s.cancelled = false; e.windup = 0; s.ph = 'off'; e.anim = 'flap_off'; s.dest = R() < 0.5 ? PARK() : b.W - PARK(); return; }
+        s.t -= dt; e.windup = Math.max(0.01, s.t); e.anim = 'lift'; e.y = top - (s.t < 1.2 ? 10 * Math.abs(Math.sin(s.t * 10)) : 0);
+        if (s.t <= 0) { e.windup = 0; b.dmgCar(e.def.tier); FX.boom(b.car.x, b.gy - 10, 40); s.ph = 'off'; e.anim = 'flap_off'; s.dest = R() < 0.5 ? PARK() : b.W - PARK(); }
       } else if (s.ph === 'off') {
         e.y += ((b.gy - 120) - e.y) * Math.min(1, dt * 3);
         if (approach(e, s.dest, dt, e.def.speed)) { s.ph = 'edge'; s.t = e.def.restTime || 3.5; }
@@ -109,7 +111,7 @@ window.Bosses = (function () {
       if (R() < 0.12) { // rarely: any non-boss enemy from earlier worlds
         const ids = Object.keys(D.enemies).filter(k => ['swarm', 'squad', 'elite'].includes(D.enemies[k].group) && D.enemies[k].home !== 'amazon');
         const id = ids[Math.floor(R() * ids.length)]; b.spawnEnemy(id, R() < 0.5 ? -1 : 1, 0);
-      } else { for (let i = 0; i < 2; i++) b.spawnEnemy(R() < 0.5 ? 'popsinger' : 'engineer', R() < 0.5 ? -1 : 1, i); }
+      } else { for (let i = 0; i < 2; i++) b.spawnEnemy(R() < 0.5 && b.underCap('popsinger') ? 'popsinger' : 'engineer', R() < 0.5 ? -1 : 1, i); }
     }
   };
   // ---- dark hero: heads for the car, lands one combo (half damage), then turns and fights for you ~3 s ----
@@ -143,8 +145,9 @@ window.Bosses = (function () {
       return false;
     },
     draw(ctx, e) {
-      const key = Assets.has('hero_' + e.hero + '_dark') ? 'hero_' + e.hero + '_dark' : 'hero_' + e.hero + '_idle';
-      Assets.draw(ctx, key, e.x, e.y, 64, e.t, { flip: e.face < 0, color: '#203', label: 'DARK', w: 30, tint: Assets.has('hero_' + e.hero + '_dark') ? null : 'rgba(30,0,50,.6)' });
+      const sp = D.heroes[e.hero].sprite, hasDark = Assets.has(sp + '_dark');
+      const key = hasDark ? sp + '_dark' : Assets.resolve(sp, e.st.combo ? D.heroes[e.hero].main : 'walk', D.heroes[e.hero].main).key;
+      Assets.draw(ctx, key, e.x, e.y, 64, e.t, { flip: e.face < 0, color: '#203', label: 'DARK', w: 30, tint: hasDark ? null : 'rgba(30,0,50,.6)' });
       return true;
     }
   };
@@ -228,7 +231,7 @@ window.Bosses = (function () {
         s.first = false;
         crew.forEach((id, i) => { const side = R() < 0.5 ? -1 : 1; b.spawnEnemy(id, side, i); FX.puff(side < 0 ? 20 : b.W - 20, b.gy); });
         const gap = Math.max(0, D.waves.baseGapAt0 * (1 - b.stars / D.waves.baseGapZeroAtStars));
-        s.sum = gap + D.waves.perCost * 2 * crew.length + 4;
+        s.sum = gap + D.waves.perCost * 2 * crew.length + (b.mode.gapAdd || 0); // normal wave timing (doc), plus the mode's wave gap knob
       }
       if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { e.anim = 'bolt'; b.enemyShot(e, 'blast', 'medium', { speed: 380 }); } s.cancelled = false; return; }
       s.bolt -= dt; if (s.bolt <= 0) { s.bolt = 7; e.windup = 3; e.anim = 'bolt_charge'; }
@@ -307,7 +310,7 @@ window.Bosses = (function () {
       return false;
     },
     draw(ctx, p) {
-      if (Assets.has('boss_splat_piece')) Assets.draw(ctx, 'boss_splat_piece', p.x, p.y, 26, p.t, { flip: p.face < 0 });
+      if (Assets.has(D.enemies.splat.sprite + '_piece')) Assets.draw(ctx, D.enemies.splat.sprite + '_piece', p.x, p.y, 26, p.t, { flip: p.face < 0 });
       else { ctx.fillStyle = p.hitFlash > 0 ? '#fff' : '#f80'; ctx.beginPath(); ctx.arc(p.x, p.y - 13, 13, 0, 7); ctx.fill(); }
       return true;
     }
@@ -357,9 +360,9 @@ window.Bosses = (function () {
       return true;
     },
     draw(ctx, e) {
-      const s = e.st; const key = 'enemy_sorcerer_' + (s.form === 'wizard' ? 'move' : s.form);
+      const s = e.st, sp = e.def.sprite; const key = Assets.resolve(sp, s.form === 'wizard' ? 'move' : s.form, e.def.main).key;
       const sz = { wizard: 66, winged: 70, cobra: 40, dragon: 90 }[s.form];
-      Assets.draw(ctx, Assets.has(key) ? key : 'enemy_sorcerer_move', e.x, e.y, sz, e.t, { flip: e.face < 0, color: { wizard: '#2a4ad0', winged: '#6a2', cobra: '#3a3', dragon: '#c22' }[s.form], label: s.form, w: sz * 0.7, tint: e.hitFlash > 0 ? 'rgba(255,255,255,.6)' : null });
+      Assets.draw(ctx, key, e.x, e.y, sz, e.t, { flip: e.face < 0, color: { wizard: '#2a4ad0', winged: '#6a2', cobra: '#3a3', dragon: '#c22' }[s.form], label: s.form, w: sz * 0.7, tint: e.hitFlash > 0 ? 'rgba(255,255,255,.6)' : null });
       if (e.windup > 0) { ctx.fillStyle = '#ff0'; ctx.fillRect(e.x - 3, e.y - sz - 12, 6, 8); }
       ctx.fillStyle = '#000'; ctx.fillRect(e.x - 15, e.y - sz - 5, 30, 3); ctx.fillStyle = '#f44'; ctx.fillRect(e.x - 15, e.y - sz - 5, 30 * e.hp / e.maxHp, 3);
       return true;

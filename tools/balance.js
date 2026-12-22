@@ -27,7 +27,8 @@ for (let r = 0; r < +runs; r++) {
     const ace = sq.find(x => x.id === 'ace'); if (ace && ace.cd <= 0 && (al.length >= 4 || Battle.alive().some(e => e.id === 'jet' && (B_onScr(e) || e.st.wait < 1)) || al.some(e => e.id === 'policecar'))) want = ace;
     const cm = sq.find(x => x.id === 'commando'); if (want !== ace && cm && (air || al.some(e => e.id === 'heli'))) want = cm;
     if (want.ko) want = sq.find(x => !x.ko && x.id !== 'ace') || want;
-    Input.btn.swap.pressed = Battle.swapT <= 0 && (h.ko || h !== want) && !(h.id === 'ace' && h.busy > 0); Input.btn.jump.pressed = !!(n && n.air && Math.random() < 0.05);
+    Input.btn.swap.pressed = Battle.swapT <= 0 && (h.ko || h !== want) && !(h.id === 'ace' && h.busy > 0); const ov = Battle.boss && Battle.boss.id === 'overseer' && Battle.boss.st.ph === 'leap' && Math.abs(Battle.boss.x - Battle.boss.st.tx) < 90; // a player jumps the cage leap
+    Input.btn.jump.pressed = !!(ov || (n && n.air && Math.random() < 0.05));
     Battle.update(1 / 60); t += 1 / 60;
   }
   if (Battle.result === 'win') wins++; tsum += t;

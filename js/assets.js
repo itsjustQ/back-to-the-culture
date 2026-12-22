@@ -9,12 +9,8 @@ window.Assets = (function () {
   }
   async function init() {
     const manifest = (await getJSON('manifest.json')) || {};
-    const delivered = (await getJSON('art/delivered.json')) || {};
     for (const file in manifest) byKey[keyOf(file)] = Object.assign({ file }, manifest[file]);
-    for (const file in delivered) {
-      const k = keyOf(file);
-      byKey[k] = Object.assign(byKey[k] || { file }, delivered[file], { file, delivered: true });
-    }
+    await refresh();
     // only the menu/HUD/effects/car art up front; everything else loads per round (preload) or on first use (lazy)
     await preload(k => /^(ui_|fx_|car_|hero_\w+_portrait|hero_\w+_silhouette)/.test(k));
     ready = true;
@@ -24,7 +20,7 @@ window.Assets = (function () {
     a.p = new Promise(res => {
       const img = new Image();
       img.onload = () => {
-        a.img = img; a.ok = true;
+        a.img = img; a.ok = true; ver++;
         a.frames = Math.max(1, a.frames || 1);
         if (!a.frameW) a.frameW = Math.floor(img.width / a.frames);
         if (!a.frameH) a.frameH = img.height;
@@ -43,13 +39,41 @@ window.Assets = (function () {
     return Promise.all(ps);
   }
   // re-read delivered.json (new art shows up without a reload, e.g. between rounds)
+  // art/delivered.json (Art agent) and art/delivered_script.json (script art agent: title cards, silhouette/dark/echo variants), same format
   async function refresh() {
-    const delivered = (await getJSON('art/delivered.json')) || {};
-    for (const file in delivered) {
+    const lists = await Promise.all([getJSON('art/delivered.json'), getJSON('art/delivered_script.json')]);
+    for (const delivered of lists) for (const file in (delivered || {})) {
       const k = keyOf(file), a = byKey[k];
       if (a && a.delivered) continue;
       byKey[k] = Object.assign(a || { file }, delivered[file], { file, delivered: true });
+      ver++;
     }
+  }
+  // ---- animation fallback: the closest delivered sheet for a character's animation ----
+  // returns { key, fx } where fx is null, 'ko' (draw rotated), 'flash' (blink) or 'tint' (state shown by tint only)
+  let ver = 0; const resCache = {};
+  const STATE = { swapout: 'flash', swap_out: 'flash', recover: 'flash', ko: 'ko', knocked_out: 'ko', mauled: 'ko', death: 'ko', defeated: 'ko', pinned: 'tint', caged: 'tint', recaged: 'tint', locked: 'tint', flash: 'tint', stunned: 'tint', stun: 'tint', choked: 'tint', hurt: 'tint' };
+  const MOVE = { walk: 1, move: 1, run: 1, fly: 1, drive: 1 };
+  const JUMP = { jump_up: 1, jump_down: 1, jump: 1, fall: 1 };
+  function delivered(k) { const a = byKey[k]; return !!(a && a.delivered && a.ok !== false); }
+  function resolve(prefix, anim, main) {
+    const ck = prefix + '|' + anim + '|' + (main || '') + '|' + ver;
+    const c = resCache[ck]; if (c) return c;
+    const p = prefix + '_';
+    let chain;
+    if (MOVE[anim]) chain = [anim, 'walk', 'move', 'idle'];
+    else if (JUMP[anim]) chain = [anim, 'jump_up', 'idle', 'move'];
+    else if (STATE[anim]) chain = [anim, 'idle', 'move'];
+    else if (anim === 'idle') chain = ['idle', 'move', 'walk'];
+    else chain = [anim, anim.replace(/[_]?\d+$/, ''), anim.replace(/_?(windup|wind_up|charge)$/, ''), 'attack', main, 'idle', 'move'];
+    let key = null, fx = null;
+    for (const a of chain) if (a && delivered(p + a)) { key = p + a; break; }
+    if (!key) for (const k in byKey) if (k.startsWith(p) && delivered(k) && !/_(portrait|silhouette|dark|echo)$/.test(k)) { key = k; break; }
+    if (key && key !== p + anim && STATE[anim]) fx = STATE[anim];
+    const res = { key: key || p + anim, fx };
+    for (const k in resCache) if (!k.endsWith('|' + ver)) delete resCache[k];
+    resCache[ck] = res;
+    return res;
   }
   function has(key) { const a = byKey[key]; if (a && a.delivered && !a.p) load(a); return !!(a && a.ok); }
   function info(key) { return byKey[key]; }
@@ -68,6 +92,7 @@ window.Assets = (function () {
       const s = h / a.frameH, w = a.frameW * s;
       ctx.translate(Math.round(x), Math.round(y));
       if (opts.flip) ctx.scale(-1, 1);
+      if (opts.rot) { ctx.translate(0, -h / 2); ctx.rotate(opts.rot); ctx.translate(0, h / 2); }
       ctx.drawImage(a.img, f * a.frameW, 0, a.frameW, a.frameH, Math.round(-w / 2), Math.round(-h), Math.round(w), Math.round(h));
       if (opts.tint) { ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = opts.tint; ctx.fillRect(-w / 2, -h, w, h); }
     } else {
@@ -100,5 +125,5 @@ window.Assets = (function () {
     ctx.restore();
     return true;
   }
-  return { init, has, info, draw, drawFull, preload, refresh, get ready() { return ready; }, byKey };
+  return { init, has, info, draw, drawFull, preload, refresh, resolve, get ready() { return ready; }, byKey };
 })();

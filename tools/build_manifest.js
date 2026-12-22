@@ -37,10 +37,10 @@ const heroMoves = {
 for (const id of D.heroOrder) {
   const look = heroLooks[id];
   const base = [['idle', 'idle', 4], ['walk', 'walk', 6], ['jump_up', 'jump up', 2], ['jump_down', 'jump down', 2], ['swapout', 'swap-out (0.5 s)', 6], ['ko', 'knocked out', 4], ['recover', 'recovery pose on swap-in', 4], ['pinned', 'pinned by goo', 2]];
-  for (const [a, d, n] of base.concat(heroMoves[id])) add(`art/heroes/hero_${id}_${a}.png`, `${look}. ${d}. Side view, facing right.`, 64, 64, n);
-  add(`art/heroes/hero_${id}_portrait.png`, `${look}. Square portrait for squad bar and hero select.`, 48, 48, 1);
-  add(`art/heroes/hero_${id}_silhouette.png`, `${look}. Solid black silhouette for unlock reveal.`, 64, 64, 1);
-  if (id !== 'dad' && id !== 'djbooboo') add(`art/heroes/hero_${id}_dark.png`, `${look}. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.`, 64, 64, 6);
+  for (const [a, d, n] of base.concat(heroMoves[id])) add(`art/heroes/${D.heroes[id].sprite}_${a}.png`, `${look}. ${d}. Side view, facing right.`, 64, 64, n);
+  add(`art/heroes/${D.heroes[id].sprite}_portrait.png`, `${look}. Square portrait for squad bar and hero select.`, 48, 48, 1);
+  add(`art/heroes/${D.heroes[id].sprite}_silhouette.png`, `${look}. Solid black silhouette for unlock reveal.`, 64, 64, 1);
+  if (id !== 'dad' && id !== 'djbooboo') add(`art/heroes/${D.heroes[id].sprite}_dark.png`, `${look}. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.`, 64, 64, 6);
 }
 add('art/heroes/agent.png', "Dad's AI agent: small glowing helper bot. Spawn, float, zap frames.", 32, 32, 6);
 for (const a of ['cat', 'tiger', 'rabbit', 'mongoose']) {
@@ -74,8 +74,8 @@ for (const id in D.enemies) {
   const e = D.enemies[id]; if (e.group === 'boss') continue;
   const big = (e.w || 40) > 64 || (e.h || 60) > 70;
   const fw = big ? 128 : 64, fh = big ? 96 : 64, look = enemyLooks[id] || e.name;
-  for (const a of ['move', 'attack', 'hurt', 'defeated', 'arrive'].concat(enemyExtra[id] || [])) add(`art/enemies/enemy_${id}_${a}.png`, `${look}. ${a}. Side view, facing right.`, fw, fh, a === 'hurt' ? 2 : 4);
-  if (e.group === 'mini') add(`art/enemies/enemy_${id}_intro.png`, `${look}. intro pose`, fw, fh, 4);
+  for (const a of ['move', 'attack', 'hurt', 'defeated', 'arrive'].concat(enemyExtra[id] || [])) add(`art/enemies/${D.enemies[id].sprite}_${a}.png`, `${look}. ${a}. Side view, facing right.`, fw, fh, a === 'hurt' ? 2 : 4);
+  if (e.group === 'mini') add(`art/enemies/${D.enemies[id].sprite}_intro.png`, `${look}. intro pose`, fw, fh, 4);
 }
 // ---- bosses ----
 const bossLooks = {
@@ -89,7 +89,7 @@ const bossExtra = {
   bosssean: ['fired', 'summon_dark', 'waste_time', 'replace'], worldeater: ['hazard'], wizard: ['zap', 'smoke', 'potion_windup', 'potion'],
   hexking: ['summon', 'bolt_charge', 'bolt'], overseer: ['leap', 'cage', 'swing'], splat: ['split', 'piece', 'reform', 'drop']
 };
-for (const id in bossLooks) for (const a of ['idle', 'move', 'attack', 'hurt', 'defeated', 'intro'].concat(bossExtra[id])) add(`art/bosses/boss_${id}_${a}.png`, `${bossLooks[id]}. ${a}. Side view, facing right.`, a === 'piece' ? 48 : 128, a === 'piece' ? 48 : 128, a === 'hurt' ? 2 : 4);
+for (const id in bossLooks) for (const a of ['idle', 'move', 'attack', 'hurt', 'defeated', 'intro'].concat(bossExtra[id])) add(`art/bosses/${D.enemies[id].sprite}_${a}.png`, `${bossLooks[id]}. ${a}. Side view, facing right.`, a === 'piece' ? 48 : 128, a === 'piece' ? 48 : 128, a === 'hurt' ? 2 : 4);
 // ---- effects ----
 const fx = [['hit_superlight', 'small hit spark'], ['hit_light', 'hit spark'], ['hit_medium', 'big hit spark'], ['hit_heavy', 'huge hit spark'], ['hit_bonus', 'bonus-hit flash'],
   ['stun', 'stun stars'], ['ko', 'knocked-out marker'], ['windup', 'wind-up warning flash'], ['goo', 'goo glob'], ['goo_pin', 'goo pinning a hero'], ['cage', 'energy cage'], ['puff', 'transformation puff'],

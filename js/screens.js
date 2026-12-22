@@ -109,7 +109,7 @@ window.Screens = (function () {
         const un = P.unlocked.includes(id), on = S.squad.sel.includes(id), hd = D.heroes[id];
         ctx.fillStyle = on ? '#ffd23f' : '#222'; ctx.fillRect(x, y, cw - 6, ch);
         if (un) {
-          if (Assets.has('hero_' + id + '_portrait')) Assets.draw(ctx, 'hero_' + id + '_portrait', x + (cw - 6) / 2, y + 46, 40, 0, {});
+          if (Assets.has(D.heroes[id].sprite + '_portrait')) Assets.draw(ctx, D.heroes[id].sprite + '_portrait', x + (cw - 6) / 2, y + 46, 40, 0, {});
           else { ctx.fillStyle = hd.color; ctx.fillRect(x + (cw - 6) / 2 - 18, y + 6, 36, 40); }
           txt(ctx, hd.name.length > 13 ? hd.name.split(' ').slice(-1)[0] : hd.name, x + (cw - 6) / 2, y + 60, 8, on ? '#000' : '#fff');
           if (on) txt(ctx, String(S.squad.sel.indexOf(id) + 1), x + 8, y + 12, 10, '#000');
@@ -120,7 +120,7 @@ window.Screens = (function () {
             FX.blip(700, 0.03);
           }
         } else {
-          if (Assets.has('hero_' + id + '_silhouette')) Assets.draw(ctx, 'hero_' + id + '_silhouette', x + (cw - 6) / 2, y + 50, 44, 0, {});
+          if (Assets.has(D.heroes[id].sprite + '_silhouette')) Assets.draw(ctx, D.heroes[id].sprite + '_silhouette', x + (cw - 6) / 2, y + 50, 44, 0, {});
           else { ctx.fillStyle = '#000'; ctx.fillRect(x + (cw - 6) / 2 - 18, y + 6, 36, 40); }
           const u = D.unlocks.find(u => u.hero === id);
           txt(ctx, '???  ' + (u ? u.at : ''), x + (cw - 6) / 2, y + 60, 8, '#777');
@@ -141,10 +141,10 @@ window.Screens = (function () {
   // load only what the next round needs: its card and background, the squad, the world's cast and boss, then the runner
   S.preloadRound = function (P, squad) {
     const w = P.world, wd = D.worlds[w], pre = ['titlecard_' + w, 'bg_' + w];
-    for (const id of squad) pre.push('hero_' + id + '_');
-    for (const id of wd.cast) pre.push('enemy_' + id + '_');
+    for (const id of squad) pre.push(D.heroes[id].sprite + '_');
+    for (const id of wd.cast) if (D.enemies[id]) pre.push(D.enemies[id].sprite + '_');
     if (wd.cast.some(id => id.startsWith('spook_'))) pre.push('enemy_spook_');
-    if (wd.boss) pre.push('boss_' + wd.boss + '_', 'enemy_' + wd.boss + '_');
+    if (wd.boss) pre.push(D.enemies[wd.boss].sprite + '_');
     if (squad.includes('dad')) pre.push('agent');
     if (squad.some(id => id === 'chompy')) pre.push('enemy_spook_');
     Assets.preload(pre).then(() => Assets.preload(['pickup_', 'sentry', 'portal', 'parked', 'road', 'speedlines', 'whiteout', 'crash', 'debris_']));
@@ -260,7 +260,7 @@ window.Screens = (function () {
       ctx.fillStyle = '#000'; ctx.fillRect(0, 0, G.W, G.H);
       txt(ctx, 'NEW HERO', G.W / 2, 40, 14, '#ffd23f');
       const showArt = ct > 1.2 + hd.words.length * 0.7;
-      const k = showArt ? 'hero_' + id + '_idle' : 'hero_' + id + '_silhouette';
+      const k = showArt ? Assets.resolve(D.heroes[id].sprite, 'idle').key : D.heroes[id].sprite + '_silhouette';
       if (Assets.has(k)) Assets.draw(ctx, k, G.W / 2, 220, 120, ct, {});
       else { ctx.fillStyle = showArt ? hd.color : '#222'; ctx.fillRect(G.W / 2 - 35, 100, 70, 120); ctx.strokeStyle = '#555'; ctx.strokeRect(G.W / 2 - 35, 100, 70, 120); }
       const n = Math.max(0, Math.min(hd.words.length, Math.floor((ct - 1.2) / 0.7) + 1));

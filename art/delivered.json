@@ -448,5 +448,299 @@
     "frameW": 128,
     "frameH": 96,
     "status": "done"
+  },
+  "art/effects/fx_arrow.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_blaster.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_bolt.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_bomb.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_bubble.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_bullet.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_cage.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_cannon.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_drag.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_explosion.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_flame.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_glitch.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_goo.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_goo_pin.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_heartbeat.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_hit_bonus.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_hit_heavy.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_hit_light.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_hit_medium.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_hit_superlight.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_hotfix.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_ko.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_potion.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_puff.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_ring.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_ringfire.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_rings.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_shout.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_smoke.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_sound.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_sparkle.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_stun.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/effects/fx_windup.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/runner/crash.png": {
+    "frames": 6,
+    "frameW": 96,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/runner/parked.png": {
+    "frames": 4,
+    "frameW": 96,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/runner/pickup_cart.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/runner/pickup_vhs.png": {
+    "frames": 4,
+    "frameW": 32,
+    "frameH": 32,
+    "status": "done"
+  },
+  "art/runner/portal.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/runner/road.png": {
+    "frames": 1,
+    "frameW": 256,
+    "frameH": 256,
+    "status": "done"
+  },
+  "art/runner/sentry.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/runner/speedlines.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/runner/whiteout.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_idle.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_walk.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_hit1.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_jump_up.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_jump_down.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_ko.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_glowfist_portrait.png": {
+    "frames": 1,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
   }
 }

@@ -82,6 +82,13 @@ window.Battle = (function () {
     if (gs.length && (!hm.length || Math.random() < D.waves.guestChance)) return pick(gs);
     return hm.length ? pick(hm) : null;
   }
+  // enemies.<id>.maxAlive (a number or per-mode object): no more of that enemy on the field at once
+  B.underCap = function (id) {
+    let mx = D.enemies[id].maxAlive; if (mx && typeof mx === 'object') mx = mx[B.P.mode];
+    if (!mx) return true;
+    let n = 0; for (const o of B.enemies) if (o.id === id && !o.dead) n++;
+    return n < mx;
+  };
   B.spawnWave = function () {
     const halves = B.wd.summoner ? 1 : 2, wv = D.waves, s = B.stars;
     const hs = [];
@@ -109,7 +116,7 @@ window.Battle = (function () {
     let cost = 0, i = 0;
     for (const id of list) {
       if (B.enemies.length >= wv.maxOnField) break;
-      let mx = D.enemies[id].maxAlive; if (mx && typeof mx === 'object') mx = mx[B.P.mode]; if (mx && B.enemies.filter(o => o.id === id && !o.dead).length >= mx) continue;
+      if (!B.underCap(id)) continue;
       cost += wv.cost[D.enemies[id].group] || 0;
       B.spawnEnemy(id, side, i++);
     }
@@ -506,16 +513,15 @@ window.Battle = (function () {
     if (e.hidden) return;
     if (beh && beh.draw && beh.draw(ctx, e) === true) return;
     const isBoss = e.def.group === 'boss';
-    const prefix = isBoss ? 'boss_' : 'enemy_';
     let anim = e.dead ? 'defeated' : e.hitFlash > 0 ? 'hurt' : e.anim || 'move';
     if (!isBoss && anim === 'idle') anim = 'move';
-    let key = prefix + e.id + '_' + anim;
-    if (!Assets.has(key)) key = prefix + e.id + '_move';
+    const res = Assets.resolve(e.def.sprite || 'enemy_' + e.id, anim, e.def.main);
+    let key = res.key;
     let col = e.def.color, label = e.def.name;
-    if (e.def.family === 'spook' && B.spooksScared) { col = '#2233aa'; key = 'enemy_spook_red_blue'; }
+    if (e.def.family === 'spook' && B.spooksScared) { col = '#2233aa'; key = D.enemies.spook_red.sprite + '_blue'; }
     ctx.save();
     if (e.dead) ctx.globalAlpha = Math.max(0, 1 - e.deathT / 0.6);
-    Assets.draw(ctx, key, e.x, e.y, e.h, e.t, { flip: e.face < 0, color: col, label, w: e.w, tint: e.hitFlash > 0 ? 'rgba(255,255,255,.6)' : e.stun > 0 ? 'rgba(120,120,255,.35)' : null });
+    Assets.draw(ctx, key, e.x, e.y, e.h, e.t, { flip: e.face < 0, color: col, label, w: e.w, rot: res.fx === 'ko' ? (e.face < 0 ? 1 : -1) * Math.min(1.5, e.deathT * 4) : 0, tint: e.hitFlash > 0 ? 'rgba(255,255,255,.6)' : e.stun > 0 ? 'rgba(120,120,255,.35)' : null });
     ctx.restore();
     if (e.windup > 0) { ctx.fillStyle = Math.floor(B.t * 10) % 2 ? '#ff0' : '#f00'; ctx.fillRect(e.x - 3, e.y - e.h - 14, 6, 8); }
     if (e.stun > 0) { ctx.fillStyle = '#ff0'; ctx.font = '9px monospace'; ctx.textAlign = 'center'; ctx.fillText('* *', e.x, e.y - e.h - 4); }
@@ -527,25 +533,27 @@ window.Battle = (function () {
   function drawHero(ctx, h, alpha) {
     const giant = h.id === 'chompy' && h.d.powered;
     const size = giant ? 100 : h.animal ? 40 : 64;
-    let key, anim = h.anim;
+    let key, anim = h.anim, fx = null;
     if (h.animal) key = 'animal_' + h.animal + '_' + (Math.abs(h.vx) > 5 ? 'walk' : 'idle');
     else {
       if (giant) anim = 'giant_' + (anim === 'walk' ? 'walk' : h.busy > 0 ? 'hit' : 'idle');
       if (h.id === 'djbooboo' && B.djLocked() && !h.isEcho) anim = 'flash';
       if (h.id === 'vox' && B.voxLocked && !h.isEcho) anim = 'locked';
       if (h.pin > 0) anim = 'pinned';
-      if (h.id === 'ace' && h.cd <= 0 && anim === 'idle' && Assets.has('hero_ace_ready')) anim = 'ready';
-      key = (h.dark ? 'hero_' + h.id + '_dark' : 'hero_' + h.id + '_' + anim);
-      if (!Assets.has(key)) key = 'hero_' + h.id + '_idle';
+      if (h.id === 'ace' && h.cd <= 0 && anim === 'idle' && Assets.has(h.def.sprite + '_ready')) anim = 'ready';
+      if (h.ko && anim !== 'mauled') anim = 'ko';
+      if (h.dark && Assets.has(h.def.sprite + '_dark')) key = h.def.sprite + '_dark';
+      else { const res = Assets.resolve(h.def.sprite, anim, h.def.main); key = res.key; fx = res.fx; }
     }
     let tint = null;
+    if (fx === 'tint' && h.pin > 0) tint = 'rgba(120,255,120,.35)';
     if (h.isEcho && !h.dark) tint = 'rgba(160,200,255,.35)';
     if (h.dark) tint = 'rgba(20,0,40,.6)';
     if (h.id === 'claude' && h.fieldTime > D.heroes.claude.glitchAfter && !h.isEcho) tint = 'rgba(255,0,0,.45)';
     if (h.id === 'djbooboo' && B.djLocked() && !h.isEcho) tint = 'rgba(255,0,0,.5)';
     if (h.ko) tint = 'rgba(0,0,0,.45)';
     const swapping = !h.isEcho && B.swapT > 0;
-    Assets.draw(ctx, key, h.x, h.y, size, h.animT, { flip: h.face < 0, color: h.def.color, label: h.animal ? h.animal : (h.def.short || (h.def.short = h.def.name.split(' ').pop())), w: giant ? 70 : h.animal ? 34 : 30, alpha: swapping ? 0.4 + 0.6 * (B.swapT / D.swapOut) : alpha, tint });
+    Assets.draw(ctx, key, h.x, h.y, size, h.animT, { flip: h.face < 0, color: h.def.color, label: h.animal ? h.animal : (h.def.short || (h.def.short = h.def.name.split(' ').pop())), rot: fx === 'ko' ? (h.face < 0 ? 1.4 : -1.4) : 0, w: giant ? 70 : h.animal ? 34 : 30, alpha: fx === 'flash' && Math.floor(B.t * 16) % 2 ? 0.35 : swapping ? 0.4 + 0.6 * (B.swapT / D.swapOut) : alpha, tint });
     if (h.d.glow) { ctx.save(); ctx.globalAlpha = 0.25 + 0.1 * Math.sin(B.t * 8); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(h.x, h.y - size / 2, 22, size / 2 + 4, 0, 0, 7); ctx.fill(); ctx.restore(); }
     if (h.isEcho) return;
     ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center';
@@ -596,7 +604,7 @@ window.Battle = (function () {
       const h = B.squad[i], x = 6 + i * 38, y = 30;
       ctx.fillStyle = i === B.ai ? '#ffd23f' : '#333'; ctx.fillRect(x - 1, y - 1, 34, 34);
       if (!Assets.drawFull) {}
-      if (Assets.has('hero_' + h.id + '_portrait')) Assets.draw(ctx, 'hero_' + h.id + '_portrait', x + 16, y + 32, 32, 0, {});
+      if (Assets.has(h.def.sprite + '_portrait')) Assets.draw(ctx, h.def.sprite + '_portrait', x + 16, y + 32, 32, 0, {});
       else { ctx.fillStyle = h.def.color; ctx.fillRect(x, y, 32, 32); ctx.fillStyle = '#fff'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center'; ctx.fillText(h.def.name.split(' ').pop().slice(0, 6), x + 16, y + 19); }
       const cdMax = h.def.cooldown || 0;
       if (h.cd > 0 && cdMax) { ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x, y, 32, 32 * h.cd / cdMax); ctx.fillStyle = '#fff'; ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center'; ctx.fillText(Math.ceil(h.cd), x + 16, y + 28); }

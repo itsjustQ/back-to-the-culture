@@ -210,7 +210,6 @@ window.Heroes = (function () {
     attack(B, h) {
       h.d.seq = { n: 0, t: 0 }; h.busy = 6 * h.def.burstTime + h.def.blastTime; h.d.lockMove = true;
       FX.say(h, D.text.voxBursts[0], 1);
-      if (!h.d.gagged && !h.isEcho) { h.d.gagged = true; setTimeout(() => FX.say(h, D.text.voxGag, 1.5), 1200); }
     },
     update(B, h, dt) {
       const q = h.d.seq; if (!q) return;

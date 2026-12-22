@@ -68,3 +68,37 @@ Bot results (tools/balance.js, starters, 60 runs, total 0): Easy desert 100%, ca
 - Pop singer: at most 3 alive on Easy (4 Medium, 6 Hard). Crimson Leaper rests 4 s. Overseer rests 9 s. Pigeon attacks every 3 s.
 - Bot now stands between Mordrel/the wizard and the car during his potion combo, as the doc intends a player to.
 - Sweep (30 runs): Easy 93-100% everywhere except Neo City ~77%. Medium: most worlds 50-100%, JLS ~30%.
+
+## Doc audit Dec 22
+Re-read design_doc.txt and coding_prompt.txt and checked them against data.js and the code. Every enemy's health tier, weight, group, kind tags, damage tier, home, guest types and followers match the doc. So do the boss health values, the hero kits, the DJ lockout band (51-80), the unlock thresholds, the star ranges, the wave odds, sizes, costs and gap, the knockout counts, and the runner and save rules. Fixes:
+- Removed an invented spoken line ("Not the real Michael." from Boomer Vox). The doc lists every line and says there are no other hero lines for now.
+- Bosses no longer "say" their name in a speech bubble when they arrive (the doc says no entrance lines). They get a name label instead.
+- Vexmoor/Skeletor's summon cooldown now uses normal wave timing (base gap + 0.5 s per cost point, plus the mode's wave-gap knob). It used to add an invented flat 4 s.
+- Giant boss pigeon: his attempt to lift the car is now a wind-up, so a heavy hit cancels it (doc: "A heavy hit cancels any enemy that is charging up an attack").
+- Kept on purpose: Volt Runner's "Hey." on the shoulder touch. The doc describes that move with the line.
+
+## One data file per character
+- js/data.js holds each hero, enemy and boss: display name (name/words), sprite prefix (sprite) and stats. Art files are <sprite>_<animation>.png. If sprite is not set, it defaults to hero_<id> / enemy_<id> / boss_<id>, which matches today's files.
+- tools/build_manifest.js builds the art file names from sprite, so renaming a character or pointing it at a different sprite set needs no code change.
+- Each character also has main (its main attack animation), which the animation fallback uses.
+
+## Animation fallback (Assets.resolve)
+- Attack, shot or special animation missing: tries the same name without its number, then without windup, then attack, then the character's main attack, then idle, then move.
+- Jump or fall missing: jump_up, then idle.
+- swapout or recover missing: idle, drawn blinking. ko or mauled missing: idle, drawn rotated (knocked over). pinned, caged, locked, flash or stunned missing: idle with that state's tint.
+- move or walk missing: walk, then move, then idle.
+- If none of those exist, any delivered sheet of that character is used. The labelled box is drawn only when the character has no art at all.
+- art/delivered_script.json is merged the same way as art/delivered.json. Title cards draw art/titlecards/titlecard_<world>.png when delivered.
+
+## Balance round 3 (bugs 3, 4, 9, 10, 11)
+- Mode knobs, all to-tune:
+  - easy: pace 1.3, bossPace 1.8.
+  - medium: sizeMult 0.8, gapAdd 4, pace 1.05, bossPace 1.6, worldSize {desert 1.5, worldeater 1.4, hexmoor 1.4, factory 1.4, girders 1.6, starfield 1.6, harlem 1.5, maze 1.6, office 1.3, jersey 1.4, forest 0.7, gearhold 0.8, neocity 0.4, carrier 0.7}.
+  - hard: firstWave 18, walkMult 0.75, gapAdd 3, sizeMult 0.65, pace 1.3, bossPace 1.8, plus a worldSize list for the toughest worlds.
+  - bossDelay: Easy 15, Medium 25, Hard 25.
+- Enemy limits: at most 2 pop singers on Easy, 3 on Medium and Hard (Boss Sean's summons respect the cap). At most 2 Crimson Leapers (1 on Hard). Overseer rests 12 s. Jets and Skyshriek: at most 1 alive in every mode.
+- Bot sweeps (30 runs; tools/par.sh <mode> <runs> runs every world in parallel):
+  - Easy: 93-100% everywhere except Neo City, 83-93%.
+  - Medium: most worlds 60-100%. Neo City ~55%, carrier/forest/JLS 55-65%.
+  - Hard: 20-100% everywhere. Neo City ~25%, Amazon ~30-50%.
+- Bot changes: it jumps the Overseer's cage leap and stands between the wizard and the car, which the doc expects a player to do.

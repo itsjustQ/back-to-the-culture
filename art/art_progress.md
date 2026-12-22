@@ -1,7 +1,7 @@
 # Art progress
 
-Current batch: 8 (effects)
-Current asset: fx_hit_* etc.
+Current batch: A (unlockable heroes, breadth-first: one image per hero)
+Current asset: glowfist
 
 ## Done
 - Batch 1: hero_hauler_idle, hero_hauler_walk
@@ -21,3 +21,4 @@ Current asset: fx_hit_* etc.
 - Batch 5: 7 Chrono Coupe runner sheets (car_intact/damaged/heavy/explode/repaired/drive/wrecked); 1 image (total 14)
 - Batch 6: bg_desert (single 640x360 per manifest) + 8 ui pieces (buttons x3, joystick base/knob, bar frame, star, bubble); 2 images (total ~16)
 - Batch 7: 6 enemy_gangster_* + 7 enemy_policecar_* ; 2 images (total ~19)
+- Batch 8: all 34 effects/fx_* + runner pickups, portal, whiteout, crash, sentry, parked (ChatGPT) and road, speedlines (procedural script); 5 images (total ~24)
