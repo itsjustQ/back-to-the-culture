@@ -4,6 +4,7 @@ window.Bosses = (function () {
   const B = () => window.Battle;
   const R = Math.random;
   const X = {};
+  const PARK = () => D.bossPark || 110; // keep bosses clear of the joystick and buttons
   function approach(e, tx, dt, sp) {
     sp *= (window.Battle.walkMult || 1); const dx = tx - e.x; if (Math.abs(dx) < 2) { e.anim = 'idle'; return true; }
     e.face = dx > 0 ? 1 : -1; e.anim = 'move'; e.x += Math.sign(dx) * Math.min(Math.abs(dx), sp * dt); return Math.abs(tx - e.x) < 2;
@@ -44,7 +45,7 @@ window.Bosses = (function () {
     update(e, dt) {
       const b = B();
       if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 55); if (t) { t.stun = 1; FX.text(t.x, t.y - 70, 'SLAM!', '#f80'); } else FX.text(e.x, e.y - 80, 'missed', '#aaa'); } e.st.cancelled = false; return; }
-      approach(e, b.W - 50, dt, e.def.speed); e.face = -1;
+      approach(e, b.W - PARK(), dt, e.def.speed); e.face = -1;
       e.st.sp = (e.st.sp || 1.5) - dt;
       if (e.st.sp <= 0) { e.st.sp = e.def.spawnEvery; e.anim = 'command'; b.spawnEnemy('husky', 1, 0, { x: e.x - 20 }); }
       if (heroNear(e, 50)) { e.windup = 0.9; e.anim = 'grab_windup'; }
@@ -57,7 +58,7 @@ window.Bosses = (function () {
       const b = B(), s = e.st, top = b.gy - b.car.h;
       if (s.ph === 'edge') {
         e.y += (b.gy - e.y) * Math.min(1, dt * 3);
-        const edgeX = e.x < b.car.x ? 60 : b.W - 60; approach(e, edgeX, dt, e.def.speed);
+        const edgeX = e.x < b.car.x ? PARK() : b.W - PARK(); approach(e, edgeX, dt, e.def.speed);
         s.t -= dt;
         const h = heroNear(e, 75);
         if (h && !e.windup && (s.slapCd || 0) <= 0) { e.windup = 1.6; e.anim = 'slap_windup'; }
@@ -72,7 +73,7 @@ window.Bosses = (function () {
         if (Math.abs(e.y - top) < 3) { s.ph = 'lift'; s.t = 2.2; }
       } else if (s.ph === 'lift') {
         s.t -= dt; e.anim = 'lift'; e.y = top - (s.t < 1.2 ? 10 * Math.abs(Math.sin(s.t * 10)) : 0);
-        if (s.t <= 0) { b.dmgCar(e.def.tier); FX.boom(b.car.x, b.gy - 10, 40); s.ph = 'off'; e.anim = 'flap_off'; s.dest = R() < 0.5 ? 60 : b.W - 60; }
+        if (s.t <= 0) { b.dmgCar(e.def.tier); FX.boom(b.car.x, b.gy - 10, 40); s.ph = 'off'; e.anim = 'flap_off'; s.dest = R() < 0.5 ? PARK() : b.W - PARK(); }
       } else if (s.ph === 'off') {
         e.y += ((b.gy - 120) - e.y) * Math.min(1, dt * 3);
         if (approach(e, s.dest, dt, e.def.speed)) { s.ph = 'edge'; s.t = e.def.restTime || 3.5; }
@@ -84,7 +85,7 @@ window.Bosses = (function () {
     init(e) { e.st.t = 3; },
     update(e, dt) {
       const b = B();
-      approach(e, b.W - 46, dt, e.def.speed); e.face = -1;
+      approach(e, b.W - PARK(), dt, e.def.speed); e.face = -1;
       e.st.t -= dt;
       if (e.st.t > 0) return;
       e.st.t = e.def.every * (0.8 + R() * 0.4);
@@ -181,7 +182,7 @@ window.Bosses = (function () {
     init(e) { e.st.ph = 'zap'; e.st.t = 2; },
     update(e, dt) {
       const b = B(), s = e.st, h = b.hero();
-      const homeX = e.x < b.car.x ? 50 : b.W - 50;
+      const homeX = e.x < b.car.x ? PARK() : b.W - PARK();
       if (s.ticks > 0) { s.tt -= dt; if (s.tt <= 0) { s.ticks--; s.tt = 0.4; b.dmgCar(e.def.tier); } }
       if (s.ph === 'zap') {
         approach(e, homeX, dt, 60); s.t -= dt;
@@ -213,13 +214,13 @@ window.Bosses = (function () {
     }
   };
   function faceTo(e, o) { e.face = o.x >= e.x ? 1 : -1; }
-  function goHome(e, b) { FX.puff(e.x, e.y); e.x = R() < 0.5 ? 50 : b.W - 50; FX.puff(e.x, e.y); e.st.ph = 'zap'; e.st.t = e.def.zapWait || 1.6; e.windup = 0; e.st.cancelled = false; }
+  function goHome(e, b) { FX.puff(e.x, e.y); e.x = R() < 0.5 ? PARK() : b.W - PARK(); FX.puff(e.x, e.y); e.st.ph = 'zap'; e.st.t = e.def.zapWait || 1.6; e.windup = 0; e.st.cancelled = false; }
   // ---- Vexmoor the Hex King (Hexmoor): summons his crew, 3 s long-range bolt (medium) ----
   X.hexking = {
     init(e) { e.st.sum = 1; e.st.first = true; e.st.bolt = 6; },
     update(e, dt) {
       const b = B(), s = e.st;
-      approach(e, b.W - 50, dt, 40); e.face = -1;
+      approach(e, b.W - PARK(), dt, 40); e.face = -1;
       s.sum -= dt;
       if (s.sum <= 0) {
         e.anim = 'summon';
@@ -240,7 +241,7 @@ window.Bosses = (function () {
     update(e, dt) {
       const b = B(), s = e.st, h = b.hero(), d = e.def;
       if (s.ph === 'edge') {
-        approach(e, e.x < b.car.x ? 40 : b.W - 40, dt, d.speed * 0.5); s.t -= dt;
+        approach(e, e.x < b.car.x ? PARK() : b.W - PARK(), dt, d.speed * 0.5); s.t -= dt;
         if (s.t <= 0) {
           if ((h.id === 'voltrunner' && b.cage <= 0 && !h.ko) || (between(e, h) && b.cage <= 0 && !h.ko)) { s.ph = 'leap'; s.tx = h.x; e.anim = 'leap'; }
           else { s.ph = 'swing'; e.anim = 'swing'; }
@@ -259,7 +260,7 @@ window.Bosses = (function () {
       } else if (s.ph === 'hit') {
         if (approach(e, b.carEdge(e), dt, d.speed)) { e.y = b.gy; b.dmgCar(s.tier); FX.spark(b.carEdge(e), b.gy - 20, s.tier); s.ph = 'retreat'; }
       } else if (s.ph === 'retreat') {
-        e.y = b.gy; if (approach(e, e.x < b.car.x ? 40 : b.W - 40, dt, d.speed * 0.7)) { s.ph = 'edge'; s.t = d.restTime || 3; }
+        e.y = b.gy; if (approach(e, e.x < b.car.x ? PARK() : b.W - PARK(), dt, d.speed * 0.7)) { s.ph = 'edge'; s.t = d.restTime || 3; }
       }
     }
   };
@@ -268,7 +269,7 @@ window.Bosses = (function () {
     init(e) { e.st.ph = 'idle'; e.st.t = 3; e.st.side = e.x < B().car.x ? -1 : 1; },
     update(e, dt) {
       const b = B(), s = e.st;
-      const homeX = s.side < 0 ? 50 : b.W - 50;
+      const homeX = s.side < 0 ? PARK() : b.W - PARK();
       if (s.ph === 'idle') {
         e.hidden = false; approach(e, homeX, dt, 80); e.face = -s.side; s.t -= dt;
         if (s.t <= 0) { s.ph = 'split'; s.pieces = []; s.n = 0; s.st = 0; e.anim = 'split'; }
@@ -280,7 +281,7 @@ window.Bosses = (function () {
           const p = { id: 'splatpiece', def: { name: 'Splat piece', beh: 'splatpiece', group: 'spawned', color: '#f80' }, parent: e, x: homeX, y: b.gy - heights[s.n - 1], w: 26, h: 26, hp: 1, maxHp: 1, weight: 4, kinds: ['robot'], face: -s.side, t: 0, at: 0, stun: 0, flee: 0, windup: 0, dead: false, st: { hitCar: false }, hitFlash: 0, air: true, noBlock: true, vx: -s.side * 230 };
           b.enemies.push(p); s.pieces.push(p);
         }
-        if (s.n >= 8 && s.pieces.every(p => p.dead || p.gone)) { s.side *= -1; e.x = s.side < 0 ? 50 : b.W - 50; s.ph = 'idle'; s.t = 3.5; e.hidden = false; e.anim = 'reform'; }
+        if (s.n >= 8 && s.pieces.every(p => p.dead || p.gone)) { s.side *= -1; e.x = s.side < 0 ? PARK() : b.W - PARK(); s.ph = 'idle'; s.t = 3.5; e.hidden = false; e.anim = 'reform'; }
       }
     },
     onHit(e, tier) { if (e.hidden) return false; return true; },

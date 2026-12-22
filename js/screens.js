@@ -100,6 +100,7 @@ window.Screens = (function () {
     frame(ctx, dt) {
       const P = G.P; bg(ctx); Input.mode = 'menu';
       const wd = D.worlds[P.world], fixed = S.fixedSquad(P);
+      if (!fixed && P.unlocked.includes('dad') && !S.squad.sel.includes('dad')) { S.squad.sel.unshift('dad'); if (S.squad.sel.length > 3) S.squad.sel.length = 3; }
       txt(ctx, 'Pick your squad of three', G.W / 2, 22, 15, '#ffd23f');
       txt(ctx, 'Next: ' + (P.carBroken !== false ? 'the Coupe is wrecked (10%)' : '') + '  |  Collected ' + P.total + ' (cart ' + P.carts + ', VHS ' + P.vhs + ')  |  ' + D.modes[P.mode].name, G.W / 2, 38, 8, '#aaa');
       const ids = D.heroOrder, cols = 6, cw = Math.min(96, (G.W - 40) / cols), ch = 70;

@@ -60,6 +60,7 @@ window.DATA = {
   },
   // ---------- boss numbers ----------
   bossHp: { wizard: 200, hexking: 200, splat: 200, shogun: 250, overseer: 250, brothersean: 350, bosspigeon: 400, bosssean: 500 },
+  bossPark: 110,            // px from the screen edge where bosses stand (clear of the touch controls)
   worldeater: { chunks: 10, pieceEvery: 15, pieceHp: 30, pieceLife: 12 },
   // ---------- heroes ----------
   // weight: body-block tier. jump: px height. range in px. Attack logic lives in js/heroes.js keyed by id.
