@@ -202,7 +202,7 @@ window.Battle = (function () {
     // DJ Boo Boo crossfade: the hero you left keeps fighting 3 s at half damage, cooldowns reset
     if (h.id === 'djbooboo' && !B.djLocked() && !out.ko && out.id !== 'djbooboo') {
       const e = B.makeHero(out.id); Object.assign(e, { x: out.x, y: out.y, face: out.face, onGround: out.onGround, isEcho: true, dmgMult: 0.5, cd: 0, echoT: D.heroes.djbooboo.crossfade, d: {} });
-      B.echoes.push(e); FX.say(h, 'Crossfade!', 1.2);
+      B.echoes.push(e);
     }
   }
   function updateHeroPhysics(h, dt, mx, jumpPressed) {
@@ -526,6 +526,12 @@ window.Battle = (function () {
     if (h.id === 'vox' && B.voxLocked) { ctx.fillStyle = '#f9f'; ctx.fillText('LOCKED (Zorbo)', h.x, h.y - size - 16); }
   }
   function drawProj(ctx, p) {
+    if (p.kind === 'bomb') { // shadow where it will land, so it can be dodged or blocked
+      const dy = B.gy - p.y, g = p.gravity || 300, tl = (-p.vy + Math.sqrt(Math.max(0, p.vy * p.vy + 2 * g * dy))) / g, lx = p.x + p.vx * tl;
+      const k = Math.max(0.2, 1 - dy / 220);
+      ctx.fillStyle = 'rgba(0,0,0,' + (0.25 + 0.35 * k) + ')'; ctx.beginPath(); ctx.ellipse(lx, B.gy - 2, 6 + 12 * k, 3 + 2 * k, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,40,40,.8)'; ctx.lineWidth = 1; ctx.stroke();
+    }
     if (p.draw) return p.draw(ctx, p);
     const key = 'fx_' + p.kind;
     if (Assets.has(key)) { Assets.draw(ctx, key, p.x, p.y + p.r * 2, p.r * 4, p.t, { flip: p.vx < 0 }); return; }

@@ -46,7 +46,7 @@ window.Bosses = (function () {
       if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 55); if (t) { t.stun = 1; FX.text(t.x, t.y - 70, 'SLAM!', '#f80'); } else FX.text(e.x, e.y - 80, 'missed', '#aaa'); } e.st.cancelled = false; return; }
       approach(e, b.W - 50, dt, e.def.speed); e.face = -1;
       e.st.sp = (e.st.sp || 1.5) - dt;
-      if (e.st.sp <= 0) { e.st.sp = e.def.spawnEvery; e.anim = 'command'; b.spawnEnemy('husky', 1, 0, { x: e.x - 20 }); if (R() < 0.3) FX.say(e, 'Get him!', 1); }
+      if (e.st.sp <= 0) { e.st.sp = e.def.spawnEvery; e.anim = 'command'; b.spawnEnemy('husky', 1, 0, { x: e.x - 20 }); }
       if (heroNear(e, 50)) { e.windup = 0.9; e.anim = 'grab_windup'; }
     }
   };
@@ -62,14 +62,14 @@ window.Bosses = (function () {
         const h = heroNear(e, 75);
         if (h && !e.windup && (s.slapCd || 0) <= 0) { e.windup = 1.6; e.anim = 'slap_windup'; }
         s.slapCd = (s.slapCd || 0) - dt;
-        if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { const t = heroNear(e, 85); if (t) { t.x = Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * 260)); FX.text(t.x, t.y - 70, 'SLAPPED!', '#fff'); FX.say(e, 'Coo!', 1); } s.slapCd = 3; } s.cancelled = false; return; }
+        if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { const t = heroNear(e, 85); if (t) { t.x = Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * 260)); FX.text(t.x, t.y - 70, 'SLAPPED!', '#fff'); } s.slapCd = 3; } s.cancelled = false; return; }
         if (s.t <= 0) { s.ph = 'fly'; }
       } else if (s.ph === 'fly') {
         e.y += ((b.gy - 150) - e.y) * Math.min(1, dt * 3); e.anim = 'fly';
         if (approach(e, b.car.x, dt, e.def.speed)) { s.ph = 'land'; }
       } else if (s.ph === 'land') {
         e.y += (top - e.y) * Math.min(1, dt * 4); e.anim = 'land';
-        if (Math.abs(e.y - top) < 3) { s.ph = 'lift'; s.t = 2.2; FX.say(e, 'hnnng...', 1.5); }
+        if (Math.abs(e.y - top) < 3) { s.ph = 'lift'; s.t = 2.2; }
       } else if (s.ph === 'lift') {
         s.t -= dt; e.anim = 'lift'; e.y = top - (s.t < 1.2 ? 10 * Math.abs(Math.sin(s.t * 10)) : 0);
         if (s.t <= 0) { b.dmgCar(e.def.tier); FX.boom(b.car.x, b.gy - 10, 40); s.ph = 'off'; e.anim = 'flap_off'; s.dest = R() < 0.5 ? 60 : b.W - 60; }
@@ -92,12 +92,12 @@ window.Bosses = (function () {
       const m = moves[Math.floor(R() * moves.length)];
       if (m === 'fired') { FX.say(e, D.text.fired, 1.6); e.anim = 'fired'; b.startSwap(true); }
       else if (m === 'dark') { e.anim = 'summon_dark'; X.spawnDark(b, e); }
-      else if (m === 'waste') { e.anim = 'waste_time'; FX.say(e, "Let's schedule a meeting about it.", 2); b.car.freeze = D.car.freezeDuration; }
+      else if (m === 'waste') { e.anim = 'waste_time'; FX.text(b.car.x, b.gy - 70, 'REPAIRS FROZEN', '#9cf'); b.car.freeze = D.car.freezeDuration; }
       else if (m === 'replace') {
         const c = b.alive().filter(o => o.def.group !== 'boss' && !o.isDark && !o.weaker && typeof o.def.hp === 'number');
         if (!c.length) return X.bosssean.summon(b, e);
         const o = c[Math.floor(R() * c.length)]; e.anim = 'replace';
-        FX.say(e, 'Restructuring!', 1.5); FX.puff(o.x, o.y);
+        FX.puff(o.x, o.y);
         const hp = D.hpTiers[Math.max(1, o.def.hp - 1)];
         o.gone = true; b.enemies.splice(b.enemies.indexOf(o), 1);
         for (let i = 0; i < 3; i++) b.spawnEnemy(o.id, o.x < b.car.x ? -1 : 1, 0, { x: o.x + (i - 1) * 18, hp, extra: { weaker: true } });
@@ -107,7 +107,7 @@ window.Bosses = (function () {
       e.anim = 'summon';
       if (R() < 0.12) { // rarely: any non-boss enemy from earlier worlds
         const ids = Object.keys(D.enemies).filter(k => ['swarm', 'squad', 'elite'].includes(D.enemies[k].group) && D.enemies[k].home !== 'amazon');
-        const id = ids[Math.floor(R() * ids.length)]; b.spawnEnemy(id, R() < 0.5 ? -1 : 1, 0); FX.say(e, 'Remember this one?', 1.5);
+        const id = ids[Math.floor(R() * ids.length)]; b.spawnEnemy(id, R() < 0.5 ? -1 : 1, 0);
       } else { for (let i = 0; i < 2; i++) b.spawnEnemy(R() < 0.5 ? 'popsinger' : 'engineer', R() < 0.5 ? -1 : 1, i); }
     }
   };
@@ -120,7 +120,7 @@ window.Bosses = (function () {
     const def = { name: 'Dark ' + hd.name, kinds: [], hpRaw: D.hpTiers[hd.weight], weight: hd.weight, group: 'spawned', beh: 'darkhero', speed: hd.speed * 0.6, w: 30, h: 64, color: '#203' };
     const side = R() < 0.5 ? -1 : 1;
     const e = { id: 'dark_' + hid, hero: hid, def, side, x: side < 0 ? -30 : b.W + 30, y: b.gy, w: 30, h: 64, hp: def.hpRaw, maxHp: def.hpRaw, weight: hd.weight, kinds: [], face: -side, t: 0, at: 0, stun: 0, flee: 0, windup: 0, dead: false, st: {}, hitFlash: 0, isDark: true, half: true };
-    b.enemies.push(e); FX.say(e, 'Dark ' + hd.name + '!', 1.5);
+    b.enemies.push(e); FX.text(e.x, e.y - 70, 'DARK HERO', '#c6f');
   };
   X.darkhero = {
     update(e, dt) {
@@ -203,7 +203,7 @@ window.Bosses = (function () {
       } else if (s.ph === 'check') {
         s.t -= dt; if (s.t > 0) return;
         if (between(e, h) && !h.ko) { if (h.animal === 'cat') s.ph = 'standoff'; else { s.ph = 'tp'; s.t = 0.1; s.tries = (s.tries || 0) + 1; if (s.tries > 4) { s.tries = 0; goHome(e, b); } } }
-        else { e.windup = 2; s.ph = 'potion'; e.anim = 'potion_windup'; FX.say(e, 'A potion for your little car...', 1.8); }
+        else { e.windup = 2; s.ph = 'potion'; e.anim = 'potion_windup'; }
       } else if (s.ph === 'potion') {
         if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { if (between(e, h) && !h.ko) FX.text(h.x, h.y - 60, 'blocked!', '#fff'); else { s.ticks = 3; s.tt = 0; e.anim = 'potion'; } goHome(e, b); } return; }
         s.cancelled = false; goHome(e, b);

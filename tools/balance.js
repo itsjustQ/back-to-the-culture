@@ -13,7 +13,9 @@ for (let r = 0; r < +runs; r++) {
   let t = 0;
   while (t < 300 && !Battle.result) {
     const h = Battle.hero(), n = Battle.nearest(Battle.car.x, Battle.gy - 30, 9999, { filter: e => !e.air || h.id === 'voltrunner' }) || Battle.nearest(h.x, h.y - 30, 9999);
-    Input.moveX = n && Math.abs(n.x - h.x) > 40 ? Math.sign(n.x - h.x) : 0;
+    const bomb = Battle.projs.find(p => p.kind === 'bomb' && Math.abs(p.x + p.vx * 0.6 - Battle.car.x) < Battle.car.w / 2 + 10);
+    const tx = bomb && h.id !== 'ace' ? bomb.x + bomb.vx * ((Battle.gy - 40 - bomb.y) / Math.max(60, bomb.vy)) : (n ? n.x : h.x);
+    Input.moveX = Math.abs(tx - h.x) > (bomb ? 6 : 40) ? Math.sign(tx - h.x) : 0;
     Input.btn.attack.pressed = Math.random() < 0.3; Input.btn.attack.down = true; const sq = Battle.squad, al = Battle.alive().filter(e => Battle.onScreen(e)), air = al.some(e => e.air);
     let want = sq.find(x => x.id !== 'ace') || sq[0];
     const ace = sq.find(x => x.id === 'ace'); if (ace && ace.cd <= 0 && (al.length >= 4 || al.some(e => e.id === 'jet' || e.id === 'policecar'))) want = ace;

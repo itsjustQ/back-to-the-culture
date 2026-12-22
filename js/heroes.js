@@ -151,7 +151,7 @@ window.Heroes = (function () {
         h.d.pending -= dt;
         if (h.d.pending <= 0) {
           melee(B, h, 'medium', h.def.range + 6);
-          h.d.powered = 4; h.d.powerT = 8; setAnim(h, 'grow', 0.3); FX.say(h, 'Mega Snack!', 1); FX.blip(330, 0.2);
+          h.d.powered = 4; h.d.powerT = 8; setAnim(h, 'grow', 0.3); FX.blip(330, 0.2);
         }
       }
       if (h.d.powered) { h.d.powerT -= dt; if (h.d.powerT <= 0) this.shrink(B, h); }

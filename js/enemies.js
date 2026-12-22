@@ -123,12 +123,21 @@ window.Enemies = (function () {
       const b = B(), d = e.def;
       if (e.st.wait > 0) { e.st.wait -= dt; return; }
       e.face = e.st.dir; e.x += e.st.dir * d.speed * (b.walkMult || 1) * dt; e.y = b.gy - d.alt;
-      const lead = 60; // drop a little before the car so the bomb lands on it
+      // drop early enough that the bomb lands on the car roof
+      const g = d.bombGravity || 300, h = (b.gy - b.car.h) - e.y, ft = (-40 + Math.sqrt(1600 + 2 * g * h)) / g, lead = 90 * ft;
       if (!e.st.dropped && Math.abs(e.x + e.st.dir * lead - b.car.x) < 12) {
         e.st.dropped = true; e.anim = 'bombpass';
-        b.addProj({ x: e.x, y: e.y, vx: e.st.dir * 90, vy: 40, gravity: 300, kind: 'bomb', tier: d.tier, src: e, half: e.half, r: 6, life: 6 });
+        b.addProj({ x: e.x, y: e.y, vx: e.st.dir * 90, vy: 40, gravity: g, kind: 'bomb', tier: d.tier, src: e, half: e.half, r: 6, life: 6 });
       }
       if (e.x < -120 || e.x > b.W + 120) { e.st.dir *= -1; e.st.dropped = false; e.st.wait = d.passWait || 2.5; }
+    },
+    draw(ctx, e) { // incoming-jet warning at the screen edge before each pass
+      const b = B();
+      if (e.st.wait > 0 && e.st.wait < (e.def.warnTime || 1.5) && !e.dead && Math.floor(b.t * 6) % 2 === 0) {
+        const x = e.st.dir > 0 ? 14 : b.W - 14, y = e.y - e.h / 2;
+        ctx.fillStyle = '#f33'; ctx.beginPath(); ctx.moveTo(x - 9 * e.st.dir, y - 9); ctx.lineTo(x + 9 * e.st.dir, y); ctx.lineTo(x - 9 * e.st.dir, y + 9); ctx.fill();
+      }
+      return false;
     }
   };
   // ---- Skyshriek: fast strafing passes with a machine gun ----
@@ -261,7 +270,7 @@ window.Enemies = (function () {
       faceCar(e);
       const wasWind = e.windup > 0;
       attackCycle(e, dt, d.rate, d.windup, () => { e.anim = 'blast'; FX.say(e, d.line, 1.5); b.enemyShot(e, 'blast', d.tier, { speed: 260 }); });
-      if (!wasWind && e.windup > 0) FX.say(e, '\u266a la la la \u266a', d.windup);
+      if (!wasWind && e.windup > 0) FX.say(e, '\u266a \u266a \u266a', d.windup);
     }
   };
   // ---- Gear chunk of the World Eater: drifts toward the car; destroying one takes a tenth ----
