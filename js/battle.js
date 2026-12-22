@@ -467,7 +467,10 @@ window.Battle = (function () {
     }
     // platforms
     ctx.fillStyle = '#8a6a4a';
+    // worlds.<id>.platformAlpha: draw the jumpable bars faint when the background already paints its own (only with that background delivered)
+    ctx.save(); if (wd.platformAlpha != null && Assets.has('bg_' + B.world)) ctx.globalAlpha = wd.platformAlpha;
     for (const p of B.platforms) { ctx.fillStyle = wd.type === 'arcade' ? '#d03060' : '#667'; ctx.fillRect(p.x1, p.y, p.x2 - p.x1, 6); }
+    ctx.restore();
     drawCar(ctx);
     if (Bosses.drawBack) Bosses.drawBack(ctx);
     // enemies

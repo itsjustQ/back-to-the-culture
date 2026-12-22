@@ -177,7 +177,7 @@ window.DATA = {
     valewick:  { name: 'Kingdom of Valewick', card: 'Valewick, 1990', type: 'anim', owner: null, cast: ['squirrel', 'sorcerer'], boss: 'wizard', sky: '#88c0e8', ground: '#4a8a3a', debris: ['oldpc', 'cookie'] },
     factory:   { name: 'Robot factory', card: 'Robot Factory, 1988', type: 'anim', owner: null, cast: ['floatbot', 'fanbot', 'bubbler'], boss: 'splat', sky: '#284858', ground: '#3a4a5a', platforms: [[0.12, 230, 0.16], [0.72, 230, 0.16]], debris: ['console', 'armblaster'] },
     maze:      { name: 'Maze arcade', card: 'Maze Arcade, 1980', type: 'arcade', owner: 'chompy', cast: ['spook_red', 'spook_pink', 'spook_cyan', 'spook_orange'], sky: '#000010', ground: '#1a1aa0', debris: ['cab_maze', 'cherries'] },
-    girders:   { name: 'Girder yard arcade', card: 'Girder Yard, 1981', type: 'arcade', owner: null, cast: ['bear', 'ember'], sky: '#000', ground: '#c03050', platforms: [[0.05, 235, 0.25], [0.7, 235, 0.25]], debris: ['cab_girders', 'girder'] },
+    girders:   { name: 'Girder yard arcade', platformAlpha: 0.3, card: 'Girder Yard, 1981', type: 'arcade', owner: null, cast: ['bear', 'ember'], sky: '#000', ground: '#c03050', platforms: [[0.05, 235, 0.25], [0.7, 235, 0.25]], debris: ['cab_girders', 'girder'] },
     starfield: { name: 'Starfield arcade', bgFloor: 304, card: 'Starfield, 1981', type: 'arcade', owner: null, cast: ['bug_diver', 'bug_shooter'], sky: '#000008', ground: '#222', debris: ['cab_starfield', 'ship'] }
   },
   startWorld: 'desert',
