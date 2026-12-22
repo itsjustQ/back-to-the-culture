@@ -910,5 +910,137 @@
     "frameW": 48,
     "frameH": 48,
     "status": "done"
+  },
+  "art/effects/fx_digits.png": {
+    "frames": 13,
+    "frameW": 8,
+    "frameH": 12,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_idle.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_walk.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_hit.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_jump_up.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_jump_down.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_ko.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_claude_portrait.png": {
+    "frames": 1,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_idle.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_walk.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_shout.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_jump_up.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_jump_down.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_ko.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_djbooboo_portrait.png": {
+    "frames": 1,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_idle.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_walk.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_swat.png": {
+    "frames": 6,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_jump_up.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_jump_down.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_ko.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/hero_dad_portrait.png": {
+    "frames": 1,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
   }
 }

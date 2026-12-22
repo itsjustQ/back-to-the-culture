@@ -261,7 +261,10 @@ window.Screens = (function () {
       txt(ctx, 'NEW HERO', G.W / 2, 40, 14, '#ffd23f');
       const showArt = ct > 1.2 + hd.words.length * 0.7;
       const k = showArt ? Assets.resolve(D.heroes[id].sprite, 'idle').key : D.heroes[id].sprite + '_silhouette';
+      if (!showArt) { ctx.fillStyle = '#2a2a3a'; ctx.beginPath(); ctx.arc(G.W / 2, 160, 70, 0, 7); ctx.fill(); } // backdrop so the black silhouette reads
+      const idleKey = Assets.resolve(D.heroes[id].sprite, 'idle').key;
       if (Assets.has(k)) Assets.draw(ctx, k, G.W / 2, 220, 120, ct, {});
+      else if (!showArt && Assets.has(idleKey)) Assets.draw(ctx, idleKey, G.W / 2, 220, 120, 0, { tint: '#000' }); // no silhouette sheet yet: idle filled black
       else { ctx.fillStyle = showArt ? hd.color : '#222'; ctx.fillRect(G.W / 2 - 35, 100, 70, 120); ctx.strokeStyle = '#555'; ctx.strokeRect(G.W / 2 - 35, 100, 70, 120); }
       const n = Math.max(0, Math.min(hd.words.length, Math.floor((ct - 1.2) / 0.7) + 1));
       if (ct > 1.2) {

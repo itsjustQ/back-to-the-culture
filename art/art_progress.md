@@ -1,7 +1,7 @@
 # Art progress
 
-Current batch: A (unlockable heroes, breadth-first: one image per hero)
-Current asset: glowfist
+Current batch: B (world backgrounds)
+Current asset: bg_carrier
 
 ## Done
 - Batch 1: hero_hauler_idle, hero_hauler_walk
@@ -22,3 +22,4 @@ Current asset: glowfist
 - Batch 6: bg_desert (single 640x360 per manifest) + 8 ui pieces (buttons x3, joystick base/knob, bar frame, star, bubble); 2 images (total ~16)
 - Batch 7: 6 enemy_gangster_* + 7 enemy_policecar_* ; 2 images (total ~19)
 - Batch 8: all 34 effects/fx_* + runner pickups, portal, whiteout, crash, sentry, parked (ChatGPT) and road, speedlines (procedural script); 5 images (total ~24)
+- Batch A: 8 unlockable heroes (glowfist, chompy, voltrunner, vox, mike, claude, djbooboo, dad): idle, walk, main attack, jump_up/down, ko, portrait each (56 files); 8 images (total ~32). Also fx_digits.png drawn by script.

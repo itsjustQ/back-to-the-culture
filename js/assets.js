@@ -76,6 +76,12 @@ window.Assets = (function () {
     return res;
   }
   function has(key) { const a = byKey[key]; if (a && a.delivered && !a.p) load(a); return !!(a && a.ok); }
+  let scr = null; // one reusable scratch canvas (no per-frame allocation)
+  function scratch(w, h) {
+    if (!scr) scr = document.createElement('canvas');
+    if (scr.width < w) scr.width = w; if (scr.height < h) scr.height = h;
+    return scr;
+  }
   function info(key) { return byKey[key]; }
   // draw anchored at bottom-center (x, y). h = target height in game px. t = time (s) for animation. fps default 8.
   // opts: flip, alpha, fps, frame (explicit), color, label, w (placeholder width), tint
@@ -93,8 +99,13 @@ window.Assets = (function () {
       ctx.translate(Math.round(x), Math.round(y));
       if (opts.flip) ctx.scale(-1, 1);
       if (opts.rot) { ctx.translate(0, -h / 2); ctx.rotate(opts.rot); ctx.translate(0, h / 2); }
-      ctx.drawImage(a.img, f * a.frameW, 0, a.frameW, a.frameH, Math.round(-w / 2), Math.round(-h), Math.round(w), Math.round(h));
-      if (opts.tint) { ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = opts.tint; ctx.fillRect(-w / 2, -h, w, h); }
+      if (opts.tint) { // tint only the sprite's own pixels: tint a copy of the frame on a scratch canvas, then draw that
+        const sc = scratch(a.frameW, a.frameH), sx = sc.getContext('2d');
+        sx.globalCompositeOperation = 'source-over'; sx.clearRect(0, 0, a.frameW, a.frameH);
+        sx.drawImage(a.img, f * a.frameW, 0, a.frameW, a.frameH, 0, 0, a.frameW, a.frameH);
+        sx.globalCompositeOperation = 'source-atop'; sx.fillStyle = opts.tint; sx.fillRect(0, 0, a.frameW, a.frameH);
+        ctx.drawImage(sc, 0, 0, a.frameW, a.frameH, Math.round(-w / 2), Math.round(-h), Math.round(w), Math.round(h));
+      } else ctx.drawImage(a.img, f * a.frameW, 0, a.frameW, a.frameH, Math.round(-w / 2), Math.round(-h), Math.round(w), Math.round(h));
     } else {
       const w = opts.w || h * 0.6;
       ctx.translate(Math.round(x), Math.round(y));
