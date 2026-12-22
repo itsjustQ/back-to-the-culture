@@ -316,5 +316,137 @@
     "frameW": 96,
     "frameH": 64,
     "status": "done"
+  },
+  "art/backgrounds/bg_desert.png": {
+    "frames": 1,
+    "frameW": 640,
+    "frameH": 360,
+    "status": "done"
+  },
+  "art/ui/ui_btn_attack.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/ui/ui_btn_jump.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/ui/ui_btn_swap.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/ui/ui_joystick_base.png": {
+    "frames": 1,
+    "frameW": 96,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/ui/ui_joystick_knob.png": {
+    "frames": 1,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/ui/ui_star.png": {
+    "frames": 1,
+    "frameW": 16,
+    "frameH": 16,
+    "status": "done"
+  },
+  "art/ui/ui_bubble.png": {
+    "frames": 1,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/ui/ui_bar_frame.png": {
+    "frames": 1,
+    "frameW": 160,
+    "frameH": 16,
+    "status": "done"
+  },
+  "art/enemies/enemy_gangster_arrive.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_gangster_attack.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_gangster_defeated.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_gangster_hurt.png": {
+    "frames": 2,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_gangster_move.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_gangster_pistol.png": {
+    "frames": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/enemies/enemy_policecar_arrive.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_policecar_attack.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_policecar_defeated.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_policecar_hurt.png": {
+    "frames": 2,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_policecar_move.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_policecar_ram.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
+  },
+  "art/enemies/enemy_policecar_wreck.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 96,
+    "status": "done"
   }
 }

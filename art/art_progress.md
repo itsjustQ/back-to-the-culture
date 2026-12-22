@@ -1,7 +1,7 @@
 # Art progress
 
-Current batch: 6 (bg_desert + HUD)
-Current asset: bg_desert
+Current batch: 8 (effects)
+Current asset: fx_hit_* etc.
 
 ## Done
 - Batch 1: hero_hauler_idle, hero_hauler_walk
@@ -19,3 +19,5 @@ Current asset: bg_desert
 - Batch 4: all 14 hero_commando_*
 - Images generated through batch 4: 13
 - Batch 5: 7 Chrono Coupe runner sheets (car_intact/damaged/heavy/explode/repaired/drive/wrecked); 1 image (total 14)
+- Batch 6: bg_desert (single 640x360 per manifest) + 8 ui pieces (buttons x3, joystick base/knob, bar frame, star, bubble); 2 images (total ~16)
+- Batch 7: 6 enemy_gangster_* + 7 enemy_policecar_* ; 2 images (total ~19)

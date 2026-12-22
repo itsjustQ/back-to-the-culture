@@ -129,7 +129,11 @@ window.Enemies = (function () {
         e.st.dropped = true; e.anim = 'bombpass';
         b.addProj({ x: e.x, y: e.y, vx: e.st.dir * 90, vy: 40, gravity: g, kind: 'bomb', tier: d.tier, src: e, half: e.half, r: 6, life: 6 });
       }
-      if (e.x < -120 || e.x > b.W + 120) { e.st.dir *= -1; e.st.dropped = false; e.st.wait = d.passWait || 2.5; }
+      if (e.x < -120 || e.x > b.W + 120) {
+        e.st.n = (e.st.n || 0) + 1;
+        if (d.passes && e.st.n >= d.passes) { e.dead = true; e.deathT = 0.6; e.gone = true; return; } // flies home
+        e.st.dir *= -1; e.st.dropped = false; e.st.wait = d.passWait || 2.5;
+      }
     },
     draw(ctx, e) { // incoming-jet warning at the screen edge before each pass
       const b = B();
@@ -149,7 +153,7 @@ window.Enemies = (function () {
       if (e.st.wait > 0) { e.st.wait -= dt; return; }
       e.face = e.st.dir; e.x += e.st.dir * d.speed * (b.walkMult || 1) * dt; e.y = b.gy - d.alt;
       if (Math.abs(e.x - b.car.x) < 200 && Math.sign(b.car.x - e.x) === e.st.dir) { e.at -= dt; if (e.at <= 0) { e.at = d.rate; b.enemyShot(e, d.proj, d.tier, { speed: 380 }); } }
-      if (e.x < -120 || e.x > b.W + 120) { e.st.dir *= -1; e.st.wait = 2; }
+      if (e.x < -120 || e.x > b.W + 120) { e.st.n = (e.st.n || 0) + 1; if (d.passes && e.st.n >= d.passes) { e.dead = true; e.deathT = 0.6; e.gone = true; return; } e.st.dir *= -1; e.st.wait = d.passWait || 2; }
     }
   };
   // ---- Diver Bug: hover above the car, then dive (medium), then climb back ----
@@ -249,7 +253,8 @@ window.Enemies = (function () {
       if (pre(e, dt)) return;
       const b = B(), d = e.def; e.st.ph = e.st.ph || 'in';
       if (e.st.ph === 'in') { if (e.blocked > 0) { e.st.ph = 'out'; return; } if (approach(e, b.carEdge(e), dt)) { b.dmgCar(d.tier, { half: e.half }); e.st.ph = 'out'; e.anim = 'attack'; } }
-      else { const edge = e.x < b.car.x ? 20 : b.W - 20; if (approach(e, edge, dt, d.speed * 1.2)) e.st.ph = 'in'; }
+      else if (e.st.ph === 'out') { const edge = e.x < b.car.x ? 20 : b.W - 20; if (approach(e, edge, dt, d.speed * 1.2)) { e.st.ph = 'rest'; e.st.rt = d.restTime || 0; } }
+      else { e.st.rt -= dt; e.anim = 'idle'; if (e.st.rt <= 0) e.st.ph = 'in'; }
     }
   };
   // ---- Zorbo: slow heavy ring-saber swing with a wind-up; locks out Boomer Vox while on screen ----

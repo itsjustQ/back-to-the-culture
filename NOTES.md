@@ -49,3 +49,15 @@ Bot results (tools/balance.js, starters, 60 runs, total 0): Easy desert 100%, ca
 - Main loop capped at 60 fps. Hot loops avoid per-frame arrays (platform tops, background gradients, runner sort in place).
 - Art: at boot only ui_, fx_, car_, portraits and silhouettes load. Pressing START preloads that round's title card, background, squad heroes, world cast and boss, then the runner art. Anything else loads on first use (placeholder until then). The squad screen re-reads art/delivered.json, so new art shows without a reload.
 - Backgrounds: either bg_<world>.png, or layers bg_<world>_far/_mid/_near.png (any subset; missing far falls back to bg_<world>). Layers shift with the hero's position for parallax (far 8 px, mid 20 px, near 36 px across the screen).
+
+## QA round 1 (bugs 1-6)
+- Waves: a group the world's own cast lacks no longer rolls (waves.guestGroupWeight = 0), so the cast dominates and guests are ~1 in 5 (tools/wavecount.js shows the share). Worlds with no own wave cast (Hexmoor: the crew is summoned) still use guests.
+- Melee attack intervals (to-tune): Dale 2.5 s, Jen 2.2, Kane fighter 2.5, Spooklings 2.5, Ember 2.5, Squirrel 1.6, Pigeon 2, Cassette 2.2, Husky 2.2, Bike thief 2.2, Fangor 2.2, Ogrok 2.6, Floatbot 2.
+- Brother Sean sends a husky every 7 s. Cup robot connects every 5 s. Pop singer every 7 s (plus its 3 s song).
+- Wizard Mordrel waits 8 s at home before each zap (zapWait). Giant Boss Pigeon rests 7 s at the edge (restTime) and starts with that rest. Overseer rests 6 s; Crimson Leapers rest 2.5 s at the edge between darts. Boss Sean acts every 9 s.
+- bossDelay by mode: Easy 15 s, Medium 15 s, Hard 10 s.
+- modes.easy.sizeMult 0.6 (Easy reaches 4 stars late in a playthrough; full-size waves were unwinnable there).
+- Fighter jets: one pass then fly home; at most 1 alive on Easy/Medium, 2 on Hard. Skyshriek: 2 passes, fire every 0.6 s, at most 1 alive (2 on Hard). Carrier adds 5 s between waves (worlds.carrier.gapAdd).
+- Cache: index.html stamps ?v=<build> on every script/css (run node tools/bump.js before pushing), .nojekyll added, service worker fetches with no-cache.
+- Bot sweep (sh tools/sweep.sh <mode> 30, owner hero in squad at its unlock total): Easy >= 83% on every world (most 100%). Medium: most worlds 70-100%; Valewick ~50%, Neo City ~50%, Jack London Square ~40-60%.
+- Bug 5 (bosses die fast): not changed. Boss health is a confirmed number (250 etc.); fight length comes from hero damage. Easy to lengthen by raising DATA.bossHp if the user wants.

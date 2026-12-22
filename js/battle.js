@@ -29,7 +29,7 @@ window.Battle = (function () {
     B.buildPool();
     B.waveT = B.mode.firstWave != null ? B.mode.firstWave : 8; B.walkMult = B.mode.walkMult || 1; B.waveN = 0;
     B.bossWorld = !!B.wd.boss; B.boss = null; B.bossDown = false;
-    if (B.bossWorld) B.bossSpawnT = D.waves.bossDelay;
+    if (B.bossWorld) { const bd = D.waves.bossDelay; B.bossSpawnT = typeof bd === 'object' ? bd[P.mode] : bd; }
     FX.clear(); B.active = true;
   };
   B.makeHero = function (id) {
@@ -65,7 +65,13 @@ window.Battle = (function () {
     const ramp = Math.min(1, B.t / (D.waves.bigRampTime || 1));
     const w = {}; for (const g in odds) w[g] = (g === 'elite' || g === 'mini') ? odds[g] * ramp : odds[g];
     if (B.waveN === 0) for (const g in w) if (!D.waves.firstWaveGroups.includes(g)) w[g] = 0;
-    for (const g in w) if (w[g] > 0 && (P.home[g].length || P.guest[g].length)) { c.push(g); tot += w[g]; }
+    // groups the world's own cast has roll at full odds; groups only guests could fill roll at waves.guestGroupWeight of their odds
+    const hasHome = Object.keys(w).some(g => P.home[g].length);
+    for (const g in w) {
+      if (!(w[g] > 0)) continue;
+      const ww = P.home[g].length ? w[g] : P.guest[g].length ? w[g] * (hasHome ? D.waves.guestGroupWeight : 1) : 0;
+      if (ww > 0) { c.push(g); w[g] = ww; tot += ww; }
+    }
     if (!c.length) return null;
     let r = Math.random() * tot;
     for (const g of c) { r -= w[g]; if (r <= 0) return g; }
@@ -103,13 +109,13 @@ window.Battle = (function () {
     let cost = 0, i = 0;
     for (const id of list) {
       if (B.enemies.length >= wv.maxOnField) break;
-      const mx = D.enemies[id].maxAlive; if (mx && B.enemies.filter(o => o.id === id && !o.dead).length >= mx) continue;
+      let mx = D.enemies[id].maxAlive; if (mx && typeof mx === 'object') mx = mx[B.P.mode]; if (mx && B.enemies.filter(o => o.id === id && !o.dead).length >= mx) continue;
       cost += wv.cost[D.enemies[id].group] || 0;
       B.spawnEnemy(id, side, i++);
     }
     if (B.wd.summoner) cost *= 2;
     const gap = Math.max(0, wv.baseGapAt0 * (1 - s / wv.baseGapZeroAtStars));
-    B.waveT = gap + wv.perCost * cost + (B.mode.gapAdd || 0) + (list.length ? 0 : 3);
+    B.waveT = gap + wv.perCost * cost + (B.mode.gapAdd || 0) + (B.wd.gapAdd || 0) + (list.length ? 0 : 3);
     B.waveN++;
   };
   // ---------------- enemies ----------------

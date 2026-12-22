@@ -52,7 +52,7 @@ window.Bosses = (function () {
   };
   // ---- Giant Boss Pigeon (Jack London Square): lands on the car, fails to lift it, drops it (heavy), flaps off; folder slap ----
   X.bosspigeon = {
-    init(e) { e.noBlock = true; e.st.ph = 'edge'; e.st.t = 2; e.air = true; },
+    init(e) { e.noBlock = true; e.st.ph = 'edge'; e.st.t = e.def.restTime || 2; e.air = true; },
     update(e, dt) {
       const b = B(), s = e.st, top = b.gy - b.car.h;
       if (s.ph === 'edge') {
@@ -75,7 +75,7 @@ window.Bosses = (function () {
         if (s.t <= 0) { b.dmgCar(e.def.tier); FX.boom(b.car.x, b.gy - 10, 40); s.ph = 'off'; e.anim = 'flap_off'; s.dest = R() < 0.5 ? 60 : b.W - 60; }
       } else if (s.ph === 'off') {
         e.y += ((b.gy - 120) - e.y) * Math.min(1, dt * 3);
-        if (approach(e, s.dest, dt, e.def.speed)) { s.ph = 'edge'; s.t = 3.5; }
+        if (approach(e, s.dest, dt, e.def.speed)) { s.ph = 'edge'; s.t = e.def.restTime || 3.5; }
       }
     }
   };
@@ -213,7 +213,7 @@ window.Bosses = (function () {
     }
   };
   function faceTo(e, o) { e.face = o.x >= e.x ? 1 : -1; }
-  function goHome(e, b) { FX.puff(e.x, e.y); e.x = R() < 0.5 ? 50 : b.W - 50; FX.puff(e.x, e.y); e.st.ph = 'zap'; e.st.t = 1.6; e.windup = 0; e.st.cancelled = false; }
+  function goHome(e, b) { FX.puff(e.x, e.y); e.x = R() < 0.5 ? 50 : b.W - 50; FX.puff(e.x, e.y); e.st.ph = 'zap'; e.st.t = e.def.zapWait || 1.6; e.windup = 0; e.st.cancelled = false; }
   // ---- Vexmoor the Hex King (Hexmoor): summons his crew, 3 s long-range bolt (medium) ----
   X.hexking = {
     init(e) { e.st.sum = 1; e.st.first = true; e.st.bolt = 6; },
@@ -259,7 +259,7 @@ window.Bosses = (function () {
       } else if (s.ph === 'hit') {
         if (approach(e, b.carEdge(e), dt, d.speed)) { e.y = b.gy; b.dmgCar(s.tier); FX.spark(b.carEdge(e), b.gy - 20, s.tier); s.ph = 'retreat'; }
       } else if (s.ph === 'retreat') {
-        e.y = b.gy; if (approach(e, e.x < b.car.x ? 40 : b.W - 40, dt, d.speed * 0.7)) { s.ph = 'edge'; s.t = 3; }
+        e.y = b.gy; if (approach(e, e.x < b.car.x ? 40 : b.W - 40, dt, d.speed * 0.7)) { s.ph = 'edge'; s.t = d.restTime || 3; }
       }
     }
   };
