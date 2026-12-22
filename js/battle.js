@@ -550,9 +550,11 @@ window.Battle = (function () {
     if (e.def.family === 'spook' && B.spooksScared) { col = '#2233aa'; key = D.enemies.spook_red.sprite + '_blue'; }
     ctx.save();
     if (e.dead) ctx.globalAlpha = Math.max(0, 1 - e.deathT / 0.6);
-    Assets.draw(ctx, key, e.x, e.y, e.h, e.t, { flip: e.face < 0, color: col, label, w: e.w, rot: res.fx === 'ko' ? (e.face < 0 ? 1 : -1) * Math.min(1.5, e.deathT * 4) : 0, tint: e.hitFlash > 0 ? 'rgba(255,255,255,.6)' : e.stun > 0 ? 'rgba(120,120,255,.35)' : null });
+    // drawH: on-screen sprite height when it differs from the hitbox height (bosses' 128 px sheets)
+    const dh = Assets.has(key) && e.def.drawH ? e.def.drawH : e.h;
+    Assets.draw(ctx, key, e.x, e.y, dh, e.t, { flip: e.face < 0, color: col, label, w: e.w, rot: res.fx === 'ko' ? (e.face < 0 ? 1 : -1) * Math.min(1.5, e.deathT * 4) : 0, tint: e.hitFlash > 0 ? 'rgba(255,255,255,.6)' : e.stun > 0 ? 'rgba(120,120,255,.35)' : null });
     ctx.restore();
-    if (e.windup > 0) { ctx.fillStyle = Math.floor(B.t * 10) % 2 ? '#ff0' : '#f00'; ctx.fillRect(e.x - 3, e.y - e.h - 14, 6, 8); }
+    if (e.windup > 0) { ctx.fillStyle = Math.floor(B.t * 10) % 2 ? '#ff0' : '#f00'; ctx.fillRect(e.x - 3, e.y - dh - 14, 6, 8); }
     if (e.stun > 0) { ctx.fillStyle = '#ff0'; ctx.font = '9px monospace'; ctx.textAlign = 'center'; ctx.fillText('* *', e.x, e.y - e.h - 4); }
     if (!e.dead && e.hp < e.maxHp && !isBoss) {
       ctx.fillStyle = '#000'; ctx.fillRect(e.x - 12, e.y - e.h - 5, 24, 3);

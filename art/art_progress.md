@@ -1,7 +1,7 @@
 # Art progress
 
-Current batch: C (bosses + Brother Sean)
-Current asset: boss_shogun (raw downloaded, to process)
+Current batch: D (remaining enemies)
+Current asset: arcade enemies
 
 ## Done
 - Batch 1: hero_hauler_idle, hero_hauler_walk
@@ -25,3 +25,4 @@ Current asset: boss_shogun (raw downloaded, to process)
 - Batch A: 8 unlockable heroes (glowfist, chompy, voltrunner, vox, mike, claude, djbooboo, dad): idle, walk, main attack, jump_up/down, ko, portrait each (56 files); 8 images (total ~32). Also fx_digits.png drawn by script.
 - Batch B: 17 world backgrounds 640x360 (carrier, forest, harlem, neocity, office, jersey, jls, amazon, gearhold, worldeater, hexmoor, valewick, factory, maze, girders, starfield, djayz), made as two per image and split (9 images, total ~41). D-JAYZ is built from the app screenshots, with blank album tiles and no text.
 - REDO (coordinator priority): vox and voltrunner redrawn from the new cast.md looks in fresh chats (no old sheets uploaded). idle, walk, attack, jump_up, jump_down, ko and portrait were replaced and re-recorded, and the old raws were deleted (2 images, total ~44). Warlord Kane boss raw saved as raw/cg_boss_shogun.png, not processed yet.
+- Batch C: 9 bosses (shogun, hexking, wizard, overseer, bosssean, brothersean, bosspigeon, splat, worldeater): idle, move, attack and hurt at 128x128 (36 files, 9 images, total ~53). Brother Sean is drawn from his photos, and his skin tone was deepened by script to match them. Wide attack frames are clipped on the leading side. World Eater has small white specks trapped inside its cable loops.

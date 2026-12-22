@@ -1192,5 +1192,173 @@
     "frameW": 128,
     "frameH": 128,
     "status": "done"
+  },
+  "art/bosses/boss_wizard_idle.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_wizard_move.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_wizard_attack.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_wizard_hurt.png": {
+    "frames": 2,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_overseer_idle.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_overseer_move.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_overseer_attack.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_overseer_hurt.png": {
+    "frames": 2,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosssean_idle.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosssean_move.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosssean_attack.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosssean_hurt.png": {
+    "frames": 2,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_brothersean_idle.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_brothersean_move.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_brothersean_attack.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_brothersean_hurt.png": {
+    "frames": 2,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_idle.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_move.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_attack.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_bosspigeon_hurt.png": {
+    "frames": 2,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_splat_idle.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_splat_move.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_splat_attack.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_splat_hurt.png": {
+    "frames": 2,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_worldeater_idle.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_worldeater_move.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_worldeater_attack.png": {
+    "frames": 4,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
+  },
+  "art/bosses/boss_worldeater_hurt.png": {
+    "frames": 2,
+    "frameW": 128,
+    "frameH": 128,
+    "status": "done"
   }
 }
