@@ -41,7 +41,7 @@ window.DATA = {
     guestChance: 0.2,        // 1 in 5 enemies may be a guest
     // to-tune generosity knobs (mode.firstWave = seconds before the first wave, mode.walkMult = enemy movement speed)
     firstWaveGroups: ['swarm', 'squad'], // no elite or mini boss in a round's first wave
-    bigRampTime: 30,         // elite and mini boss odds ramp from 0 to full over the first 30 s of a round
+    bigRampTime: 45,         // elite and mini boss odds ramp from 0 to full over the first 45 s of a round
     bossDelay: 8,            // seconds before a boss enters
     maxOnField: 40           // safety cap for phones
   },
@@ -103,7 +103,7 @@ window.DATA = {
     deputy:     { name: 'Deputy', kinds: ['human'], hp: 3, weight: 2, group: 'squad', home: 'forest', guest: ['military'], follows: 'commando', beh: 'shooter', tier: 'light', proj: 'bullet', range: 210, rate: 3.2, speed: 55, color: '#6b5a2a' },
     soldier:    { name: 'Guard Soldier', kinds: ['human'], hp: 4, weight: 3, group: 'squad', home: 'forest', guest: ['military'], follows: 'commando', beh: 'shooter', tier: 'superlight', proj: 'bullet', range: 240, rate: 0.35, burst: 4, burstRest: 5, speed: 45, color: '#4a5a32' },
     heli:       { name: 'Helicopter', kinds: ['human', 'robot'], hp: 4, weight: 4, group: 'elite', home: 'forest', guest: ['military'], follows: 'commando', beh: 'heli', tier: 'light', proj: 'bullet', range: 230, rate: 0.35, burst: 4, burstRest: 3.6, alt: 175, speed: 80, w: 84, h: 40, color: '#3c4a3c' },
-    jet:        { name: 'Fighter Jet', kinds: ['human', 'robot'], hp: 3, weight: 4, group: 'elite', home: 'carrier', guest: ['military'], beh: 'bomber', tier: 'heavy', proj: 'bomb', alt: 210, speed: 300, passWait: 7, warnTime: 1.5, bombGravity: 200, w: 80, h: 26, color: '#778' },
+    jet:        { name: 'Fighter Jet', kinds: ['human', 'robot'], hp: 3, weight: 4, group: 'elite', home: 'carrier', guest: ['military'], beh: 'bomber', tier: 'heavy', proj: 'bomb', alt: 210, speed: 300, passWait: 9, warnTime: 1.5, bombGravity: 200, maxAlive: 2, w: 80, h: 26, color: '#778' },
     dale:       { name: 'Dale from Sales', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'office', guest: ['street'], follows: 'mike', beh: 'melee', tier: 'medium', reach: 40, rate: 1.4, speed: 120, immuneTo: ['mike'], hops: true, color: '#c9a227' },
     jen:        { name: 'Jen from Reception', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'office', guest: ['street'], follows: 'mike', beh: 'melee', tier: 'light', rate: 1.2, speed: 130, color: '#a0708a' },
     kane_fighter: { name: 'Kane Fighter', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'harlem', guest: ['street'], follows: 'glowfist', beh: 'melee', tier: 'medium', rate: 1.5, speed: 105, color: '#222' },

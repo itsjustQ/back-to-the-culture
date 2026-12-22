@@ -36,10 +36,11 @@ Knobs (all in js/data.js):
 | modes.X.gapAdd (extra s between waves) | 3 | 5 | 2 |
 | modes.X.sizeMult (non-mini half sizes) | 1.0 | 0.6 | 0.85 |
 - waves.firstWaveGroups = swarm, squad (no elite or mini boss in a round's first wave).
-- waves.bigRampTime = 30: elite and mini boss odds ramp from 0 to full over the first 30 s of a round.
+- waves.bigRampTime = 45: elite and mini boss odds ramp from 0 to full over the first 45 s of a round.
 - waves.bossDelay = 8 s before a boss walks in.
 - Police car: speed 65, wrecks itself after one ram (blocked by a tier 4 hero it backs off and retries).
 - Gangster/deputy fire every 3.2 s; guard soldier bursts 4 shots then rests 5 s; helicopter bursts 4 then rests 3.6 s.
-- Fighter jets: 7 s between passes; jets in the same wave stagger their first pass by 1.8 s each.
+- Fighter jets: 9 s between passes, jets in the same wave stagger their first pass by 1.8 s each, at most 2 jets alive (enemies.X.maxAlive), red warning arrow at the screen edge 1.5 s before a pass, slower bomb fall (bombGravity 200) with a landing shadow so it can be dodged or blocked (a blocking hero is knocked out, per the bomb rule).
+- Carrier Medium after this: ~53% over 100 bot runs (was 32%); Easy carrier 95%.
 Bot results (tools/balance.js, starters, 60 runs, total 0): Easy desert 100%, carrier 97%, forest 98%. Medium desert 95%, forest 62%, carrier 32% (carrier is the jets-vs-Ace-flyby puzzle; the bot is not smart about it). Hard desert ~23%.
 - Title card auto-advances after 2.5 s by wall clock (works even if the tab is throttled); a tap skips it. Scenes have a SKIP button after the first line shows.

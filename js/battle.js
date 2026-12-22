@@ -103,6 +103,7 @@ window.Battle = (function () {
     let cost = 0, i = 0;
     for (const id of list) {
       if (B.enemies.length >= wv.maxOnField) break;
+      const mx = D.enemies[id].maxAlive; if (mx && B.enemies.filter(o => o.id === id && !o.dead).length >= mx) continue;
       cost += wv.cost[D.enemies[id].group] || 0;
       B.spawnEnemy(id, side, i++);
     }
