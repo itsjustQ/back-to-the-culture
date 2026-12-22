@@ -73,7 +73,7 @@ Bot results (tools/balance.js, starters, 60 runs, total 0): Easy desert 100%, ca
 Re-read design_doc.txt and coding_prompt.txt and checked them against data.js and the code. Every enemy's health tier, weight, group, kind tags, damage tier, home, guest types and followers match the doc. So do the boss health values, the hero kits, the DJ lockout band (51-80), the unlock thresholds, the star ranges, the wave odds, sizes, costs and gap, the knockout counts, and the runner and save rules. Fixes:
 - Removed an invented spoken line ("Not the real Michael." from Boomer Vox). The doc lists every line and says there are no other hero lines for now.
 - Bosses no longer "say" their name in a speech bubble when they arrive (the doc says no entrance lines). They get a name label instead.
-- Vexmoor/Skeletor's summon cooldown now uses normal wave timing (base gap + 0.5 s per cost point, plus the mode's wave-gap knob). It used to add an invented flat 4 s.
+- Vexmoor the Hex King's summon cooldown now uses normal wave timing (base gap + 0.5 s per cost point, plus the mode's wave-gap knob). It used to add an invented flat 4 s.
 - Giant boss pigeon: his attempt to lift the car is now a wind-up, so a heavy hit cancels it (doc: "A heavy hit cancels any enemy that is charging up an attack").
 - Kept on purpose: Volt Runner's "Hey." on the shoulder touch. The doc describes that move with the line.
 
@@ -102,3 +102,11 @@ Re-read design_doc.txt and coding_prompt.txt and checked them against data.js an
   - Medium: most worlds 60-100%. Neo City ~55%, carrier/forest/JLS 55-65%.
   - Hard: 20-100% everywhere. Neo City ~25%, Amazon ~30-50%.
 - Bot changes: it jumps the Overseer's cage leap and stands between the wizard and the car, which the doc expects a player to do.
+
+## Polish and art pass (Dec 22, evening)
+- Heavy hits now shake the screen (4 px; 6 px when the car takes a heavy hit) and pause the battle for a 60 ms hit-stop (DATA.juice). Crossfade echoes don't trigger either.
+- Car damage numbers have their own layer. They use art/effects/fx_digits.png when it is delivered (13 glyphs: 0-9 - % .; added to manifest.json) and plain text until then. When car art is delivered, the car flashes white on each hit.
+- Title cards are drawn whole (letterboxed), so their text is never cropped on narrow or wide phones.
+- Bosses now stand 150 px from the screen edge, clear of the joystick on the left and the buttons on the right.
+- Neo City Easy: modes.easy.worldSize.neocity 0.7. Bot wins 90-100% with four different squads.
+- Checked in-world: the new Volt Runner and Chompy sheets and portraits, and the Neo City title card. They draw at the right size and on the ground line.

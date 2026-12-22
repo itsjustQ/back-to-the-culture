@@ -154,7 +154,7 @@ window.Screens = (function () {
   S.card = {
     frame(ctx, dt) {
       t += dt; const wd = D.worlds[G.P.world];
-      if (!Assets.drawFull(ctx, 'titlecard_' + G.P.world, G.W, G.H)) {
+      if (!Assets.drawFull(ctx, 'titlecard_' + G.P.world, G.W, G.H, null, 0, 0, 'contain')) {
         ctx.fillStyle = '#000'; ctx.fillRect(0, 0, G.W, G.H);
         const parts = wd.card.split(', '), year = parts.pop();
         ctx.globalAlpha = Math.min(1, t * 1.5);

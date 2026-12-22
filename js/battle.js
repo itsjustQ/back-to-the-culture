@@ -15,6 +15,7 @@ window.Battle = (function () {
     B.W = W; B.gy = gy; B.t = 0; B.result = null; B.endT = 0; B.paused = false;
     B.car = { x: W / 2, w: D.car.width, h: D.car.height, cond: D.car.start, slows: [], freeze: 0, flash: 0, dmgFlash: 0 };
     B.enemies = []; B.projs = []; B.agents = []; B.echoes = []; B.cage = 0; B.bossDefs = [];
+    B.shake = 0; B.hitStop = 0; B.carNums = [];
     B.platforms = []; B.carTop = { x1: 0, x2: 0, y: 0 }; B.bgGrad = null;
     for (const p of (B.wd.platforms || [])) B.platforms.push({ x1: p[0] * W, x2: (p[0] + p[2]) * W, y: p[1] });
     B.squadIds = (opts.squad || P.squad).slice(0, 3);
@@ -166,6 +167,7 @@ window.Battle = (function () {
     let amt = src.kill ? e.hp : D.dmg[t2] * (src.mult != null ? src.mult : (h ? h.dmgMult : 1));
     if (t2 === 'heavy' && (src.mult == null || src.mult >= 1) && e.windup > 0) { e.windup = 0; e.st.cancelled = true; FX.text(e.x, e.y - e.h - 10, 'CANCEL', '#0ff'); }
     if (t2 === 'heavy' && e.windup > 0) { e.windup = 0; e.st.cancelled = true; }
+    if (t2 === 'heavy' && !(src.h && src.h.isEcho)) B.jolt();
     e.hp -= amt; e.hitFlash = 0.12;
     FX.spark(e.x + rnd(-6, 6), e.y - e.h / 2 + rnd(-8, 8), t2, bonus);
     if (e.hp <= 0) B.killEnemy(e, src);
@@ -185,7 +187,9 @@ window.Battle = (function () {
     opts = opts || {};
     let amt = (typeof tier === 'number' ? tier : D.dmg[tier]) * B.mode.carMult * (opts.half ? 0.5 : 1);
     B.car.cond -= amt; B.car.dmgFlash = 0.15;
-    FX.text(B.car.x + rnd(-30, 30), B.gy - B.car.h - 6, '-' + (Math.round(amt * 10) / 10) + '%', '#f44');
+    B.carNums.push({ x: B.car.x + rnd(-30, 30), y: B.gy - B.car.h - 6, s: '-' + (Math.round(amt * 10) / 10) + '%', t: 0 });
+    if (B.carNums.length > 8) B.carNums.shift();
+    if (tier === 'heavy') B.jolt(6);
     if (opts.slow) B.addSlow();
     if (B.car.cond <= 0) { B.car.cond = 0; B.lose(); }
   };
@@ -193,6 +197,8 @@ window.Battle = (function () {
     const c = B.car; c.slows.push(D.car.slowDuration);
     if (c.slows.length > D.car.slowMaxStacks) c.slows.sort((a, b) => b - a).length = D.car.slowMaxStacks;
   };
+  // juice: screen shake and a short hit-stop on heavy hits (D.juice)
+  B.jolt = function (amp) { B.shake = Math.max(B.shake, amp || D.juice.shake); B.hitStop = Math.max(B.hitStop, D.juice.hitStop); };
   B.lose = function () { if (B.result) return; B.result = 'lose'; B.endT = 0; FX.boom(B.car.x, B.gy - 20, 70); FX.blip(80, 0.5, 0.06); };
   B.win = function () { if (B.result) return; B.result = 'win'; B.endT = 0; FX.blip(880, 0.2); };
   // ---------------- heroes ----------------
@@ -252,6 +258,9 @@ window.Battle = (function () {
   // ---------------- update ----------------
   B.update = function (dt) {
     if (!B.active) return;
+    B.shake = Math.max(0, B.shake - dt * 30);
+    for (let i = B.carNums.length - 1; i >= 0; i--) { B.carNums[i].t += dt; if (B.carNums[i].t > 0.9) B.carNums.splice(i, 1); }
+    if (B.hitStop > 0) { B.hitStop -= dt; return; }
     B.t += dt;
     FX.update(dt);
     if (B.result) { B.endT += dt; updateEnemies(dt * 0.3); return; }
@@ -446,6 +455,8 @@ window.Battle = (function () {
   // ---------------- drawing ----------------
   B.draw = function (ctx) {
     const W = B.W, gy = B.gy, wd = B.wd;
+    ctx.save();
+    if (B.shake > 0.3) ctx.translate(Math.round((Math.random() - 0.5) * B.shake * 2), Math.round((Math.random() - 0.5) * B.shake * 2));
     // background
     if (!drawBg(ctx)) {
       if (!B.bgGrad) { B.bgGrad = ctx.createLinearGradient(0, 0, 0, gy); B.bgGrad.addColorStop(0, wd.sky); B.bgGrad.addColorStop(1, '#000'); }
@@ -471,7 +482,9 @@ window.Battle = (function () {
     for (const p of B.projs) drawProj(ctx, p);
     if (Heroes.drawOverlay) Heroes.drawOverlay(ctx, B);
     FX.draw(ctx);
+    drawCarNums(ctx);
     FX.drawBubbles(ctx, W);
+    ctx.restore();
     drawHUD(ctx);
     if (B.t < 2.5 && !B.result) { ctx.save(); ctx.globalAlpha = Math.min(1, 2.5 - B.t); ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 18px monospace'; ctx.textAlign = 'center'; ctx.fillText(B.bossWorld ? 'BEAT THE BOSS TO LEAVE' : 'PROTECT THE COUPE', W / 2, 120); ctx.font = 'bold 9px monospace'; ctx.fillStyle = '#fff'; ctx.fillText(B.bossWorld ? 'the Coupe repairs, but you only leave by winning' : 'it repairs 1% a second - at 100% you jump', W / 2, 136); ctx.restore(); }
     if (B.bossDown && !B.result) { ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 20px monospace'; ctx.textAlign = 'center'; ctx.fillText('BOSS DEFEATED!', W / 2, 120); }
@@ -497,7 +510,7 @@ window.Battle = (function () {
     if (B.result === 'win') { // flame trail
       ctx.fillStyle = '#ff8a20'; for (let i = 0; i < 6; i++) ctx.fillRect(c.x - c.w / 2 - 20 - i * 18 - B.endT * 200, gy - 8 - (i % 2) * 4, 16, 6);
     }
-    if (Assets.has(key)) Assets.draw(ctx, key, c.x, gy, c.h * 1.5, B.t, {});
+    if (Assets.has(key)) Assets.draw(ctx, key, c.x, gy, c.h * 1.5, B.t, { tint: c.dmgFlash > 0 ? 'rgba(255,255,255,.7)' : null });
     else {
       ctx.fillStyle = c.dmgFlash > 0 ? '#fff' : '#1aa6a6';
       ctx.beginPath(); ctx.moveTo(c.x - c.w / 2, gy - 8); ctx.lineTo(c.x - c.w / 2 + 6, gy - c.h * 0.55); ctx.lineTo(c.x - 8, gy - c.h); ctx.lineTo(c.x + c.w / 2 - 20, gy - c.h); ctx.lineTo(c.x + c.w / 2, gy - c.h * 0.5); ctx.lineTo(c.x + c.w / 2, gy - 8); ctx.closePath(); ctx.fill();
@@ -505,6 +518,18 @@ window.Battle = (function () {
       ctx.fillStyle = (Math.floor(B.t * 4) % 2 && c.cond < 30) ? '#f33' : '#6cf'; ctx.fillRect(c.x - c.w / 2 + 10, gy - c.h * 0.45, 26, 5); ctx.fillRect(c.x + 12, gy - c.h * 0.45, 26, 5);
       ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(c.x - c.w / 3, gy - 6, 9, 0, 7); ctx.arc(c.x + c.w / 3, gy - 6, 9, 0, 7); ctx.fill();
       if (c.cond < 40) { ctx.fillStyle = 'rgba(80,80,80,.6)'; for (let i = 0; i < 3; i++) { const k = (B.t * 0.7 + i / 3) % 1; ctx.beginPath(); ctx.arc(c.x + 20 + k * 10, gy - c.h - k * 40, 4 + k * 8, 0, 7); ctx.fill(); } }
+    }
+  }
+  // car damage numbers: fx_digits sheet when delivered (glyphs 0-9 - % .), text otherwise
+  const GLYPH = '0123456789-%.';
+  function drawCarNums(ctx) {
+    const art = Assets.has('fx_digits');
+    for (const n of B.carNums) {
+      const k = n.t / 0.9, y = n.y - k * 18;
+      ctx.save(); ctx.globalAlpha = 1 - k;
+      if (art) { let x = n.x - n.s.length * 4.5; for (const ch of n.s) { const f = GLYPH.indexOf(ch); if (f >= 0) Assets.draw(ctx, 'fx_digits', x + 4, y, 12, 0, { frame: f }); x += 9; } }
+      else { ctx.fillStyle = '#f44'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3; ctx.strokeText(n.s, n.x, y); ctx.fillText(n.s, n.x, y); }
+      ctx.restore();
     }
   }
   const tierCol = { superlight: '#fff', light: '#ffe060', medium: '#ff9a30', heavy: '#ff3030' };

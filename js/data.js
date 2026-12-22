@@ -6,7 +6,7 @@ window.DATA = {
   tierOrder: ['superlight', 'light', 'medium', 'heavy'],
   hpTiers: { 1: 9, 2: 18, 3: 30, 4: 60, 5: 120 },
   modes: {
-    easy:   { name: 'Easy',   carMult: 0.5,  stars: [0, 4], runnerStart: 260, firstWave: 12, walkMult: 0.6, gapAdd: 3, sizeMult: 0.6, pace: 1.3, bossPace: 1.8 },
+    easy:   { name: 'Easy',   carMult: 0.5,  stars: [0, 4], runnerStart: 260, firstWave: 12, walkMult: 0.6, gapAdd: 3, sizeMult: 0.6, pace: 1.3, bossPace: 1.8, worldSize: { neocity: 0.7 } },
     medium: { name: 'Medium', carMult: 0.75, stars: [2, 5], runnerStart: 320, firstWave: 12, walkMult: 0.6, gapAdd: 4, sizeMult: 0.8, pace: 1.05, bossPace: 1.6,
               worldSize: { desert: 1.5, worldeater: 1.4, hexmoor: 1.4, factory: 1.4, girders: 1.6, starfield: 1.6, harlem: 1.5, maze: 1.6, office: 1.3, jersey: 1.4, forest: 0.7, gearhold: 0.8, neocity: 0.4, carrier: 0.7 } },
     hard:   { name: 'Hard',   carMult: 1.0,  stars: [3, 6], runnerStart: 380, firstWave: 18, walkMult: 0.75, gapAdd: 3, sizeMult: 0.65, pace: 1.3, bossPace: 1.8,
@@ -19,6 +19,7 @@ window.DATA = {
     slowPerStack: 0.2, slowMaxStacks: 5, slowDuration: 3,
     freezeDuration: 5, width: 112, height: 42
   },
+  juice: { shake: 4, hitStop: 0.06 }, // heavy hits: screen shake (px) and hit-stop (s)
   swapOut: 0.5,              // seconds
   comboWindow: 0.5,          // seconds between presses before a combo resets
   staggerTime: 3,            // swatted enemy stays away
@@ -62,7 +63,7 @@ window.DATA = {
   },
   // ---------- boss numbers ----------
   bossHp: { wizard: 200, hexking: 200, splat: 200, shogun: 250, overseer: 250, brothersean: 350, bosspigeon: 400, bosssean: 500 },
-  bossPark: 110,            // px from the screen edge where bosses stand (clear of the touch controls)
+  bossPark: 150,            // px from the screen edge where bosses stand (clear of the touch controls)
   worldeater: { chunks: 10, pieceEvery: 15, pieceHp: 30, pieceLife: 12 },
   // ---------- heroes ----------
   // weight: body-block tier. jump: px height. range in px. Attack logic lives in js/heroes.js keyed by id.

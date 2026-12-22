@@ -97,6 +97,8 @@ const fx = [['hit_superlight', 'small hit spark'], ['hit_light', 'hit spark'], [
   ['ringfire', "Grimvald's ring of fire"], ['heartbeat', 'heartbeat tick'], ['shout', 'shout-out burst'], ['rings', 'sound rings'], ['glitch', 'red glitch tint'], ['drag', 'repair slowdown icon'],
   ['blaster', 'blaster bolt'], ['arrow', 'explosive arrow'], ['flyby_jet', 'white-and-orange fighter jet flyby (wide)'], ['sound', 'sound blast wave'], ['potion', 'thrown potion'], ['smoke', 'teleport smoke'], ['sparkle', 'collect sparkle'], ['hotfix', 'hotfix packet'], ['flame', 'flame trail']];
 for (const [id, d] of fx) add(`art/effects/fx_${id}.png`, d, id === 'flyby_jet' ? 128 : 32, id === 'flyby_jet' ? 48 : 32, 4);
+// car damage numbers: one frame per glyph, in this order: 0 1 2 3 4 5 6 7 8 9 - % .
+add('art/effects/fx_digits.png', 'Car damage number glyphs, red pixel font with dark outline, one glyph per frame in this order: 0 1 2 3 4 5 6 7 8 9 - % .', 8, 12, 13);
 // ---- car / runner ----
 for (const [id, d, n] of [['car_intact', 'Chrono Coupe: teal wedge coupe, chrome roof fins, glowing blue vents (side view)', 1], ['car_damaged', 'Chrono Coupe damaged', 1], ['car_heavy', 'Chrono Coupe heavily damaged, smoking', 2],
   ['car_explode', 'Chrono Coupe explosion', 8], ['car_repaired', 'Chrono Coupe repaired: lights flashing', 4]]) add(`art/runner/${id}.png`, d, 128, 64, n);

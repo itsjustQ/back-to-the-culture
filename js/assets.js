@@ -115,13 +115,15 @@ window.Assets = (function () {
     return !!(a && a.ok);
   }
   // full-screen image (backgrounds, cards). Returns false if not delivered.
-  function drawFull(ctx, key, W, H, alpha, ox, pad) {
+  function drawFull(ctx, key, W, H, alpha, ox, pad, fit) {
     const a = byKey[key];
     if (a && a.delivered && !a.p) load(a);
     if (!(a && a.ok)) return false;
     ctx.save(); if (alpha != null) ctx.globalAlpha = alpha;
-    const s = Math.max(W / a.frameW, H / a.frameH) * (1 + (pad || 0)), w = a.frameW * s, h = a.frameH * s;
-    ctx.drawImage(a.img, 0, 0, a.frameW, a.frameH, Math.round((W - w) / 2 + (ox || 0)), Math.round(H - h), Math.round(w), Math.round(h));
+    // fit = 'contain': whole image visible, centered, black bars (title cards); default covers the screen, anchored at the bottom
+    const s = (fit === 'contain' ? Math.min(W / a.frameW, H / a.frameH) : Math.max(W / a.frameW, H / a.frameH) * (1 + (pad || 0))), w = a.frameW * s, h = a.frameH * s;
+    if (fit === 'contain') { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+    ctx.drawImage(a.img, 0, 0, a.frameW, a.frameH, Math.round((W - w) / 2 + (ox || 0)), Math.round(fit === 'contain' ? (H - h) / 2 : H - h), Math.round(w), Math.round(h));
     ctx.restore();
     return true;
   }
