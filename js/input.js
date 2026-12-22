@@ -19,8 +19,14 @@ window.Input = (function () {
     };
   };
   const ptrs = {}; // pointerId -> {sx, sy, x, y, t, kind}
+  let fsTried = false;
+  function goFull() { // phones: fullscreen + landscape lock on the first touch (ignored where unsupported)
+    if (fsTried || ev0()) return; fsTried = true;
+    try { const d = document.documentElement, r = d.requestFullscreen || d.webkitRequestFullscreen; if (r) { const p = r.call(d); if (p && p.then) p.then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {}); } } catch (e) {}
+  }
+  function ev0() { return !('ontouchstart' in window) || document.fullscreenElement; }
   function onDown(ev) {
-    ev.preventDefault();
+    ev.preventDefault(); goFull();
     const p = I.toVirtual(ev.clientX, ev.clientY);
     const rec = { sx: p.x, sy: p.y, x: p.x, y: p.y, t: performance.now(), kind: 'tap' };
     ptrs[ev.pointerId] = rec;

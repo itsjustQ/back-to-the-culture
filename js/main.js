@@ -11,7 +11,7 @@ window.G = { W: 640, H: 360, scene: 'boot', sceneT: 0, P: null };
     G.W = Math.round(Math.max(D.physics.minW, Math.min(D.physics.maxW, G.H * cw / ch)));
     const dpr = window.devicePixelRatio || 1;
     const scale = Math.min(cw / G.W, ch / G.H);
-    k = Math.max(1, Math.min(4, Math.round(scale * dpr)));
+    k = Math.max(1, Math.min(3, Math.round(scale * dpr)));
     canvas.width = G.W * k; canvas.height = G.H * k;
     const w = G.W * scale, h = G.H * scale;
     canvas.style.width = w + 'px'; canvas.style.height = h + 'px';

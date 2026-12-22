@@ -445,6 +445,8 @@ window.Battle = (function () {
     FX.draw(ctx);
     FX.drawBubbles(ctx, W);
     drawHUD(ctx);
+    if (B.t < 2.5 && !B.result) { ctx.save(); ctx.globalAlpha = Math.min(1, 2.5 - B.t); ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 18px monospace'; ctx.textAlign = 'center'; ctx.fillText(B.bossWorld ? 'BEAT THE BOSS TO LEAVE' : 'PROTECT THE COUPE', W / 2, 120); ctx.font = 'bold 9px monospace'; ctx.fillStyle = '#fff'; ctx.fillText(B.bossWorld ? 'the Coupe repairs, but you only leave by winning' : 'it repairs 1% a second - at 100% you jump', W / 2, 136); ctx.restore(); }
+    if (B.bossDown && !B.result) { ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 20px monospace'; ctx.textAlign = 'center'; ctx.fillText('BOSS DEFEATED!', W / 2, 120); }
     if (B.result === 'lose') { ctx.fillStyle = 'rgba(0,0,0,' + Math.min(0.6, B.endT * 0.4) + ')'; ctx.fillRect(0, 0, W, G.H); }
     if (B.result === 'win') { ctx.fillStyle = 'rgba(255,255,255,' + Math.min(0.9, B.endT * 0.6) + ')'; ctx.fillRect(0, 0, W, G.H); }
   };
