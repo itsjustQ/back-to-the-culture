@@ -52,5 +52,239 @@
     "frameW": 64,
     "frameH": 64,
     "status": "done"
+  },
+  "art/heroes/animal_tiger_idle.png": {
+    "frames": 4,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/animal_tiger_walk.png": {
+    "frames": 4,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/animal_tiger_attack.png": {
+    "frames": 4,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/animal_tiger_ko.png": {
+    "frames": 2,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/debris/debris_neocity_goo.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_office_cubicle.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_office_dumpster.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_djayz_turntable.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_djayz_headphones.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_jersey_devilstatue.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_jersey_husky.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_jls_ferry.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_jls_cobblestone.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/animal_rabbit_idle.png": {
+    "frames": 4,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/animal_rabbit_walk.png": {
+    "frames": 4,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/animal_rabbit_attack.png": {
+    "frames": 4,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/animal_rabbit_ko.png": {
+    "frames": 2,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/debris/debris_gearhold_robotarm.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_gearhold_energycube.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_worldeater_moon.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_worldeater_jaw.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_hexmoor_sword.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_hexmoor_castle.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_valewick_oldpc.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_valewick_cookie.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_factory_console.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/animal_mongoose_idle.png": {
+    "frames": 4,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/animal_mongoose_walk.png": {
+    "frames": 4,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/animal_mongoose_attack.png": {
+    "frames": 4,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/animal_mongoose_ko.png": {
+    "frames": 2,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/debris/debris_factory_armblaster.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_maze_cab_maze.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_maze_cherries.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_girders_cab_girders.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_girders_girder.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_starfield_cab_starfield.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/debris/debris_starfield_ship.png": {
+    "frames": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "status": "done"
+  },
+  "art/heroes/animal_cat_idle.png": {
+    "frames": 4,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
+  },
+  "art/heroes/animal_cat_walk.png": {
+    "frames": 4,
+    "frameW": 48,
+    "frameH": 48,
+    "status": "done"
   }
 }
