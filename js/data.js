@@ -22,7 +22,8 @@ window.DATA = {
   juice: { shake: 4, hitStop: 0.06 },
   entrance: { arrive: 0.6, intro: 1.0 }, // s: enemies play their _arrive (or mini boss _intro) sheet this long after spawning, when one is delivered // heavy hits: screen shake (px) and hit-stop (s)
   swapOut: 0.5,              // seconds
-  comboWindow: 0.5,          // seconds between presses before a combo resets
+  comboWindow: 0.7,          // seconds between presses before a combo resets (was 0.5; combos are slower now)
+  comboSlow: { note: 'Combos were slowed ~1.6x so bosses get a chance: see stepTime/fireRate/burstTime on each hero' },
   staggerTime: 3,            // swatted enemy stays away
   stunTyrant: 3,
   knockout: { bulletsTier2: 1, bulletsTier3: 3 },
@@ -56,7 +57,20 @@ window.DATA = {
     rampPerSec: 6,           // speed gain per second, same in every mode
     maxSpeed: 1400,
     laneSwitchTime: 0.12,
-    gate: 5000,              // Amazon gate distance score
+    gate: 5000,
+    portalChance: 0.07, portalGap: 170,   // portal pairs: chance per row, distance between entry and exit
+    // draw size [height, width] at the DeLorean's lane (the runner car is 60 tall / ~112 wide)
+    size: {
+      cart: [22, 26], vhs: [28, 36], sentry: [118, 90], portal: [84, 64], parked: [52, 112],
+      debris: {
+        rv: [82, 112], flask: [34, 30], helmet: [36, 40], jet: [58, 132], knife: [28, 28], boonie: [26, 34],
+        strawhat: [30, 44], fortune: [24, 30], portal: [80, 62], goo: [40, 56], cubicle: [76, 84], dumpster: [58, 84],
+        turntable: [36, 62], headphones: [32, 36], devilstatue: [86, 58], husky: [40, 56], ferry: [92, 150], cobblestone: [30, 44],
+        robotarm: [66, 52], energycube: [42, 42], moon: [98, 98], jaw: [92, 120], sword: [72, 30], castle: [112, 122],
+        oldpc: [44, 50], cookie: [28, 34], console: [36, 54], armblaster: [40, 52], cab_maze: [86, 56], cherries: [28, 34],
+        cab_girders: [86, 56], girder: [30, 100], cab_starfield: [86, 56], ship: [36, 44]
+      }
+    },              // Amazon gate distance score
     scorePerUnit: 0.1,       // distance score = units travelled * this
     easyStretch: 9,          // seconds of gentle start with dense pickups
     vhsChance: 0.08,
@@ -71,19 +85,19 @@ window.DATA = {
   // weight: body-block tier. jump: px height. range in px. Attack logic lives in js/heroes.js keyed by id.
   heroes: {
     hauler: { name: 'Optimus Prime', look: "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster", sprite: 'hero_hauler', main: 'shot1', words: ['Optimus', 'Prime'], weight: 4, jump: 80, speed: 130, color: '#2e8b3a',
-      shotRange: 230, shotTier: 'light', spinTier: 'medium', spinRange: 170, stepTime: 0.28 },
+      shotRange: 230, shotTier: 'light', spinTier: 'medium', spinRange: 170, stepTime: 0.45 },
     ace: { name: 'Maverick', look: "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches", sprite: 'hero_ace', main: 'callin', words: ['Maverick'], weight: 2, jump: 90, speed: 150, color: '#f08a24',
       flybyTier: 'heavy', cooldown: 20 },
     commando: { name: 'Rambo', look: "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow", sprite: 'hero_commando', main: 'gun', words: ['Rambo'], weight: 3, jump: 85, speed: 140, color: '#a88a55',
-      range: 320, fireRate: 9, bulletTier: 'superlight', arrowAfter: 18, arrowTier: 'heavy', arrowRange: 520, arrowBlast: 40, heliKillRange: 130 },
+      range: 320, fireRate: 6, bulletTier: 'superlight', arrowAfter: 18, arrowTier: 'heavy', arrowRange: 520, arrowBlast: 40, heliKillRange: 130 },
     glowfist: { name: 'Bruce Leroy', look: "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow", sprite: 'hero_glowfist', main: 'hit1', words: ['Bruce', 'Leroy'], weight: 3, jump: 95, speed: 160, color: '#ffd23f',
-      range: 56, hitTier: 'medium', kickTier: 'heavy', stepTime: 0.22, catchesBullets: true },
+      range: 56, hitTier: 'medium', kickTier: 'heavy', stepTime: 0.38, kickTime: 0.55, catchesBullets: true },
     chompy: { name: 'Pac-Man', look: "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye", sprite: 'hero_chompy', main: 'hit1', words: ['Pac-Man'], weight: 2, poweredWeight: 4, jump: 85, speed: 150, color: '#9b4dff',
-      range: 54, poweredRange: 80, stepTime: 0.24, windup: 0.35, goodPowered: ['monster'] },
+      range: 54, poweredRange: 80, stepTime: 0.4, windup: 0.5, goodPowered: ['monster'] },
     voltrunner: { name: 'Miles Morales', look: "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves", sprite: 'hero_voltrunner', main: 'punch1', words: ['Miles', 'Morales'], weight: 2, jump: 210, speed: 175, color: '#14c8c8',
-      range: 54, zipRange: 400, stepTime: 0.2 },
+      range: 54, zipRange: 400, stepTime: 0.34, zipTime: 0.3, tapTime: 0.5 },
     vox: { name: 'Michael Winslow', look: "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions", sprite: 'hero_vox', main: 'burst', words: ['Michael', 'Winslow'], weight: 2, jump: 85, speed: 145, color: '#3a3a44',
-      range: 130, blastRange: 240, burstTime: 0.12, blastTime: 0.4 },
+      range: 130, blastRange: 240, burstTime: 0.2, blastTime: 0.55 },
     mike: { name: 'Michael Scott', look: "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug", sprite: 'hero_mike', main: 'joke', words: ['Michael', 'Scott'], weight: 2, jump: 80, speed: 135, color: '#e0c020',
       jokeTier: 'light', jokeRange: 260, cooldown: 5, beatTier: 'superlight', beatMin: 0.6, beatMax: 4, beatPerPx: 0.012,
       jokes: ['Ho ho ho, pimp', "That's what she said", 'Well, well, well, how the turntables', 'No, God, no! Please no!'] },
@@ -91,14 +105,14 @@ window.DATA = {
       cooldown: 8, shoutTier: 'light', bannerChance: 0.05, crossfade: 3, lockLow: 51, lockHigh: 80, good: ['human'],
       shouts: ['Boo boo, boo boo', 'Are you not entertained?', 'Black in America'] },
     dad: { name: 'Michael Scott Winslow', look: "Michael Scott Winslow (Dad): as in the design doc and his reference pictures", sprite: 'hero_dad', main: 'swat', words: ['Michael', 'Scott', 'Winslow'], weight: 2, jump: 85, speed: 150, color: '#d04040',
-      swatRange: 64, swatTier: 'light', swatGood: ['animal'], maxAgents: 5, agentLife: 10, agentEvery: 2, agentTier: 'light', agentRobotTier: 'medium' },
+      swatRange: 64, swatTier: 'light', swatGood: ['animal'], swatTime: 0.45, summonTime: 0.45, maxAgents: 5, agentLife: 10, agentEvery: 2, agentTier: 'light', agentRobotTier: 'medium' },
     claude: { name: 'Claude', look: "Claude: rolling orange starburst blob with stretchy tendrils", sprite: 'hero_claude', main: 'hit', walkAnim: 'roll', words: ['Claude'], weight: 3, jump: 90, speed: 140, color: '#e07a3a',
-      grabRange: 200, range: 70, slamRange: 110, pullRange: 170, windup: 0.6, good: ['robot'], reprogramChance: 0.2, glitchAfter: 15 }
+      grabRange: 200, range: 70, slamRange: 110, pullRange: 170, windup: 0.8, grabTime: 0.45, jabTime: 0.34, slamTime: 0.45, good: ['robot'], reprogramChance: 0.2, glitchAfter: 15 }
   },
   heroOrder: ['hauler', 'ace', 'commando', 'glowfist', 'chompy', 'voltrunner', 'vox', 'mike', 'claude', 'djbooboo', 'dad'],
   animals: { // Manannan / Mordack transformations
-    cat: { weight: 1, canAttack: false }, tiger: { weight: 3, tier: 'medium', beats: 'winged' },
-    rabbit: { weight: 1, tier: 'light', beats: 'dragon' }, mongoose: { weight: 1, tier: 'light', beats: 'cobra' }
+    cat: { weight: 1, canAttack: false, size: 60, w: 44, h: 38 }, tiger: { weight: 3, tier: 'medium', beats: 'winged', size: 110, w: 90, h: 50 },
+    rabbit: { weight: 1, tier: 'light', beats: 'dragon', size: 62, w: 34, h: 48 }, mongoose: { weight: 1, tier: 'light', beats: 'cobra', size: 80, w: 62, h: 28 }
   },
   // ---------- enemies ----------
   // group: swarm | squad | elite | mini | boss | spawned. hp: health tier (1-5) or {raw: n}.
@@ -121,28 +135,28 @@ window.DATA = {
     spook_cyan:   { name: 'Inky', family: 'spook', kinds: ['monster'], hp: 2, weight: 3, group: 'squad', home: 'maze', guest: ['arcade'], follows: 'chompy', beh: 'ghost', tier: 'medium', rate: 2.5, speed: 70, color: '#3ff' },
     spook_orange: { name: 'Clyde', family: 'spook', kinds: ['monster'], hp: 2, weight: 3, group: 'squad', home: 'maze', guest: ['arcade'], follows: 'chompy', beh: 'ghost', tier: 'medium', rate: 2.5, speed: 70, color: '#fa3' },
     bear:       { name: 'Donkey Kong', kinds: ['animal', 'monster'], hp: 5, weight: 4, group: 'mini', home: 'girders', guest: ['arcade'], beh: 'thrower', spawn: 'barrel', range: 250, rate: 3.2, speed: 35, w: 70, h: 72, color: '#7a4a20' },
-    barrel:     { name: 'Barrel', kinds: [], hp: 1, weight: 2, group: 'spawned', beh: 'roller', tier: 'heavy', speed: 120, w: 26, h: 24, color: '#a0601a' },
-    ember:      { name: 'Fireball', kinds: ['monster'], hp: 1, weight: 1, group: 'squad', home: 'girders', guest: ['arcade'], beh: 'melee', tier: 'medium', rate: 2.5, speed: 80, hops: true, w: 24, h: 26, color: '#ff6a00' },
-    bug_diver:  { name: 'Galaga Swooper', kinds: ['monster'], hp: 2, weight: 1, group: 'squad', home: 'starfield', guest: ['arcade'], beh: 'diver', tier: 'medium', alt: 190, speed: 110, w: 30, h: 26, color: '#3c3' },
-    bug_shooter:{ name: 'Galaga Shooter', kinds: ['monster'], hp: 1, weight: 1, group: 'swarm', home: 'starfield', guest: ['arcade'], beh: 'hovershooter', tier: 'light', proj: 'bullet', alt: 200, rate: 3.5, speed: 100, w: 28, h: 24, color: '#e33' },
-    squirrel:   { name: 'Squirrel', kinds: ['animal'], hp: 1, weight: 1, group: 'swarm', home: 'valewick', guest: ['anim'], beh: 'melee', tier: 'superlight', rate: 1.6, speed: 190, w: 26, h: 20, color: '#8a5a3a' },
-    pigeon:     { name: 'Pigeon', kinds: ['animal'], hp: 1, weight: 1, group: 'swarm', home: 'jls', guest: [], follows: 'dad', beh: 'flyer', tier: 'superlight', rate: 3, alt: 60, speed: 150, w: 24, h: 18, color: '#889' },
-    cuprobot:   { name: 'Cup Robot', kinds: ['robot'], hp: 2, weight: 1, group: 'squad', home: 'jls', guest: [], beh: 'hacker', tier: 'light', range: 170, rate: 5, alt: 70, speed: 70, w: 26, h: 28, color: '#ccc' },
-    floatbot:   { name: 'Telly', kinds: ['robot'], hp: 1, weight: 1, group: 'swarm', home: 'factory', guest: ['anim'], beh: 'melee', tier: 'superlight', rate: 2, alt: 30, speed: 45, w: 26, h: 26, color: '#4af' },
+    barrel:     { name: 'Barrel', kinds: [], hp: 1, weight: 2, group: 'spawned', beh: 'roller', tier: 'heavy', speed: 120, w: 30, h: 26, drawH: 62, color: '#a0601a' },
+    ember:      { name: 'Fireball', kinds: ['monster'], hp: 1, weight: 1, group: 'squad', home: 'girders', guest: ['arcade'], beh: 'melee', tier: 'medium', rate: 2.5, speed: 80, hops: true, w: 30, h: 30, drawH: 68, color: '#ff6a00' },
+    bug_diver:  { name: 'Galaga Swooper', kinds: ['monster'], hp: 2, weight: 1, group: 'squad', home: 'starfield', guest: ['arcade'], beh: 'diver', tier: 'medium', alt: 190, speed: 110, w: 36, h: 30, drawH: 52, color: '#3c3' },
+    bug_shooter:{ name: 'Galaga Shooter', kinds: ['monster'], hp: 1, weight: 1, group: 'swarm', home: 'starfield', guest: ['arcade'], beh: 'hovershooter', tier: 'light', proj: 'bullet', alt: 200, rate: 3.5, speed: 100, w: 34, h: 28, drawH: 50, color: '#e33' },
+    squirrel:   { name: 'Squirrel', kinds: ['animal'], hp: 1, weight: 1, group: 'swarm', home: 'valewick', guest: ['anim'], beh: 'melee', tier: 'superlight', rate: 1.6, speed: 190, w: 30, h: 28, drawH: 68, color: '#8a5a3a' },
+    pigeon:     { name: 'Pigeon', kinds: ['animal'], hp: 1, weight: 1, group: 'swarm', home: 'jls', guest: [], follows: 'dad', beh: 'flyer', tier: 'superlight', rate: 3, alt: 60, speed: 150, w: 30, h: 26, drawH: 72, color: '#889' },
+    cuprobot:   { name: 'Cup Robot', kinds: ['robot'], hp: 2, weight: 1, group: 'squad', home: 'jls', guest: [], beh: 'hacker', tier: 'light', range: 170, rate: 5, alt: 70, speed: 70, w: 32, h: 32, drawH: 56, color: '#ccc' },
+    floatbot:   { name: 'Telly', kinds: ['robot'], hp: 1, weight: 1, group: 'swarm', home: 'factory', guest: ['anim'], beh: 'melee', tier: 'superlight', rate: 2, alt: 30, speed: 45, w: 32, h: 30, drawH: 56, color: '#4af' },
     fanbot:     { name: 'Fan', kinds: ['robot'], hp: 2, weight: 2, group: 'squad', home: 'factory', guest: ['anim'], beh: 'fan', tier: 'light', range: 170, pinEvery: 0.5, push: 140, speed: 60, color: '#58a' },
     bubbler:    { name: 'Bubble Man', kinds: ['robot'], hp: 4, weight: 3, group: 'mini', home: 'factory', guest: ['anim'], beh: 'shooter', tier: 'medium', proj: 'bubble', range: 260, rate: 3.5, speed: 45, w: 52, h: 64, color: '#2a8' },
     tyrant:     { name: 'Megatron', kinds: ['robot'], hp: 4, weight: 4, group: 'mini', home: 'gearhold', guest: ['anim'], follows: 'hauler', beh: 'shooter', tier: 'medium', proj: 'cannon', range: 260, rate: 4, speed: 40, drawH: 125, w: 70, h: 100, stunnable: true, color: '#777' },
     skyshriek:  { name: 'Starscream', kinds: ['robot'], hp: 3, weight: 4, group: 'elite', home: 'gearhold', guest: ['anim'], follows: 'hauler', beh: 'strafer', tier: 'light', proj: 'bullet', alt: 190, rate: 0.6, speed: 260, passWait: 7, passes: 2, maxAlive: { easy: 1, medium: 1, hard: 1 }, drawH: 150, w: 170, h: 50, color: '#c33' },
     tapedeck:   { name: 'Soundwave', kinds: ['robot'], hp: 4, weight: 4, group: 'mini', home: 'gearhold', guest: ['anim'], follows: 'hauler', beh: 'spawner', spawn: 'cassette', range: 300, rate: 4, speed: 35, drawH: 115, w: 60, h: 85, color: '#335' },
-    cassette:   { name: 'Cassette', kinds: ['robot'], hp: 1, weight: 1, group: 'spawned', beh: 'melee', tier: 'light', rate: 2.2, speed: 140, w: 24, h: 16, color: '#222' },
+    cassette:   { name: 'Cassette', kinds: ['robot'], hp: 1, weight: 1, group: 'spawned', beh: 'melee', tier: 'light', rate: 2.2, speed: 140, w: 28, h: 20, drawH: 46, color: '#222' },
     reborn:     { name: 'Galvatron', kinds: ['robot'], hp: 5, weight: 4, group: 'mini', home: 'worldeater', guest: ['anim'], follows: 'hauler', beh: 'shooter', tier: 'heavy', proj: 'cannon', range: 270, rate: 5, speed: 38, drawH: 135, w: 76, h: 108, color: '#7a4ab0' },
     husk:       { name: 'Reshaped Decepticon', kinds: ['robot'], hp: 3, weight: 3, group: 'squad', home: 'worldeater', guest: ['anim'], follows: 'hauler', beh: 'shooter', tier: 'light', proj: 'bullet', range: 200, rate: 2.2, speed: 60, color: '#73a' },
-    zorbo:      { name: 'Dark Helmet', kinds: ['human'], hp: 3, weight: 2, group: 'mini', home: null, guest: [], follows: 'vox', beh: 'swinger', tier: 'heavy', windup: 1.6, rate: 3, speed: 45, locksOut: 'vox', w: 40, h: 56, color: '#aab' },
+    zorbo:      { name: 'Dark Helmet', kinds: ['human'], hp: 3, weight: 2, group: 'mini', home: null, guest: [], follows: 'vox', beh: 'swinger', tier: 'heavy', windup: 1.6, rate: 3, speed: 45, locksOut: 'vox', w: 40, h: 56, drawH: 76, color: '#aab' },
     sorcerer:   { name: 'Mordack', kinds: ['human'], hp: 5, weight: 2, group: 'mini', home: 'valewick', guest: ['anim', 'arcade'], beh: 'sorcerer', speed: 45, w: 48, h: 66, color: '#2a4ad0' },
-    fangor:     { name: 'Panthor', kinds: ['animal'], hp: 3, weight: 3, group: 'elite', home: 'hexmoor', guest: ['anim'], guestRare: true, beh: 'melee', tier: 'medium', rate: 2.2, speed: 200, w: 60, h: 40, color: '#1a9a9a' },
+    fangor:     { name: 'Panthor', kinds: ['animal'], hp: 3, weight: 3, group: 'elite', home: 'hexmoor', guest: ['anim'], guestRare: true, beh: 'melee', tier: 'medium', rate: 2.2, speed: 200, w: 80, h: 44, drawH: 84, color: '#1a9a9a' },
     ogrok:      { name: 'Beast Man', kinds: ['human', 'animal'], hp: 4, weight: 3, group: 'elite', home: 'hexmoor', guest: ['anim'], guestRare: true, beh: 'melee', tier: 'medium', rate: 2.6, speed: 60, w: 50, h: 70, color: '#e07a20' },
     rivet:      { name: 'Trap Jaw', kinds: ['human', 'robot'], hp: 2, weight: 2, group: 'elite', home: 'hexmoor', guest: ['anim'], guestRare: true, beh: 'rivet', tier: 'light', closeTier: 'heavy', proj: 'bullet', range: 190, rate: 2.2, speed: 55, color: '#556' },
-    husky:      { name: 'Husky', kinds: ['animal'], hp: 2, weight: 1, group: 'spawned', beh: 'melee', tier: 'light', rate: 2.2, speed: 170, mauls: 'dad', w: 40, h: 28, color: '#bbc' },
+    husky:      { name: 'Husky', kinds: ['animal'], hp: 2, weight: 1, group: 'spawned', beh: 'melee', tier: 'light', rate: 2.2, speed: 170, mauls: 'dad', w: 46, h: 32, drawH: 68, color: '#bbc' },
     bikethief:  { name: 'Bike Thief', kinds: ['human'], hp: 2, weight: 2, group: 'elite', home: 'jersey', guest: [], beh: 'melee', tier: 'light', rate: 2.2, speed: 200, slowAfterHop: 90, color: '#3a6' },
     popsinger:  { name: 'Pop Singer', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'singer', tier: 'medium', range: 330, windup: 3, rate: 7, maxAlive: { easy: 2, medium: 3, hard: 3 }, speed: 55, line: "it's now live on Amazon Music", color: '#f6c' },
     engineer:   { name: 'Software Engineer', kinds: ['human', 'robot'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'shooter', tier: 'light', proj: 'hotfix', range: 220, rate: 3, speed: 55, color: '#48c' },
@@ -150,9 +164,9 @@ window.DATA = {
     shogun:      { name: 'Sho’nuff', drawH: 96, kinds: ['human'], hpRaw: 250, weight: 4, group: 'boss', beh: 'shogun', tier: 'medium', speed: 70, w: 50, h: 76, color: '#b01010' },
     brothersean: { name: 'Brother Sean', drawH: 80, kinds: ['human'], hpRaw: 350, weight: 2, group: 'boss', beh: 'brothersean', speed: 40, spawnEvery: 7, w: 44, h: 68, color: '#447' },
     bosspigeon:  { name: 'Giant Boss Pigeon', drawH: 140, kinds: ['animal'], hpRaw: 400, weight: 4, group: 'boss', beh: 'bosspigeon', tier: 'heavy', speed: 160, restTime: 7, w: 110, h: 90, color: '#778' },
-    bosssean:    { name: 'Boss Sean', drawH: 90, kinds: ['human'], hpRaw: 500, weight: 4, group: 'boss', beh: 'bosssean', speed: 30, every: 9, w: 50, h: 76, color: '#111' },
+    bosssean:    { name: 'Boss Sean', drawH: 90, kinds: ['human'], hpRaw: 500, weight: 4, group: 'boss', beh: 'bosssean', speed: 55, every: 6, uninterruptible: true, meleeTier: 'medium', meleeRate: 3, w: 50, h: 76, color: '#111' },
     worldeater:  { name: 'Unicron', kinds: ['robot'], hpRaw: 300, weight: 4, group: 'boss', beh: 'worldeater', w: 1, h: 1, color: '#60f' },
-    eaterpiece:  { name: 'Unicron Piece', kinds: ['robot'], hp: 3, weight: 4, group: 'spawned', beh: 'piece', tier: 'medium', speed: 50, w: 44, h: 44, color: '#a050ff' },
+    eaterpiece:  { name: 'Unicron Piece', kinds: ['robot'], hp: 3, weight: 4, group: 'spawned', beh: 'piece', tier: 'medium', speed: 50, w: 44, h: 44, drawH: 80, color: '#a050ff' },
     wizard:      { name: 'Manannan', drawH: 90, kinds: ['human'], hpRaw: 200, weight: 3, group: 'boss', beh: 'wizard', tier: 'medium', zapWait: 8, w: 44, h: 70, color: '#222' },
     hexking:     { name: 'Skeletor', drawH: 110, kinds: ['human'], hpRaw: 200, weight: 3, group: 'boss', beh: 'hexking', tier: 'medium', w: 48, h: 80, color: '#7020a0' },
     overseer:    { name: 'Miguel O’Hara', drawH: 96, kinds: ['human'], hpRaw: 250, weight: 3, group: 'boss', beh: 'overseer', speed: 220, restTime: 12, w: 46, h: 72, color: '#9ab' },
@@ -221,6 +235,14 @@ window.DATA = {
       '"Who?" asks Maverick.',
       '"Nobody knows. We find them one world at a time."',
       'Keep the DeLorean safe while it repairs. Then jump.'
+    ],
+    // Story beat when the runner score reaches 5000 (editable). Goes straight into the final fight.
+    gate: [
+      'The road ends in a wall of light.',
+      'The DeLorean slams through it - and the worlds go silent.',
+      'A voice from a cheap speaker: "You were never supposed to get this far."',
+      'The deleter is here. It is not a stranger.',
+      'Michael Scott Winslow grabs his folder. "Let me through."'
     ],
     ending: [
       'Boss Sean is beaten. The deletions stop.',

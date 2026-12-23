@@ -66,6 +66,7 @@ window.Battle = (function () {
     const ramp = Math.min(1, B.t / (D.waves.bigRampTime || 1));
     const w = {}; for (const g in odds) w[g] = (g === 'elite' || g === 'mini') ? odds[g] * ramp : odds[g];
     if (B.waveN === 0) for (const g in w) if (!D.waves.firstWaveGroups.includes(g)) w[g] = 0;
+    if (B.bossWorld) w.mini = 0; // no mini bosses on a boss level
     // groups the world's own cast has roll at full odds; groups only guests could fill roll at waves.guestGroupWeight of their odds
     const hasHome = Object.keys(w).some(g => P.home[g].length);
     for (const g in w) {
@@ -165,7 +166,9 @@ window.Battle = (function () {
     const t2 = D.tierOrder[ti];
     if (Bosses[e.def.beh] && Bosses[e.def.beh].onHit && Bosses[e.def.beh].onHit(e, t2, src) === false) return 0;
     let amt = src.kill ? e.hp : D.dmg[t2] * (src.mult != null ? src.mult : (h ? h.dmgMult : 1));
+    if (e.def.uninterruptible) { /* never cancelled */ } else
     if (t2 === 'heavy' && (src.mult == null || src.mult >= 1) && e.windup > 0) { e.windup = 0; e.st.cancelled = true; FX.text(e.x, e.y - e.h - 10, 'CANCEL', '#0ff'); }
+    if (!e.def.uninterruptible)
     if (t2 === 'heavy' && e.windup > 0) { e.windup = 0; e.st.cancelled = true; }
     if (t2 === 'heavy' && !(src.h && src.h.isEcho)) B.jolt();
     e.hp -= amt; e.hitFlash = 0.12;
@@ -210,7 +213,7 @@ window.Battle = (function () {
   };
   B.canAct = function (h) { return !h.ko && h.stun <= 0 && !(h.id === 'vox' && B.voxLocked) && !(h.id === 'djbooboo' && B.djLocked()); };
   B.djLocked = function () { const c = B.car.cond, d = D.heroes.djbooboo; return c >= d.lockLow && c <= d.lockHigh; };
-  B.heroBox = function (h) { const w = h.id === 'chompy' && h.d.powered ? 46 : (h.animal ? 30 : h.w), hh = h.id === 'chompy' && h.d.powered ? 96 : (h.animal ? 34 : h.h); return { x1: h.x - w / 2, x2: h.x + w / 2, y1: h.y - hh, y2: h.y }; };
+  B.heroBox = function (h) { const w = h.id === 'chompy' && h.d.powered ? 46 : (h.animal ? D.animals[h.animal].w : h.w), hh = h.id === 'chompy' && h.d.powered ? 96 : (h.animal ? D.animals[h.animal].h : h.h); return { x1: h.x - w / 2, x2: h.x + w / 2, y1: h.y - hh, y2: h.y }; };
   B.startSwap = function (forced) {
     if (B.swapT > 0) return;
     const h = B.hero();
@@ -560,6 +563,7 @@ window.Battle = (function () {
     const dh = Assets.has(key) && e.def.drawH ? e.def.drawH : e.h;
     Assets.draw(ctx, key, e.x, e.y, dh, e.t, { flip: e.face < 0, color: col, label, w: e.w, rot: res.fx === 'ko' ? (e.face < 0 ? 1 : -1) * Math.min(1.5, e.deathT * 4) : 0, tint: e.hitFlash > 0 ? 'rgba(255,255,255,.6)' : e.stun > 0 ? 'rgba(120,120,255,.35)' : null });
     ctx.restore();
+    if (beh && beh.drawOver && !e.dead) beh.drawOver(ctx, e);
     if (e.windup > 0) { ctx.fillStyle = Math.floor(B.t * 10) % 2 ? '#ff0' : '#f00'; ctx.fillRect(e.x - 3, e.y - dh - 14, 6, 8); }
     if (e.stun > 0) { ctx.fillStyle = '#ff0'; ctx.font = '9px monospace'; ctx.textAlign = 'center'; ctx.fillText('* *', e.x, e.y - e.h - 4); }
     if (!e.dead && e.hp < e.maxHp && !isBoss) {
@@ -569,7 +573,7 @@ window.Battle = (function () {
   }
   function drawHero(ctx, h, alpha) {
     const giant = h.id === 'chompy' && h.d.powered;
-    let size = giant ? 100 : h.animal ? 40 : 64;
+    let size = giant ? 100 : h.animal ? D.animals[h.animal].size : 64;
     if (h.id === 'hauler' && (h.anim === 'truck' || h.anim === 'spin')) size = 150; // truck mode is a real truck: bigger than the DeLorean
     let key, anim = h.anim, fx = null;
     if (h.animal) {
@@ -602,7 +606,7 @@ window.Battle = (function () {
     if (h.id === 'djbooboo' && B.djLocked() && !h.isEcho) tint = 'rgba(255,0,0,.5)';
     if (h.ko) tint = 'rgba(0,0,0,.45)';
     const swapping = !h.isEcho && B.swapT > 0;
-    Assets.draw(ctx, key, h.x, h.y, size, h.animT, { flip: h.face < 0, color: h.def.color, label: h.animal ? h.animal : (h.def.short || (h.def.short = h.def.name.split(' ').pop())), rot: fx === 'ko' ? (h.face < 0 ? 1.4 : -1.4) : 0, w: giant ? 70 : h.animal ? 34 : 30, alpha: fx === 'flash' && Math.floor(B.t * 16) % 2 ? 0.35 : swapping ? 0.4 + 0.6 * (B.swapT / D.swapOut) : alpha, tint });
+    Assets.draw(ctx, key, h.x, h.y, size, h.animT, { flip: h.face < 0, color: h.def.color, label: h.animal ? h.animal : (h.def.short || (h.def.short = h.def.name.split(' ').pop())), rot: fx === 'ko' ? (h.face < 0 ? 1.4 : -1.4) : 0, w: giant ? 70 : h.animal ? D.animals[h.animal].w : 30, alpha: fx === 'flash' && Math.floor(B.t * 16) % 2 ? 0.35 : swapping ? 0.4 + 0.6 * (B.swapT / D.swapOut) : alpha, tint });
     if (h.d.glow) { ctx.save(); ctx.globalAlpha = 0.25 + 0.1 * Math.sin(B.t * 8); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(h.x, h.y - size / 2, 22, size / 2 + 4, 0, 0, 7); ctx.fill(); ctx.restore(); }
     if (h.isEcho) return;
     ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center';

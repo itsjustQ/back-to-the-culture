@@ -36,6 +36,13 @@ window.Runner = (function () {
     R.active = true;
   };
   function add(type, lane, extra) { R.objs.push(Object.assign({ type, lane, d: FAR }, extra || {})); }
+  let pairId = 0;
+  function portalPair(en, ex, gap, withSentry) {
+    const id = ++pairId;
+    add('portal', en, { role: 'in', pair: id, exitLane: ex, gap });
+    add('portal', ex, { role: 'out', pair: id, d: FAR + gap });
+    if (withSentry) add('sentry', ex, { d: FAR + gap * 0.5 });
+  }
   function spawnRow() {
     const rc = D.runner, easy = R.t < rc.easyStretch;
     const lanes = [0, 1, 2].sort(() => Math.random() - 0.5);
@@ -46,10 +53,14 @@ window.Runner = (function () {
       return;
     }
     const r = Math.random();
-    if (r < rc.setPieceChance / 2) { // chrome sentry with a portal in a side lane next to it
-      const s = pick([0, 1, 2]); const side = s === 1 ? pick([0, 2]) : 1;
-      add('sentry', s); add('portal', side);
-      const other = [0, 1, 2].find(l => l !== s && l !== side); add('debris', other, { id: pick(R.debrisPool) });
+    if (r < rc.setPieceChance / 2) { // the Terminator blocks the exit portal: use the entry portal to come out behind him
+      const ex = pick([0, 1, 2]), en = pick([0, 1, 2].filter(l => l !== ex)), gap = rc.portalGap;
+      portalPair(en, ex, gap, true);
+      const other = [0, 1, 2].find(l => l !== ex && l !== en); add('debris', other, { id: pick(R.debrisPool) });
+    } else if (r < rc.setPieceChance / 2 + rc.portalChance) { // plain portal pair: jump to the lit exit lane
+      const ex = pick([0, 1, 2]), en = pick([0, 1, 2].filter(l => l !== ex));
+      portalPair(en, ex, rc.portalGap, false);
+      const other = [0, 1, 2].find(l => l !== ex && l !== en); if (Math.random() < 0.5) add('cart', other); else add('debris', other, { id: pick(R.debrisPool) });
     } else if (r < rc.setPieceChance) {
       add('parked', lanes[0]); add(Math.random() < rc.vhsChance * 2 ? 'vhs' : 'cart', lanes[1]);
     } else {
@@ -87,7 +98,20 @@ window.Runner = (function () {
       if (o.d < 26 && o.d > -10 && o.lane === myLane && !o.hit) {
         o.hit = true;
         if (o.type === 'cart' || o.type === 'vhs') { R.got[o.type]++; FX.blip(o.type === 'vhs' ? 1300 : 990, 0.05); R.objs.splice(i, 1); continue; }
-        if (o.type === 'portal') { R.portalT = 0.4; FX.blip(600, 0.1); continue; }
+        if (o.type === 'portal') {
+          if (o.role === 'in') { // jump to the exit lane, skipping everything in between (the Terminator stays behind us)
+            R.portalT = 0.5; FX.blip(600, 0.15); const g = o.gap;
+            R.lane = R.laneF = o.exitLane;
+            for (let j = R.objs.length - 1; j >= 0; j--) {
+              const q = R.objs[j]; if (q === o) continue;
+              if (q.pair === o.pair && q.type === 'portal') { R.objs.splice(j, 1); continue; }
+              q.d -= g; if (q.d < 26) { R.objs.splice(j, 1); }
+            }
+            const k = R.objs.indexOf(o); if (k >= 0) R.objs.splice(k, 1);
+            R.dist += g; break;
+          }
+          continue;
+        }
         crash(o); return;
       }
       if (o.d < -60) R.objs.splice(i, 1);
@@ -128,13 +152,16 @@ window.Runner = (function () {
     const objs = R.objs; objs.sort(byDist);
     for (const o of objs) {
       const p = proj(o.d, o.lane), s = p.s;
-      let key, col, label, h = 60 * s, w;
-      if (o.type === 'cart') { key = 'pickup_cart'; col = '#888'; label = 'CART'; h = 26 * s; }
-      else if (o.type === 'vhs') { key = 'pickup_vhs'; col = '#222'; label = 'VHS'; h = 26 * s; }
-      else if (o.type === 'sentry') { key = 'sentry'; col = '#bbc'; label = 'SENTRY'; h = 90 * s; }
-      else if (o.type === 'portal') { key = 'portal'; col = '#a0f'; label = 'PORTAL'; h = 64 * s; }
-      else if (o.type === 'parked') { key = 'parked'; col = '#1aa6a6'; label = 'COUPE'; h = 56 * s; w = 90 * s; }
-      else { const dd = D.debris[o.id]; key = 'debris_' + dd.world + '_' + o.id; col = D.worlds[dd.world].ground; label = dd.name; h = 60 * s; w = 64 * s; }
+      const Z = D.runner.size; let key, col, label, h = 60 * s, w;
+      if (o.type === 'cart') { key = 'pickup_cart'; col = '#888'; label = 'CART'; h = Z.cart[0] * s; w = Z.cart[1] * s; }
+      else if (o.type === 'vhs') { key = 'pickup_vhs'; col = '#222'; label = 'VHS'; h = Z.vhs[0] * s; w = Z.vhs[1] * s; }
+      else if (o.type === 'sentry') { key = 'sentry'; col = '#bbc'; label = 'TERMINATOR'; h = Z.sentry[0] * s; w = Z.sentry[1] * s; }
+      else if (o.type === 'portal') {
+        key = 'portal'; col = o.role === 'out' ? '#3ff' : '#fa0'; label = o.role === 'out' ? 'EXIT' : 'PORTAL'; h = Z.portal[0] * s; w = Z.portal[1] * s;
+        ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.globalAlpha = 0.55 + 0.35 * Math.sin(R.t * 8); ctx.beginPath(); ctx.ellipse(p.x, p.y - h * 0.5, w * 0.55, h * 0.58, 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+      else if (o.type === 'parked') { key = 'parked'; col = '#1aa6a6'; label = 'COUPE'; h = Z.parked[0] * s; w = Z.parked[1] * s; }
+      else { const dd = D.debris[o.id]; key = 'debris_' + dd.world + '_' + o.id; col = D.worlds[dd.world].ground; label = dd.name; const z = Z.debris[o.id] || [60, 64]; h = z[0] * s; w = z[1] * s; }
       Assets.draw(ctx, key, p.x, p.y, h, R.t, { color: col, label: s > 0.4 ? label : '', w: w || h * 0.9 });
     }
     // the DeLorean

@@ -90,7 +90,7 @@ window.Heroes = (function () {
       autoFace(B, h, d.arrowRange);
       h.d.shots = (h.d.shots || 0) + 1;
       if (h.d.shots > d.arrowAfter) {
-        h.d.shots = 0; setAnim(h, 'bow', 0.45);
+        h.d.shots = 0; setAnim(h, 'bow', 0.6);
         shot(B, h, d.arrowTier, d.arrowRange, { aim: true, kind: 'arrow', speed: 600, r: 5, onHit: (p, e) => {
           B.hitEnemy(e, d.arrowTier, { h });
           FX.boom(p.x, p.y, d.arrowBlast);
@@ -117,7 +117,7 @@ window.Heroes = (function () {
       const d = h.def; autoFace(B, h, 120);
       const s = step(h);
       if (s < 4) { setAnim(h, 'hit' + (s + 1), d.stepTime); h.x += h.face * 6; melee(B, h, d.hitTier, d.range); }
-      else { h.combo = 0; setAnim(h, 'kick', 0.35); h.x += h.face * 10; melee(B, h, d.kickTier, d.range + 10); FX.ring(h.x + h.face * 20, h.y - 30, 26, '#ffd23f'); }
+      else { h.combo = 0; setAnim(h, 'kick', d.kickTime || 0.55); h.x += h.face * 10; melee(B, h, d.kickTier, d.range + 10); FX.ring(h.x + h.face * 20, h.y - 30, 26, '#ffd23f'); }
       FX.spark(h.x + h.face * 22, h.y - 34, 'superlight');
     },
     update(B, h) { h.d.glow = true; }
@@ -181,14 +181,14 @@ window.Heroes = (function () {
           FX.line(h.x, h.y - 36, tgt.x, tgt.y - tgt.h / 2, '#14c8c8', 0.2);
           h.x = tgt.x - (tgt.x > h.x ? 1 : -1) * (tgt.w / 2 + 10); h.y = Math.min(B.gy, tgt.y - tgt.h / 2 + 32);
           h.face = tgt.x >= h.x ? 1 : -1;
-          setAnim(h, 'zip', 0.2); B.hitEnemy(tgt, 'medium', { h });
+          setAnim(h, 'zip', d.zipTime || 0.3); B.hitEnemy(tgt, 'medium', { h });
           return;
         }
         const a = h.d.air; a.n++; a.t = 0;
         const t = a.tgt && !a.tgt.dead ? a.tgt : B.nearest(h.x, h.y - 30, 90);
         if (a.n <= 3) { setAnim(h, 'air_punch', d.stepTime); if (t) B.hitEnemy(t, 'light', { h }); }
         else {
-          setAnim(h, 'tap', 0.35); if (t) { B.hitEnemy(t, 'heavy', { h }); FX.ring(t.x, t.y - t.h / 2, 30, '#14c8c8'); FX.say(h, 'Hey.', 0.8); }
+          setAnim(h, 'tap', d.tapTime || 0.5); if (t) { B.hitEnemy(t, 'heavy', { h }); FX.ring(t.x, t.y - t.h / 2, 30, '#14c8c8'); FX.say(h, 'Hey.', 0.8); }
           h.d.air = null; h.d.hover = false;
         }
         return;
@@ -279,7 +279,7 @@ window.Heroes = (function () {
       h.d.alt = !h.d.alt;
       if (h.d.alt) {
         autoFace(B, h, 120);
-        setAnim(h, 'swat', 0.3);
+        setAnim(h, 'swat', d.swatTime || 0.45); h.d.swatFx = 0.3;
         const t = B.nearest(h.x + h.face * 20, h.y - 30, d.swatRange, { face: h.face });
         if (t) {
           B.hitEnemy(t, d.swatTier, { h, good: d.swatGood });
@@ -287,7 +287,7 @@ window.Heroes = (function () {
         }
         FX.blip(260, 0.05);
       } else {
-        setAnim(h, 'summon', 0.3);
+        setAnim(h, 'summon', d.summonTime || 0.45);
         const mine = B.agents.filter(a => a.owner === h.id);
         if (mine.length >= d.maxAgents) { FX.text(h.x, h.y - 70, 'max agents', '#aaa'); return; }
         B.agents.push({ owner: h.id, x: h.x, y: h.y - 70 - R() * 30, t: 0, life: d.agentLife, zap: 0.4, mult: h.dmgMult, h });
@@ -295,6 +295,7 @@ window.Heroes = (function () {
       }
     },
     update(B, h, dt) {
+      if (h.d.swatFx > 0) h.d.swatFx -= dt;
       if (h.isEcho || h.ko) return;
       const bx = B.heroBox(h);
       for (const e of B.enemies) if (!e.dead && e.def.mauls === 'dad' && e.x + e.w / 2 > bx.x1 && e.x - e.w / 2 < bx.x2 && e.y > bx.y1) { B.ko(h, 'husky'); setAnim(h, 'mauled'); break; }
@@ -315,6 +316,14 @@ window.Heroes = (function () {
     }
   };
   H.drawAgents = function (ctx, B) {
+    // Dad's folder swat: a manila folder swings in front of him
+    for (const o of B.squad) if (o.id === 'dad' && o.d.swatFx > 0 && o === B.hero()) {
+      const k = 1 - o.d.swatFx / 0.3, a = (-1.2 + k * 2.4) * o.face, fx = o.x + o.face * 24, fy = o.y - 36;
+      ctx.save(); ctx.translate(fx, fy); ctx.rotate(a * 0.9); ctx.scale(o.face, 1);
+      ctx.fillStyle = '#e8c870'; ctx.fillRect(0, -22, 18, 26); ctx.fillStyle = '#d4ae50'; ctx.fillRect(0, -22, 8, 3);
+      ctx.fillStyle = '#fff'; ctx.fillRect(3, -17, 11, 2); ctx.fillRect(3, -12, 11, 2);
+      ctx.restore();
+    }
     for (const a of B.agents) {
       if (Assets.has('agent')) Assets.draw(ctx, 'agent', a.x, a.y + 16, 32, a.t, {});
       else { ctx.fillStyle = '#6ff'; ctx.beginPath(); ctx.arc(a.x, a.y, 7, 0, 7); ctx.fill(); ctx.fillStyle = '#033'; ctx.fillRect(a.x - 3, a.y - 2, 2, 2); ctx.fillRect(a.x + 1, a.y - 2, 2, 2); }
@@ -340,7 +349,7 @@ window.Heroes = (function () {
       const d = h.def; const s = step(h);
       if (s === 0) {
         const t = B.nearest(h.x, h.y - 30, d.grabRange);
-        setAnim(h, 'grab', 0.3);
+        setAnim(h, 'grab', d.grabTime || 0.45);
         if (!t) { h.combo = 0; return; }
         h.face = t.x >= h.x ? 1 : -1;
         FX.line(h.x, h.y - 30, t.x, t.y - t.h / 2, '#e07a3a', 0.25);
@@ -352,7 +361,7 @@ window.Heroes = (function () {
         // the medium hit on the grabbed enemy
         B.hitEnemy(t, 'medium', { h, good: d.good });
       } else if (s === 1 || s === 2) {
-        setAnim(h, 'jab', 0.2);
+        setAnim(h, 'jab', d.jabTime || 0.34);
         const t = h.d.grabbed && !h.d.grabbed.dead ? h.d.grabbed : B.nearest(h.x, h.y - 30, d.range);
         if (t) B.hitEnemy(t, 'superlight', { h, good: d.good });
       } else {
@@ -367,7 +376,7 @@ window.Heroes = (function () {
     update(B, h, dt) {
       if (h.d.slamT > 0) {
         h.d.slamT -= dt;
-        if (h.d.slamT <= 0) { setAnim(h, 'slam', 0.3); for (const e of B.inRange(h.x, h.y - 30, h.def.slamRange, { dy: 80 })) B.hitEnemy(e, 'heavy', { h }); FX.ring(h.x, h.y - 10, h.def.slamRange, '#e07a3a'); FX.blip(90, 0.2); }
+        if (h.d.slamT <= 0) { setAnim(h, 'slam', h.def.slamTime || 0.45); for (const e of B.inRange(h.x, h.y - 30, h.def.slamRange, { dy: 80 })) B.hitEnemy(e, 'heavy', { h }); FX.ring(h.x, h.y - 10, h.def.slamRange, '#e07a3a'); FX.blip(90, 0.2); }
       }
     },
     onSwapOut(B, h) { h.d.slamT = 0; }
@@ -390,7 +399,7 @@ window.Heroes = (function () {
     const a = D.animals[h.animal];
     if (!a.canAttack && a.canAttack !== undefined) return;
     if (!a.tier) return;
-    h.busy = 0.3;
+    h.busy = 0.45;
     const list = B.inRange(h.x, h.y - 20, 50, { face: h.face, dy: 50 });
     for (const e of list) {
       if (e.id === 'sorcerer' && e.st.form && e.st.form !== 'wizard') {

@@ -93,18 +93,20 @@ window.Screens = (function () {
     }
   };
   // ---------- squad select (between rounds; save here) ----------
+  // Michael Scott Winslow is only mandatory in his own three maps (D.endgameWorlds); everywhere else he is optional.
+  S.dadMandatory = function (P) { return P.unlocked.includes('dad') && D.endgameWorlds.includes(P.world); };
   S.squad = {
     enter() {
       const P = G.P; Input.mode = 'menu'; Assets.refresh();
       const fixed = S.fixedSquad(P);
       S.squad.sel = fixed || P.squad.filter(id => P.unlocked.includes(id)).slice(0, 3);
-      if (P.unlocked.includes('dad') && !S.squad.sel.includes('dad')) S.squad.sel = ['dad'].concat(S.squad.sel).slice(0, 3);
+      if (S.dadMandatory(P) && !S.squad.sel.includes('dad')) S.squad.sel = ['dad'].concat(S.squad.sel).slice(0, 3);
       for (const id of D.heroOrder) if (S.squad.sel.length < 3 && P.unlocked.includes(id) && !S.squad.sel.includes(id)) S.squad.sel.push(id);
     },
     frame(ctx, dt) {
       const P = G.P; bg(ctx); Input.mode = 'menu';
       const wd = D.worlds[P.world], fixed = S.fixedSquad(P);
-      if (!fixed && P.unlocked.includes('dad') && !S.squad.sel.includes('dad')) { S.squad.sel.unshift('dad'); if (S.squad.sel.length > 3) S.squad.sel.length = 3; }
+      if (!fixed && S.dadMandatory(P) && !S.squad.sel.includes('dad')) { S.squad.sel.unshift('dad'); if (S.squad.sel.length > 3) S.squad.sel.length = 3; }
       txt(ctx, 'Pick your squad of three', G.W / 2, 22, 15, '#ffd23f');
       txt(ctx, 'Next: ' + (P.carBroken !== false ? 'the DeLorean is wrecked (10%)' : '') + '  |  Collected ' + P.total + ' (cart ' + P.carts + ', VHS ' + P.vhs + ')  |  ' + D.modes[P.mode].name, G.W / 2, 38, 8, '#aaa');
       const ids = D.heroOrder, cols = 6, cw = Math.min(96, (G.W - 40) / cols), ch = 70;
@@ -117,7 +119,7 @@ window.Screens = (function () {
           else { ctx.fillStyle = hd.color; ctx.fillRect(x + (cw - 6) / 2 - 18, y + 6, 36, 40); }
           txt(ctx, hd.name.length > 13 ? hd.name.split(' ').slice(-1)[0] : hd.name, x + (cw - 6) / 2, y + 60, 8, on ? '#000' : '#fff');
           if (on) txt(ctx, String(S.squad.sel.indexOf(id) + 1), x + 8, y + 12, 10, '#000');
-          const locked = (id === 'dad' && P.unlocked.includes('dad')) || fixed;
+          const locked = (id === 'dad' && S.dadMandatory(P)) || fixed;
           if (!locked && Input.tapIn(x, y, cw - 6, ch)) {
             if (on) S.squad.sel.splice(S.squad.sel.indexOf(id), 1);
             else if (S.squad.sel.length < 3) S.squad.sel.push(id);
@@ -131,7 +133,8 @@ window.Screens = (function () {
         }
       });
       if (fixed) txt(ctx, 'The final squad is set.', G.W / 2, 216, 9, '#f9c');
-      else if (P.unlocked.includes('dad')) txt(ctx, 'Michael Scott Winslow is always in the squad now.', G.W / 2, 216, 9, '#f9c');
+      else if (S.dadMandatory(P)) txt(ctx, 'Michael Scott Winslow must be in the squad on his own maps.', G.W / 2, 216, 9, '#f9c');
+      else if (P.unlocked.includes('dad')) txt(ctx, 'Michael Scott Winslow is optional here (required only on his 3 maps).', G.W / 2, 216, 9, '#f9c');
       else { const nx = D.unlocks.find(u => !P.unlocked.includes(u.hero)); if (nx) txt(ctx, 'Next hero at ' + nx.at + ' collected', G.W / 2, 216, 9, '#9cf'); }
       const ready = S.squad.sel.length === 3 || (S.squad.sel.length > 0 && S.squad.sel.length === P.unlocked.length);
       if (btn(ctx, G.W - 170, G.H - 46, 150, 34, 'START \u25b6', { disabled: !ready, col: '#2a6a2a', size: 13 })) {
@@ -203,7 +206,20 @@ window.Screens = (function () {
       if (P.world === 'amazon') { P.endgame.finished = true; persist(); return go('scene', { lines: D.text.ending, art: 'ui_ending', next: () => go('title') }); }
     }
     P.rounds++; persist();
-    Runner.start(P); go('runner');
+    go('breather');
+  };
+  // ---------- break between a won round and the runner ----------
+  S.breather = {
+    enter() { S.breather.t = 0; },
+    frame(ctx, dt) {
+      const P = G.P; S.breather.t += dt; Input.mode = 'menu'; bg(ctx);
+      txt(ctx, 'ROUND COMPLETE!', G.W / 2, 70, 20, '#ffd23f');
+      txt(ctx, 'The DeLorean is repairing... take a breath.', G.W / 2, 104, 10, '#fff');
+      txt(ctx, 'Next: the runner. Swipe or tap left / right to change lanes.', G.W / 2, 126, 9, '#aaa');
+      txt(ctx, 'Collected so far: ' + P.total, G.W / 2, 148, 9, '#9cf');
+      if (btn(ctx, G.W / 2 - 80, 170, 160, 34, 'SAVE', {})) go('slots', { mode: 'save', back: 'breather' });
+      if (btn(ctx, G.W / 2 - 80, 212, 160, 40, 'READY \u25b6', { col: '#2a6a2a', size: 14 })) { Runner.start(P); go('runner'); }
+    }
   };
   // ---------- lost: the DeLorean exploded -> back to the last save ----------
   S.lost = {
@@ -237,6 +253,11 @@ window.Screens = (function () {
     const newly = [];
     for (const u of D.unlocks) if (P.total >= u.at && !P.unlocked.includes(u.hero)) { P.unlocked.push(u.hero); newly.push(u.hero); }
     persist();
+    if (R.gateHit) {
+      // 5000 reached: no run results, no reveal, no squad select. Story beat, then straight into the fight.
+      P.endgame.gateSeen = true; persist();
+      return go('scene', { lines: D.text.gate, art: 'ui_ending', next: () => { S.preloadRound(P, S.fixedSquad(P) || P.squad); go('card'); } });
+    }
     go('runresult', { before, newly, gate: R.gateHit });
   };
   S.runresult = {

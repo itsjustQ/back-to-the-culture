@@ -52,18 +52,46 @@ window.Bosses = (function () {
     }
   };
   // ---- Giant Boss Pigeon (Jack London Square): lands on the car, fails to lift it, drops it (heavy), flaps off; folder slap ----
+  // manila folder drawn over the pigeon's wing during the slap
+  function drawFolder(ctx, x, y, rot, face) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot * face); ctx.scale(face, 1);
+    ctx.fillStyle = '#d9b24c'; ctx.fillRect(0, -34, 30, 42); ctx.fillStyle = '#e8c870'; ctx.fillRect(0, -34, 12, 5);
+    ctx.fillStyle = '#fff'; ctx.fillRect(5, -26, 20, 3); ctx.fillRect(5, -19, 20, 3); ctx.fillRect(5, -12, 20, 3);
+    ctx.strokeStyle = '#7a5a10'; ctx.lineWidth = 1; ctx.strokeRect(0.5, -33.5, 29, 41);
+    ctx.restore();
+  }
   X.bosspigeon = {
+    drawOver(ctx, e) {
+      const s = e.st, f = e.face || 1, bx = e.x + f * 34, by = e.y - 62;
+      if (e.windup > 0 && e.anim === 'slap_windup') { const k = 1 - e.windup / 1.6; drawFolder(ctx, bx, by - k * 10, -0.4 - k * 0.9, f); }
+      else if (s.swing > 0) { const k = 1 - s.swing / 0.45; drawFolder(ctx, bx + f * k * 40, by + k * 14, -1.3 + k * 2.6, f); }
+    },
     init(e) { e.noBlock = true; e.st.ph = 'edge'; e.st.t = e.def.restTime || 2; e.air = true; },
     update(e, dt) {
       const b = B(), s = e.st, top = b.gy - b.car.h;
+      if (s.kb) { s.kb.k += dt / 0.35; const k = Math.min(1, s.kb.k); s.kb.h.x = s.kb.from + (s.kb.to - s.kb.from) * (1 - (1 - k) * (1 - k)); s.kb.h.y = b.gy - Math.sin(k * Math.PI) * 38; if (k >= 1) { s.kb.h.y = b.gy; s.kb = null; } }
       if (s.ph === 'edge') {
         e.y += (b.gy - e.y) * Math.min(1, dt * 3);
         const edgeX = e.x < b.car.x ? PARK() : b.W - PARK(); approach(e, edgeX, dt, e.def.speed);
         s.t -= dt;
         const h = heroNear(e, 75);
-        if (h && !e.windup && (s.slapCd || 0) <= 0) { e.windup = 1.6; e.anim = 'slap_windup'; }
+        if (h && !e.windup && !s.swing && (s.slapCd || 0) <= 0) { e.windup = 1.6; e.face = h.x > e.x ? 1 : -1; s.target = h; }
         s.slapCd = (s.slapCd || 0) - dt;
-        if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { const t = heroNear(e, 85); if (t) { t.x = Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * 260)); FX.text(t.x, t.y - 70, 'SLAPPED!', '#fff'); } s.slapCd = 3; } s.cancelled = false; return; }
+        if (s.swing > 0) { // the folder swing: visible for a moment before and while the hero flies
+          s.swing -= dt; e.anim = 'slap'; return;
+        }
+        if (e.windup > 0) {
+          e.windup -= dt; e.anim = 'slap_windup';
+          if (e.windup <= 0) {
+            if (!s.cancelled) {
+              s.swing = 0.45; e.anim = 'slap'; const t = heroNear(e, 95) || s.target;
+              if (t && Math.abs(t.x - e.x) < 130) { s.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * 260)), k: 0 }; FX.text(t.x, t.y - 70, 'SMACK!', '#fff'); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); }
+              s.slapCd = 3;
+            }
+            s.cancelled = false;
+          }
+          return;
+        }
         if (s.t <= 0) { s.ph = 'fly'; }
       } else if (s.ph === 'fly') {
         e.y += ((b.gy - 150) - e.y) * Math.min(1, dt * 3);
@@ -86,23 +114,30 @@ window.Bosses = (function () {
     }
   };
   // ---- Boss Sean (Amazon offices): no damage himself; You're fired, dark hero, waste time, replace one with three, summons ----
+  function hold(e, a) { e.st.hold = 0.8; e.st.ha = a; e.anim = a; }
   X.bosssean = {
-    init(e) { e.st.t = 3; },
+    init(e) { e.st.t = 3; e.at = 2; },
     update(e, dt) {
       const b = B();
-      approach(e, b.W - PARK(), dt, e.def.speed); e.face = -1;
+      // Boss Sean is uninterruptible (no stun, flee or cancel) and keeps pressure on: he walks up to the DeLorean and hits it between his special moves
+      const near = approach(e, b.carEdge(e), dt, e.def.speed); e.face = e.x < b.car.x ? 1 : -1;
+      if (near) {
+        e.at -= dt;
+        if (e.at <= 0) { e.at = e.def.meleeRate; hold(e, 'attack'); b.dmgCar(e.def.meleeTier); FX.spark(b.carEdge(e), b.gy - 30, e.def.meleeTier); FX.text(e.x, e.y - e.h - 6, 'MEETING INVITE', '#f66'); }
+      }
+      if (e.st.hold > 0) { e.st.hold -= dt; e.anim = e.st.ha; }
       e.st.t -= dt;
       if (e.st.t > 0) return;
       e.st.t = e.def.every * (0.8 + R() * 0.4);
       const moves = ['fired', 'dark', 'waste', 'replace', 'summon', 'summon'];
       const m = moves[Math.floor(R() * moves.length)];
-      if (m === 'fired') { FX.say(e, D.text.fired, 1.6); e.anim = 'fired'; b.startSwap(true); }
-      else if (m === 'dark') { e.anim = 'summon_dark'; X.spawnDark(b, e); }
-      else if (m === 'waste') { e.anim = 'waste_time'; FX.text(b.car.x, b.gy - 70, 'REPAIRS FROZEN', '#9cf'); b.car.freeze = D.car.freezeDuration; }
+      if (m === 'fired') { FX.say(e, D.text.fired, 1.6); hold(e, 'fired'); b.startSwap(true); }
+      else if (m === 'dark') { hold(e, 'summon_dark'); X.spawnDark(b, e); }
+      else if (m === 'waste') { hold(e, 'waste_time'); FX.text(b.car.x, b.gy - 70, 'REPAIRS FROZEN', '#9cf'); b.car.freeze = D.car.freezeDuration; }
       else if (m === 'replace') {
         const c = b.alive().filter(o => o.def.group !== 'boss' && !o.isDark && !o.weaker && typeof o.def.hp === 'number');
         if (!c.length) return X.bosssean.summon(b, e);
-        const o = c[Math.floor(R() * c.length)]; e.anim = 'replace';
+        const o = c[Math.floor(R() * c.length)]; hold(e, 'replace');
         FX.puff(o.x, o.y);
         const hp = D.hpTiers[Math.max(1, o.def.hp - 1)];
         o.gone = true; b.enemies.splice(b.enemies.indexOf(o), 1);
@@ -110,7 +145,7 @@ window.Bosses = (function () {
       } else X.bosssean.summon(b, e);
     },
     summon(b, e) {
-      e.anim = 'summon';
+      hold(e, 'summon');
       if (R() < 0.12) { // rarely: any non-boss enemy from earlier worlds
         const ids = Object.keys(D.enemies).filter(k => ['swarm', 'squad', 'elite'].includes(D.enemies[k].group) && D.enemies[k].home !== 'amazon');
         const id = ids[Math.floor(R() * ids.length)]; b.spawnEnemy(id, R() < 0.5 ? -1 : 1, 0);
