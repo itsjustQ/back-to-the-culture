@@ -569,7 +569,8 @@ window.Battle = (function () {
   }
   function drawHero(ctx, h, alpha) {
     const giant = h.id === 'chompy' && h.d.powered;
-    const size = giant ? 100 : h.animal ? 40 : 64;
+    let size = giant ? 100 : h.animal ? 40 : 64;
+    if (h.id === 'hauler' && (h.anim === 'truck' || h.anim === 'spin')) size = 150; // truck mode is a real truck: bigger than the DeLorean
     let key, anim = h.anim, fx = null;
     if (h.animal) {
       const ap = 'animal_' + h.animal + '_', moving = Math.abs(h.vx) > 5 ? 'walk' : 'idle';
