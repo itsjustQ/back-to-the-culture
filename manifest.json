@@ -2185,44 +2185,44 @@
  },
  "art/enemies/enemy_tapedeck_move.png": {
   "description": "Tape Deck: boombox-shaped robot. move. Side view, facing right.",
-  "frameW": 64,
-  "frameH": 64,
+  "frameW": 128,
+  "frameH": 96,
   "frames": 4
  },
  "art/enemies/enemy_tapedeck_attack.png": {
   "description": "Tape Deck: boombox-shaped robot. attack. Side view, facing right.",
-  "frameW": 64,
-  "frameH": 64,
+  "frameW": 128,
+  "frameH": 96,
   "frames": 4
  },
  "art/enemies/enemy_tapedeck_hurt.png": {
   "description": "Tape Deck: boombox-shaped robot. hurt. Side view, facing right.",
-  "frameW": 64,
-  "frameH": 64,
+  "frameW": 128,
+  "frameH": 96,
   "frames": 2
  },
  "art/enemies/enemy_tapedeck_defeated.png": {
   "description": "Tape Deck: boombox-shaped robot. defeated. Side view, facing right.",
-  "frameW": 64,
-  "frameH": 64,
+  "frameW": 128,
+  "frameH": 96,
   "frames": 4
  },
  "art/enemies/enemy_tapedeck_arrive.png": {
   "description": "Tape Deck: boombox-shaped robot. arrive. Side view, facing right.",
-  "frameW": 64,
-  "frameH": 64,
+  "frameW": 128,
+  "frameH": 96,
   "frames": 4
  },
  "art/enemies/enemy_tapedeck_eject.png": {
   "description": "Tape Deck: boombox-shaped robot. eject. Side view, facing right.",
-  "frameW": 64,
-  "frameH": 64,
+  "frameW": 128,
+  "frameH": 96,
   "frames": 4
  },
  "art/enemies/enemy_tapedeck_intro.png": {
   "description": "Tape Deck: boombox-shaped robot. intro pose",
-  "frameW": 64,
-  "frameH": 64,
+  "frameW": 128,
+  "frameH": 96,
   "frames": 4
  },
  "art/enemies/enemy_cassette_move.png": {
