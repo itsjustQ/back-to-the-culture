@@ -25,7 +25,7 @@ window.Heroes = (function () {
   }
   H.melee = melee; H.shot = shot;
 
-  // ---- Haulbot Max: 3 blaster shots (light) then truck spin-out (medium) on everything in range, then back to start ----
+  // ---- Optimus Prime: 3 blaster shots (light) then truck spin-out (medium) on everything in range, then back to start ----
   H.hauler = {
     attack(B, h) {
       const d = h.def;
@@ -81,7 +81,7 @@ window.Heroes = (function () {
     }
   };
 
-  // ---- Sgt. Brick Stone: machine gun stream (superlight, single target); explosive arrow after sustained fire; kills helicopters that get close ----
+  // ---- Rambo: machine gun stream (superlight, single target); explosive arrow after sustained fire; kills helicopters that get close ----
   H.commando = {
     attack(B, h) { this.fire(B, h); },
     hold(B, h, dt) { if (h.busy <= 0) this.fire(B, h); },
@@ -111,7 +111,7 @@ window.Heroes = (function () {
     }
   };
 
-  // ---- Golden Dee: 4 medium hits then a heavy glowing kick; catches bullets ----
+  // ---- Bruce Leroy: 4 medium hits then a heavy glowing kick; catches bullets ----
   H.glowfist = {
     attack(B, h) {
       const d = h.def; autoFace(B, h, 120);
@@ -123,7 +123,7 @@ window.Heroes = (function () {
     update(B, h) { h.d.glow = true; }
   };
 
-  // ---- Chompy: light, light, wind-up medium -> Mega Snack: weight 4, 3 medium + 1 heavy (good vs monsters) ----
+  // ---- Pac-Man: light, light, wind-up medium -> power pellet: weight 4, 3 medium + 1 heavy (good vs monsters) ----
   H.chompy = {
     attack(B, h) {
       const d = h.def; autoFace(B, h, 120);
@@ -155,7 +155,7 @@ window.Heroes = (function () {
         }
       }
       if (h.d.powered) { h.d.powerT -= dt; if (h.d.powerT <= 0) this.shrink(B, h); }
-      // spooklings touching Chompy
+      // spooklings touching Pac-Man
       if (h.isEcho || h.ko) return;
       const bx = B.heroBox(h);
       for (const e of B.enemies) {
@@ -169,7 +169,7 @@ window.Heroes = (function () {
     shrink(B, h) { if (h.d.powered) { h.d.powered = 0; setAnim(h, 'shrink', 0.2); } h.d.pending = 0; }
   };
 
-  // ---- Volt Runner: ground light, light, medium; air combo: zip (medium), 3 light, shoulder tap (heavy) ----
+  // ---- Miles Morales: ground light, light, medium; air combo: zip (medium), 3 light, shoulder tap (heavy) ----
   H.voltrunner = {
     attack(B, h) {
       const d = h.def;
@@ -205,7 +205,7 @@ window.Heroes = (function () {
     onSwapOut(B, h) { h.d.air = null; h.d.hover = false; }
   };
 
-  // ---- Boomer Vox: six superlight sounds on everything in range, then a medium blast in a longer range ----
+  // ---- Michael Winslow: six superlight sounds on everything in range, then a medium blast in a longer range ----
   H.vox = {
     attack(B, h) {
       h.d.seq = { n: 0, t: 0 }; h.busy = 6 * h.def.burstTime + h.def.blastTime; h.d.lockMove = true;
@@ -230,7 +230,7 @@ window.Heroes = (function () {
     onSwapOut(B, h) { h.d.seq = null; h.d.lockMove = false; }
   };
 
-  // ---- Manager Mike: heartbeat ticks (faster when close) on every enemy; joke (light) on humans, 5 s cooldown ----
+  // ---- Michael Scott: heartbeat ticks (faster when close) on every enemy; joke (light) on humans, 5 s cooldown ----
   H.mike = {
     attack(B, h) {
       if (h.cd > 0) return;
@@ -384,7 +384,7 @@ window.Heroes = (function () {
     }
   };
 
-  // ---- animal forms (Wizard cat zap, Grimvald tiger/rabbit/mongoose) ----
+  // ---- animal forms (Wizard cat zap, Mordack tiger/rabbit/mongoose) ----
   H.animalAttack = function (B, h, pressed) {
     if (!pressed || h.busy > 0) return;
     const a = D.animals[h.animal];

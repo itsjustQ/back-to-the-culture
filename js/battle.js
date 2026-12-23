@@ -1,4 +1,4 @@
-// The brawl: Chrono Coupe in the middle, squad of three, waves from the sides.
+// The brawl: DeLorean in the middle, squad of three, waves from the sides.
 window.Battle = (function () {
   const D = window.DATA;
   const B = { active: false };
@@ -489,7 +489,7 @@ window.Battle = (function () {
     FX.drawBubbles(ctx, W);
     ctx.restore();
     drawHUD(ctx);
-    if (B.t < 2.5 && !B.result) { ctx.save(); ctx.globalAlpha = Math.min(1, 2.5 - B.t); ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 18px monospace'; ctx.textAlign = 'center'; ctx.fillText(B.bossWorld ? 'BEAT THE BOSS TO LEAVE' : 'PROTECT THE COUPE', W / 2, 120); ctx.font = 'bold 9px monospace'; ctx.fillStyle = '#fff'; ctx.fillText(B.bossWorld ? 'the Coupe repairs, but you only leave by winning' : 'it repairs 1% a second - at 100% you jump', W / 2, 136); ctx.restore(); }
+    if (B.t < 2.5 && !B.result) { ctx.save(); ctx.globalAlpha = Math.min(1, 2.5 - B.t); ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 18px monospace'; ctx.textAlign = 'center'; ctx.fillText(B.bossWorld ? 'BEAT THE BOSS TO LEAVE' : 'PROTECT THE COUPE', W / 2, 120); ctx.font = 'bold 9px monospace'; ctx.fillStyle = '#fff'; ctx.fillText(B.bossWorld ? 'the DeLorean repairs, but you only leave by winning' : 'it repairs 1% a second - at 100% you jump', W / 2, 136); ctx.restore(); }
     if (B.bossDown && !B.result) { ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 20px monospace'; ctx.textAlign = 'center'; ctx.fillText('BOSS DEFEATED!', W / 2, 120); }
     if (B.result === 'lose') { ctx.fillStyle = 'rgba(0,0,0,' + Math.min(0.6, B.endT * 0.4) + ')'; ctx.fillRect(0, 0, W, G.H); }
     if (B.result === 'win') { ctx.fillStyle = 'rgba(255,255,255,' + Math.min(0.9, B.endT * 0.6) + ')'; ctx.fillRect(0, 0, W, G.H); }
@@ -610,7 +610,7 @@ window.Battle = (function () {
     else if (h.pin > 0) { ctx.fillStyle = '#8f8'; ctx.fillText('pinned', h.x, h.y - size - 6); }
     if (B.cage > 0) { ctx.strokeStyle = '#f33'; ctx.lineWidth = 2; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(h.x + i * 8, h.y - size - 4); ctx.lineTo(h.x + i * 8, h.y); ctx.stroke(); } ctx.strokeRect(h.x - 18, h.y - size - 4, 36, size + 4); }
     if (h.id === 'djbooboo' && B.djLocked()) { FX.bubble(ctx, h.x, h.y - size - 14, D.text.flash, B.W); }
-    if (h.id === 'vox' && B.voxLocked) { ctx.fillStyle = '#f9f'; ctx.fillText('LOCKED (Zorbo)', h.x, h.y - size - 16); }
+    if (h.id === 'vox' && B.voxLocked) { ctx.fillStyle = '#f9f'; ctx.fillText('LOCKED (Dark Helmet)', h.x, h.y - size - 16); }
   }
   function drawProj(ctx, p) {
     if (p.kind === 'bomb') { // shadow where it will land, so it can be dodged or blocked

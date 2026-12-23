@@ -28,7 +28,7 @@ window.Bosses = (function () {
     ctx.fillStyle = '#fff'; ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center'; ctx.fillText(e.def.name.toUpperCase(), W / 2, y - 4);
   };
 
-  // ---- Warlord Kane (Harlem): punches the car; wind-up stun punch on Golden Dee up close ----
+  // ---- Sho’nuff (Harlem): punches the car; wind-up stun punch on Bruce Leroy up close ----
   X.shogun = {
     update(e, dt) {
       const b = B(), h = b.hero();
@@ -162,7 +162,7 @@ window.Bosses = (function () {
     Object.assign(h, { x: e.x, y: b.gy, face: bs ? Math.sign(bs.x - e.x) || 1 : 1, isEcho: true, dark: true, dmgMult: 0.5, cd: 0, echoT: 3, d: {} });
     b.echoes.push(h);
   };
-  // ---- The World Eater: hidden arena boss; a piece (health tier 3) every 15 s; destroying one takes a tenth ----
+  // ---- Unicron: hidden arena boss; a piece (health tier 3) every 15 s; destroying one takes a tenth ----
   X.worldeater = {
     init(e) { e.hidden = true; e.st.chunks = D.worldeater.chunks; e.st.pt = 3; e.st.hz = 12; },
     update(e, dt) {
@@ -183,7 +183,7 @@ window.Bosses = (function () {
     boss.hp = boss.maxHp * boss.st.chunks / D.worldeater.chunks;
     if (boss.st.chunks <= 0) { boss.hidden = false; b.killEnemy(boss); boss.hidden = true; }
   };
-  // ---- Wizard Mordrel (Valewick): cat zap, smoke teleports toward the car, 2 s potion wind-up (3 x medium) ----
+  // ---- Manannan (King’s Quest): cat zap, smoke teleports toward the car, 2 s potion wind-up (3 x medium) ----
   X.wizard = {
     init(e) { e.st.ph = 'zap'; e.st.t = 2; },
     update(e, dt) {
@@ -221,7 +221,7 @@ window.Bosses = (function () {
   };
   function faceTo(e, o) { e.face = o.x >= e.x ? 1 : -1; }
   function goHome(e, b) { FX.puff(e.x, e.y); e.x = R() < 0.5 ? PARK() : b.W - PARK(); FX.puff(e.x, e.y); e.st.ph = 'zap'; e.st.t = e.def.zapWait || 1.6; e.windup = 0; e.st.cancelled = false; }
-  // ---- Vexmoor the Hex King (Hexmoor): summons his crew, 3 s long-range bolt (medium) ----
+  // ---- Skeletor (Eternia): summons his crew, 3 s long-range bolt (medium) ----
   X.hexking = {
     init(e) { e.st.sum = 1; e.st.first = true; e.st.bolt = 6; },
     update(e, dt) {
@@ -241,7 +241,7 @@ window.Bosses = (function () {
     }
   };
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  // ---- Overseer 2099 (Neo City): cages the hero in the way (5 s) then medium on car; else heavy swing; always re-cages a free Volt Runner ----
+  // ---- Miguel O’Hara (Nueva York): cages the hero in the way (5 s) then medium on car; else heavy swing; always re-cages a free Miles Morales ----
   X.overseer = {
     init(e) { e.noBlock = true; e.st.ph = 'edge'; e.st.t = 2; },
     update(e, dt) {
@@ -271,7 +271,7 @@ window.Bosses = (function () {
       }
     }
   };
-  // ---- Splat Titan (Robot Factory): splits into flying pieces that cross the screen (light each on the car); heavy on a piece drops them all ----
+  // ---- Yellow Devil (Robot Factory): splits into flying pieces that cross the screen (light each on the car); heavy on a piece drops them all ----
   X.splat = {
     init(e) { e.st.ph = 'idle'; e.st.t = 3; e.st.side = e.x < B().car.x ? -1 : 1; },
     update(e, dt) {
@@ -286,7 +286,7 @@ window.Bosses = (function () {
         if (s.n < 8 && s.st <= 0) {
           s.st = 0.35; s.n++;
           const heights = [20, 45, 70, 30, 90, 55, 25, 110];
-          const p = { id: 'splatpiece', def: { name: 'Splat piece', beh: 'splatpiece', group: 'spawned', color: '#f80' }, parent: e, x: homeX, y: b.gy - heights[s.n - 1], w: 26, h: 26, hp: 1, maxHp: 1, weight: 4, kinds: ['robot'], face: -s.side, t: 0, at: 0, stun: 0, flee: 0, windup: 0, dead: false, st: { hitCar: false }, hitFlash: 0, air: true, noBlock: true, vx: -s.side * 230 };
+          const p = { id: 'splatpiece', def: { name: 'Yellow Devil piece', beh: 'splatpiece', group: 'spawned', color: '#f80' }, parent: e, x: homeX, y: b.gy - heights[s.n - 1], w: 26, h: 26, hp: 1, maxHp: 1, weight: 4, kinds: ['robot'], face: -s.side, t: 0, at: 0, stun: 0, flee: 0, windup: 0, dead: false, st: { hitCar: false }, hitFlash: 0, air: true, noBlock: true, vx: -s.side * 230 };
           b.enemies.push(p); s.pieces.push(p);
         }
         if (s.n >= 8 && s.pieces.every(p => p.dead || p.gone)) { s.side *= -1; e.x = s.side < 0 ? PARK() : b.W - PARK(); s.ph = 'idle'; s.t = 3.5; e.hidden = false; e.anim = 'reform'; }
@@ -320,7 +320,7 @@ window.Bosses = (function () {
       return true;
     }
   };
-  // ---- Grimvald (mini boss): wizard zap turns your three heroes into tiger/rabbit/mongoose for 5 s; forms by health ----
+  // ---- Mordack (mini boss): wizard zap turns your three heroes into tiger/rabbit/mongoose for 5 s; forms by health ----
   const formWeight = { wizard: 2, winged: 3, cobra: 1, dragon: 4 };
   const formAtk = { winged: 'medium', cobra: 'light', dragon: 'heavy' };
   X.sorcerer = {

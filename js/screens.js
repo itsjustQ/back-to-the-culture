@@ -106,7 +106,7 @@ window.Screens = (function () {
       const wd = D.worlds[P.world], fixed = S.fixedSquad(P);
       if (!fixed && P.unlocked.includes('dad') && !S.squad.sel.includes('dad')) { S.squad.sel.unshift('dad'); if (S.squad.sel.length > 3) S.squad.sel.length = 3; }
       txt(ctx, 'Pick your squad of three', G.W / 2, 22, 15, '#ffd23f');
-      txt(ctx, 'Next: ' + (P.carBroken !== false ? 'the Coupe is wrecked (10%)' : '') + '  |  Collected ' + P.total + ' (cart ' + P.carts + ', VHS ' + P.vhs + ')  |  ' + D.modes[P.mode].name, G.W / 2, 38, 8, '#aaa');
+      txt(ctx, 'Next: ' + (P.carBroken !== false ? 'the DeLorean is wrecked (10%)' : '') + '  |  Collected ' + P.total + ' (cart ' + P.carts + ', VHS ' + P.vhs + ')  |  ' + D.modes[P.mode].name, G.W / 2, 38, 8, '#aaa');
       const ids = D.heroOrder, cols = 6, cw = Math.min(96, (G.W - 40) / cols), ch = 70;
       ids.forEach((id, i) => {
         const x = 20 + (i % cols) * cw + (G.W - 40 - cols * cw) / 2, y = 50 + Math.floor(i / cols) * (ch + 6);
@@ -205,12 +205,12 @@ window.Screens = (function () {
     P.rounds++; persist();
     Runner.start(P); go('runner');
   };
-  // ---------- lost: the Coupe exploded -> back to the last save ----------
+  // ---------- lost: the DeLorean exploded -> back to the last save ----------
   S.lost = {
     frame(ctx, dt) {
       t += dt; Input.mode = 'menu';
       ctx.fillStyle = '#200'; ctx.fillRect(0, 0, G.W, G.H);
-      txt(ctx, 'The Chrono Coupe exploded!', G.W / 2, 100, 18, '#f66');
+      txt(ctx, 'The DeLorean exploded!', G.W / 2, 100, 18, '#f66');
       const P = G.P, has = P.lastSlot != null && Save.slotInfo(P.lastSlot);
       txt(ctx, has ? 'Going back to your last save (slot ' + (P.lastSlot + 1) + ').' : 'No save yet - starting over with the first three heroes.', G.W / 2, 130, 10, '#fff');
       if (t > 0.8 && btn(ctx, G.W / 2 - 80, 170, 160, 32, 'OK')) {
@@ -254,7 +254,7 @@ window.Screens = (function () {
       }
     }
   };
-  function crashName(o) { return o.type === 'debris' ? D.debris[o.id].name : o.type === 'sentry' ? 'the chrome sentry' : o.type === 'parked' ? 'the parked Coupe' : o.type; }
+  function crashName(o) { return o.type === 'debris' ? D.debris[o.id].name : o.type === 'sentry' ? 'the Terminator' : o.type === 'parked' ? 'the parked DeLorean' : o.type; }
   // ---------- unlock reveal: silhouette, then the name drops in one word at a time ----------
   S.reveal = {
     enter(a) { S.reveal.a = a; S.reveal.ct = 0; },

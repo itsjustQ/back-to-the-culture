@@ -137,7 +137,7 @@ window.Runner = (function () {
       else { const dd = D.debris[o.id]; key = 'debris_' + dd.world + '_' + o.id; col = D.worlds[dd.world].ground; label = dd.name; h = 60 * s; w = 64 * s; }
       Assets.draw(ctx, key, p.x, p.y, h, R.t, { color: col, label: s > 0.4 ? label : '', w: w || h * 0.9 });
     }
-    // the Coupe
+    // the DeLorean
     const cp = proj(0, R.laneF);
     const key = R.crashed ? 'car_wrecked' : 'car_drive';
     if (Assets.has(key)) Assets.draw(ctx, key, cp.x, cp.y + 6, 60, R.t, {});
