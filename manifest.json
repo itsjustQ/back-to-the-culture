@@ -2443,32 +2443,32 @@
  },
  "art/enemies/enemy_fangor_move.png": {
   "description": "Fangor: teal saber-tooth cat. move. Side view, facing right.",
-  "frameW": 64,
-  "frameH": 64,
+  "frameW": 128,
+  "frameH": 96,
   "frames": 4
  },
  "art/enemies/enemy_fangor_attack.png": {
   "description": "Fangor: teal saber-tooth cat. attack. Side view, facing right.",
-  "frameW": 64,
-  "frameH": 64,
+  "frameW": 128,
+  "frameH": 96,
   "frames": 4
  },
  "art/enemies/enemy_fangor_hurt.png": {
   "description": "Fangor: teal saber-tooth cat. hurt. Side view, facing right.",
-  "frameW": 64,
-  "frameH": 64,
+  "frameW": 128,
+  "frameH": 96,
   "frames": 2
  },
  "art/enemies/enemy_fangor_defeated.png": {
   "description": "Fangor: teal saber-tooth cat. defeated. Side view, facing right.",
-  "frameW": 64,
-  "frameH": 64,
+  "frameW": 128,
+  "frameH": 96,
   "frames": 4
  },
  "art/enemies/enemy_fangor_arrive.png": {
   "description": "Fangor: teal saber-tooth cat. arrive. Side view, facing right.",
-  "frameW": 64,
-  "frameH": 64,
+  "frameW": 128,
+  "frameH": 96,
   "frames": 4
  },
  "art/enemies/enemy_ogrok_move.png": {
