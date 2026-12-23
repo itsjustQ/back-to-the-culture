@@ -1,774 +1,774 @@
 {
  "art/heroes/hero_hauler_idle.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. idle. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. idle. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_hauler_walk.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. walk. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. walk. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_hauler_jump_up.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. jump up. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. jump up. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_hauler_jump_down.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. jump down. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. jump down. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_hauler_swapout.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. swap-out (0.5 s). Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. swap-out (0.5 s). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_hauler_ko.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. knocked out. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. knocked out. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_hauler_recover.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. recovery pose on swap-in. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. recovery pose on swap-in. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_hauler_pinned.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. pinned by goo. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. pinned by goo. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_hauler_shot1.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. blaster shot pose 1. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. blaster shot pose 1. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_hauler_shot2.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. blaster shot pose 2. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. blaster shot pose 2. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_hauler_shot3.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. blaster shot pose 3. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. blaster shot pose 3. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_hauler_transform.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. transform into green semi-truck cab. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. transform into green semi-truck cab. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_hauler_truck.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. truck form driving. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. truck form driving. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_hauler_spin.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. truck spin-out hit. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. truck spin-out hit. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_hauler_transform_back.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. transform back to robot. Side view, facing right.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. transform back to robot. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_hauler_portrait.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. Square portrait for squad bar and hero select.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. Square portrait for squad bar and hero select.",
   "frameW": 48,
   "frameH": 48,
   "frames": 1
  },
  "art/heroes/hero_hauler_silhouette.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. Solid black silhouette for unlock reveal.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. Solid black silhouette for unlock reveal.",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/heroes/hero_hauler_dark.png": {
-  "description": "Haulbot Max: big boxy robot, forest-green and orange plating, yellow visor, a smokestack on each shoulder. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "description": "Optimus Prime: tall truck-robot with red and blue plating, silver faceplate, blue helmet with antennae, chest windows, arm blaster. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_ace_idle.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. idle. Side view, facing right.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. idle. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_ace_walk.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. walk. Side view, facing right.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. walk. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_ace_jump_up.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. jump up. Side view, facing right.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. jump up. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_ace_jump_down.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. jump down. Side view, facing right.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. jump down. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_ace_swapout.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. swap-out (0.5 s). Side view, facing right.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. swap-out (0.5 s). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_ace_ko.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. knocked out. Side view, facing right.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. knocked out. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_ace_recover.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. recovery pose on swap-in. Side view, facing right.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. recovery pose on swap-in. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_ace_pinned.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. pinned by goo. Side view, facing right.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. pinned by goo. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_ace_callin.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. call-in pose (radio to jet). Side view, facing right.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. call-in pose (radio to jet). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_ace_ready.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. cooldown ready glow. Side view, facing right.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. cooldown ready glow. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_ace_portrait.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. Square portrait for squad bar and hero select.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. Square portrait for squad bar and hero select.",
   "frameW": 48,
   "frameH": 48,
   "frames": 1
  },
  "art/heroes/hero_ace_silhouette.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. Solid black silhouette for unlock reveal.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. Solid black silhouette for unlock reveal.",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/heroes/hero_ace_dark.png": {
-  "description": "Ace Calloway: jet pilot, orange flight suit, white scarf, mirrored aviator visor up on a silver helmet. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "description": "Maverick: naval fighter pilot, olive-green flight suit, white helmet with dark visor, aviator sunglasses, leather jacket patches. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_commando_idle.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. idle. Side view, facing right.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. idle. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_commando_walk.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. walk. Side view, facing right.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. walk. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_commando_jump_up.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. jump up. Side view, facing right.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. jump up. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_commando_jump_down.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. jump down. Side view, facing right.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. jump down. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_commando_swapout.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. swap-out (0.5 s). Side view, facing right.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. swap-out (0.5 s). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_commando_ko.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. knocked out. Side view, facing right.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. knocked out. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_commando_recover.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. recovery pose on swap-in. Side view, facing right.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. recovery pose on swap-in. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_commando_pinned.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. pinned by goo. Side view, facing right.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. pinned by goo. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_commando_gun.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. belt-fed machine gun burst. Side view, facing right.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. belt-fed machine gun burst. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_commando_bow.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. bow draw and explosive arrow release. Side view, facing right.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. bow draw and explosive arrow release. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_commando_helikill.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. instant helicopter kill leap/grab. Side view, facing right.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. instant helicopter kill leap/grab. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_commando_portrait.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. Square portrait for squad bar and hero select.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. Square portrait for squad bar and hero select.",
   "frameW": 48,
   "frameH": 48,
   "frames": 1
  },
  "art/heroes/hero_commando_silhouette.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. Solid black silhouette for unlock reveal.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. Solid black silhouette for unlock reveal.",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/heroes/hero_commando_dark.png": {
-  "description": "Sgt. Brick Stone: burly commando, tan sleeveless vest, camo boonie hat, buzz cut, stubble, belt-fed machine gun, compound bow. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "description": "Rambo: muscular commando, long dark hair with a red headband, bare chest with bandolier, camo pants, belt-fed machine gun, compound bow. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_glowfist_idle.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. idle. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. idle. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_glowfist_walk.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. walk. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. walk. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_glowfist_jump_up.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. jump up. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. jump up. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_glowfist_jump_down.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. jump down. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. jump down. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_glowfist_swapout.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. swap-out (0.5 s). Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. swap-out (0.5 s). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_glowfist_ko.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. knocked out. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. knocked out. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_glowfist_recover.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. recovery pose on swap-in. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. recovery pose on swap-in. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_glowfist_pinned.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. pinned by goo. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. pinned by goo. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_glowfist_hit1.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. melee hit 1. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. melee hit 1. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_glowfist_hit2.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. melee hit 2. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. melee hit 2. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_glowfist_hit3.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. melee hit 3. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. melee hit 3. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_glowfist_hit4.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. melee hit 4. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. melee hit 4. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_glowfist_kick.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. glowing kick. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. glowing kick. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_glowfist_catch.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. catches bullet in teeth. Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. catches bullet in teeth. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_glowfist_stun.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. stunned pose (3 s). Side view, facing right.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. stunned pose (3 s). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_glowfist_portrait.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. Square portrait for squad bar and hero select.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. Square portrait for squad bar and hero select.",
   "frameW": 48,
   "frameH": 48,
   "frames": 1
  },
  "art/heroes/hero_glowfist_silhouette.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. Solid black silhouette for unlock reveal.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. Solid black silhouette for unlock reveal.",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/heroes/hero_glowfist_dark.png": {
-  "description": "Golden Dee: young martial artist, white gi, red sash, high-top fade, constant gold aura. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "description": "Bruce Leroy: young martial artist, black kung fu outfit, straw coolie hat, red sash, constant gold glow. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_chompy_idle.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. idle. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. idle. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_chompy_walk.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. walk. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. walk. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_chompy_jump_up.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. jump up. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. jump up. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_chompy_jump_down.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. jump down. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. jump down. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_chompy_swapout.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. swap-out (0.5 s). Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. swap-out (0.5 s). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_chompy_ko.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. knocked out. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. knocked out. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_chompy_recover.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. recovery pose on swap-in. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. recovery pose on swap-in. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_chompy_pinned.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. pinned by goo. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. pinned by goo. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_chompy_hit1.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. light hit 1. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. light hit 1. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_chompy_hit2.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. light hit 2. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. light hit 2. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_chompy_windup.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. wind-up medium hit. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. wind-up medium hit. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_chompy_grow.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. eats Mega Snack and grows. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. eats Mega Snack and grows. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_chompy_giant_idle.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. giant idle. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. giant idle. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_chompy_giant_walk.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. giant walk. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. giant walk. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_chompy_giant_hit.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. giant medium hit. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. giant medium hit. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_chompy_giant_heavy.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. giant heavy hit. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. giant heavy hit. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_chompy_shrink.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. shrink back to normal. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. shrink back to normal. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_chompy_death.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. death animation when a spookling touches him. Side view, facing right.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. death animation when a spookling touches him. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 8
  },
  "art/heroes/hero_chompy_portrait.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. Square portrait for squad bar and hero select.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. Square portrait for squad bar and hero select.",
   "frameW": 48,
   "frameH": 48,
   "frames": 1
  },
  "art/heroes/hero_chompy_silhouette.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. Solid black silhouette for unlock reveal.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. Solid black silhouette for unlock reveal.",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/heroes/hero_chompy_dark.png": {
-  "description": "Chompy: round purple blob, stubby legs, huge toothy grin, tiny arms. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "description": "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_voltrunner_idle.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. idle. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. idle. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_walk.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. walk. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. walk. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_voltrunner_jump_up.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. jump up. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. jump up. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_voltrunner_jump_down.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. jump down. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. jump down. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_voltrunner_swapout.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. swap-out (0.5 s). Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. swap-out (0.5 s). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_voltrunner_ko.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. knocked out. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. knocked out. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_recover.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. recovery pose on swap-in. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. recovery pose on swap-in. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_pinned.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. pinned by goo. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. pinned by goo. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_voltrunner_punch1.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. ground punch 1. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. ground punch 1. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_punch2.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. ground punch 2. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. ground punch 2. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_kick.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. ground kick. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. ground kick. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_zip.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. energy grapple zip to enemy. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. energy grapple zip to enemy. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_air_hit.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. air medium hit. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. air medium hit. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_air_punch.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. air punch. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. air punch. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_tap.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. shoulder-tap electric shock. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. shoulder-tap electric shock. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_voltrunner_caged.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. caged in energy cage. Side view, facing right.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. caged in energy cage. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_voltrunner_portrait.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. Square portrait for squad bar and hero select.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. Square portrait for squad bar and hero select.",
   "frameW": 48,
   "frameH": 48,
   "frames": 1
  },
  "art/heroes/hero_voltrunner_silhouette.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. Solid black silhouette for unlock reveal.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. Solid black silhouette for unlock reveal.",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/heroes/hero_voltrunner_dark.png": {
-  "description": "Volt Runner: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "description": "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_vox_idle.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. idle. Side view, facing right.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. idle. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_vox_walk.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. walk. Side view, facing right.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. walk. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_vox_jump_up.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. jump up. Side view, facing right.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. jump up. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_vox_jump_down.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. jump down. Side view, facing right.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. jump down. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_vox_swapout.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. swap-out (0.5 s). Side view, facing right.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. swap-out (0.5 s). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_vox_ko.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. knocked out. Side view, facing right.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. knocked out. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_vox_recover.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. recovery pose on swap-in. Side view, facing right.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. recovery pose on swap-in. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_vox_pinned.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. pinned by goo. Side view, facing right.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. pinned by goo. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_vox_burst.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. quick sound burst into microphone. Side view, facing right.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. quick sound burst into microphone. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_vox_blast.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. long-range sound blast. Side view, facing right.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. long-range sound blast. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_vox_locked.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. locked-out pose (choked by Zorbo). Side view, facing right.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. locked-out pose (choked by Zorbo). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_vox_portrait.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. Square portrait for squad bar and hero select.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. Square portrait for squad bar and hero select.",
   "frameW": 48,
   "frameH": 48,
   "frames": 1
  },
  "art/heroes/hero_vox_silhouette.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. Solid black silhouette for unlock reveal.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. Solid black silhouette for unlock reveal.",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/heroes/hero_vox_dark.png": {
-  "description": "Boomer Vox: Black stand-up comedian and sound-effects master in his 40s, short neat fade with a clean lineup, trimmed beard, charcoal blazer over a black crew-neck tee, dark jeans, clean white sneakers, holding a microphone; confident natural expression, normal proportions. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "description": "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_mike_idle.png": {
-  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. idle. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. idle. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_mike_walk.png": {
-  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. walk. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. walk. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_mike_jump_up.png": {
-  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. jump up. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. jump up. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_mike_jump_down.png": {
-  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. jump down. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. jump down. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_mike_swapout.png": {
-  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. swap-out (0.5 s). Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. swap-out (0.5 s). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_mike_ko.png": {
-  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. knocked out. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. knocked out. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_mike_recover.png": {
-  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. recovery pose on swap-in. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. recovery pose on swap-in. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_mike_pinned.png": {
-  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. pinned by goo. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. pinned by goo. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_mike_joke.png": {
-  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. joke pose (speech bubble). Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. joke pose (speech bubble). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_mike_portrait.png": {
-  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. Square portrait for squad bar and hero select.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. Square portrait for squad bar and hero select.",
   "frameW": 48,
   "frameH": 48,
   "frames": 1
  },
  "art/heroes/hero_mike_silhouette.png": {
-  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. Solid black silhouette for unlock reveal.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. Solid black silhouette for unlock reveal.",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/heroes/hero_mike_dark.png": {
-  "description": "Manager Mike: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
@@ -3588,7 +3588,7 @@
   "frames": 1
  },
  "art/debris/debris_carrier_helmet.png": {
-  "description": "Runner obstacle: Pilot helmet (front view)",
+  "description": "Runner obstacle: Maverick’s helmet (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
@@ -3606,7 +3606,7 @@
   "frames": 1
  },
  "art/debris/debris_forest_boonie.png": {
-  "description": "Runner obstacle: Boonie hat (front view)",
+  "description": "Runner obstacle: Red headband (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
@@ -3624,13 +3624,13 @@
   "frames": 1
  },
  "art/debris/debris_neocity_portal.png": {
-  "description": "Runner obstacle: Hex portal (front view)",
+  "description": "Runner obstacle: Hexagonal portal (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/debris/debris_neocity_goo.png": {
-  "description": "Runner obstacle: Goo splat (front view)",
+  "description": "Runner obstacle: Spider web (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
@@ -3660,7 +3660,7 @@
   "frames": 1
  },
  "art/debris/debris_jersey_devilstatue.png": {
-  "description": "Runner obstacle: Winged devil statue (front view)",
+  "description": "Runner obstacle: Jersey Devil (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
@@ -3672,7 +3672,7 @@
   "frames": 1
  },
  "art/debris/debris_jls_ferry.png": {
-  "description": "Runner obstacle: Ferry boat (front view)",
+  "description": "Runner obstacle: Clipper ferry (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
@@ -3684,13 +3684,13 @@
   "frames": 1
  },
  "art/debris/debris_gearhold_robotarm.png": {
-  "description": "Runner obstacle: Giant robot arm (front view)",
+  "description": "Runner obstacle: Devastator piece (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/debris/debris_gearhold_energycube.png": {
-  "description": "Runner obstacle: Energy cube (front view)",
+  "description": "Runner obstacle: Energon cube (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
@@ -3702,49 +3702,49 @@
   "frames": 1
  },
  "art/debris/debris_worldeater_jaw.png": {
-  "description": "Runner obstacle: Giant metal jaw (front view)",
+  "description": "Runner obstacle: Unicron’s mouth (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/debris/debris_hexmoor_sword.png": {
-  "description": "Runner obstacle: Glowing broadsword (front view)",
+  "description": "Runner obstacle: Power Sword (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/debris/debris_hexmoor_castle.png": {
-  "description": "Runner obstacle: Horned castle (front view)",
+  "description": "Runner obstacle: Castle Grayskull (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/debris/debris_valewick_oldpc.png": {
-  "description": "Runner obstacle: Old beige PC (front view)",
+  "description": "Runner obstacle: Old PC (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/debris/debris_valewick_cookie.png": {
-  "description": "Runner obstacle: Glowing cookie (front view)",
+  "description": "Runner obstacle: Cat cookie (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/debris/debris_factory_console.png": {
-  "description": "Runner obstacle: Retro console (front view)",
+  "description": "Runner obstacle: NES (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/debris/debris_factory_armblaster.png": {
-  "description": "Runner obstacle: Arm blaster (front view)",
+  "description": "Runner obstacle: Mega Man’s arm cannon (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/debris/debris_maze_cab_maze.png": {
-  "description": "Runner obstacle: Maze cabinet (front view)",
+  "description": "Runner obstacle: Pac-Man cabinet (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
@@ -3756,7 +3756,7 @@
   "frames": 1
  },
  "art/debris/debris_girders_cab_girders.png": {
-  "description": "Runner obstacle: Girder cabinet (front view)",
+  "description": "Runner obstacle: Donkey Kong cabinet (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
@@ -3768,13 +3768,13 @@
   "frames": 1
  },
  "art/debris/debris_starfield_cab_starfield.png": {
-  "description": "Runner obstacle: Starfield cabinet (front view)",
+  "description": "Runner obstacle: Galaga cabinet (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/debris/debris_starfield_ship.png": {
-  "description": "Runner obstacle: Fighter ship (front view)",
+  "description": "Runner obstacle: Galaga fighter ship (front view)",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
@@ -3798,19 +3798,19 @@
   "frames": 1
  },
  "art/titlecards/titlecard_carrier.png": {
-  "description": "Title card: \"Aircraft carrier, Pacific, 1986\" (place and year only)",
+  "description": "Title card: \"USS Enterprise, 1986\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/backgrounds/bg_forest.png": {
-  "description": "Background: Pine forest. Side-on, ground band at bottom 15%.",
+  "description": "Background: Hope forest. Side-on, ground band at bottom 15%.",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/titlecards/titlecard_forest.png": {
-  "description": "Title card: \"Cascade forest, Washington, 1982\" (place and year only)",
+  "description": "Title card: \"Hope, Washington, 1982\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
@@ -3828,19 +3828,19 @@
   "frames": 1
  },
  "art/backgrounds/bg_neocity.png": {
-  "description": "Background: Neo City 2099. Side-on, ground band at bottom 15%.",
+  "description": "Background: Nueva York 2099. Side-on, ground band at bottom 15%.",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/titlecards/titlecard_neocity.png": {
-  "description": "Title card: \"Neo City, 2099\" (place and year only)",
+  "description": "Title card: \"Nueva York, 2099\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/backgrounds/bg_office.png": {
-  "description": "Background: Drab office. Side-on, ground band at bottom 15%.",
+  "description": "Background: Scranton office. Side-on, ground band at bottom 15%.",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
@@ -3900,97 +3900,97 @@
   "frames": 1
  },
  "art/backgrounds/bg_gearhold.png": {
-  "description": "Background: Planet Gearhold. Side-on, ground band at bottom 15%.",
+  "description": "Background: Cybertron. Side-on, ground band at bottom 15%.",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/titlecards/titlecard_gearhold.png": {
-  "description": "Title card: \"Gearhold, 2005\" (place and year only)",
+  "description": "Title card: \"Cybertron, 2005\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/backgrounds/bg_worldeater.png": {
-  "description": "Background: Inside the World Eater. Side-on, ground band at bottom 15%.",
+  "description": "Background: Unicron. Side-on, ground band at bottom 15%.",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/titlecards/titlecard_worldeater.png": {
-  "description": "Title card: \"The World Eater, 2005\" (place and year only)",
+  "description": "Title card: \"Unicron, 2005\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/backgrounds/bg_hexmoor.png": {
-  "description": "Background: Hexmoor realm. Side-on, ground band at bottom 15%.",
+  "description": "Background: Eternia. Side-on, ground band at bottom 15%.",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/titlecards/titlecard_hexmoor.png": {
-  "description": "Title card: \"Hexmoor, 1983\" (place and year only)",
+  "description": "Title card: \"Eternia, 1983\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/backgrounds/bg_valewick.png": {
-  "description": "Background: Kingdom of Valewick. Side-on, ground band at bottom 15%.",
+  "description": "Background: King’s Quest. Side-on, ground band at bottom 15%.",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/titlecards/titlecard_valewick.png": {
-  "description": "Title card: \"Valewick, 1990\" (place and year only)",
+  "description": "Title card: \"Daventry, 1990\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/backgrounds/bg_factory.png": {
-  "description": "Background: Robot factory. Side-on, ground band at bottom 15%.",
+  "description": "Background: Mega Man stage. Side-on, ground band at bottom 15%.",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/titlecards/titlecard_factory.png": {
-  "description": "Title card: \"Robot Factory, 1988\" (place and year only)",
+  "description": "Title card: \"Mega Man, 1988\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/backgrounds/bg_maze.png": {
-  "description": "Background: Maze arcade. Side-on, ground band at bottom 15%.",
+  "description": "Background: Pac-Man maze. Side-on, ground band at bottom 15%.",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/titlecards/titlecard_maze.png": {
-  "description": "Title card: \"Maze Arcade, 1980\" (place and year only)",
+  "description": "Title card: \"Pac-Man, 1980\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/backgrounds/bg_girders.png": {
-  "description": "Background: Girder yard arcade. Side-on, ground band at bottom 15%.",
+  "description": "Background: Donkey Kong girders. Side-on, ground band at bottom 15%.",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/titlecards/titlecard_girders.png": {
-  "description": "Title card: \"Girder Yard, 1981\" (place and year only)",
+  "description": "Title card: \"Donkey Kong, 1981\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/backgrounds/bg_starfield.png": {
-  "description": "Background: Starfield arcade. Side-on, ground band at bottom 15%.",
+  "description": "Background: Galaga starfield. Side-on, ground band at bottom 15%.",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/titlecards/titlecard_starfield.png": {
-  "description": "Title card: \"Starfield, 1981\" (place and year only)",
+  "description": "Title card: \"Galaga, 1981\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
