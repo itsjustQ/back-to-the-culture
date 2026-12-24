@@ -251,6 +251,7 @@ window.DATA = {
   },
   // chances (0 to 1) for lines that don't happen every time; claudeEvery = seconds between his glitch lines at most
   shogunGoons: 4,
+  brotherSeanAir: { first: 10, every: 20, tier: 'medium', pushScreens: 0.5, pushTime: 0.5, stun: 0.5 }, // Brother Sean's called-in jet strike
   quoteChance: { dwightEntry: 0.2, spiderEntry: 0.2, shogunKick: 0.2, miguelCage: 0.35, claudeGlitch: 0.3, claudeEvery: 3, starscreamEntry: 0.2, darkHelmetEvery: 8, skeletorEvery: 6 },
   text: {
     title: 'Back to the Culture',

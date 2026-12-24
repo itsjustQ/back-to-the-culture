@@ -84,6 +84,17 @@ window.Heroes = (function () {
     }
   };
   H.updateFlybys = function (B, dt) {
+    const A = D.brotherSeanAir;
+    for (let i = (B.enemyFlybys || []).length - 1; i >= 0; i--) { // Brother Sean's jet: medium on the DeLorean, shoves the active hero half a screen away
+      const f = B.enemyFlybys[i]; f.t += dt;
+      if (!f.done && f.t > 0.55) {
+        f.done = true; B.dmgCar(A.tier); FX.boom(B.car.x, B.gy - 30, 40); B.jolt();
+        const h = B.hero();
+        if (h && !h.ko) { f.push = { h, from: h.x, to: Math.max(20, Math.min(B.W - 20, h.x + f.dir * A.pushScreens * B.W)), k: 0 }; h.stun = Math.max(h.stun, A.stun); FX.text(h.x, h.y - 70, 'BLASTED!', '#fff'); if (f.src) (f.src.hurtIds = f.src.hurtIds || {})[h.id] = true; }
+      }
+      if (f.push) { const p = f.push; p.k += dt / A.pushTime; const k = Math.min(1, p.k); p.h.x = p.from + (p.to - p.from) * (1 - (1 - k) * (1 - k)); p.h.y = B.gy - Math.sin(k * Math.PI) * 38; if (k >= 1) { p.h.y = B.gy; f.push = null; } }
+      if (f.t > 1.2 && !f.push) B.enemyFlybys.splice(i, 1);
+    }
     if (!B.flybys) return;
     for (let i = B.flybys.length - 1; i >= 0; i--) {
       const f = B.flybys[i]; f.t += dt;
@@ -389,6 +400,11 @@ window.Heroes = (function () {
       if (Assets.has('fx_flyby_jet')) Assets.draw(ctx, 'fx_flyby_jet', x, 90, 40, f.t, { flip: f.dir < 0 });
       else { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x + f.dir * 30, 70); ctx.lineTo(x - f.dir * 30, 60); ctx.lineTo(x - f.dir * 30, 80); ctx.fill(); ctx.fillStyle = '#f80'; ctx.fillRect(x - f.dir * 40 - 6, 68, 12, 4); }
       if (f.t > 0.5 && f.t < 0.7) { ctx.fillStyle = 'rgba(255,255,255,' + (0.7 - (f.t - 0.5) * 3) + ')'; ctx.fillRect(0, 0, B.W, G.H); }
+    }
+    if (B.enemyFlybys) for (const f of B.enemyFlybys) { // Brother Sean's Air Force jet
+      const k = Math.min(1, f.t / 1.2), x = f.dir > 0 ? -80 + k * (B.W + 160) : B.W + 80 - k * (B.W + 160);
+      if (Assets.has('fx_flyby_jet')) Assets.draw(ctx, 'fx_flyby_jet', x, 90, 40, f.t, { flip: f.dir < 0 });
+      else { ctx.fillStyle = '#ccd'; ctx.beginPath(); ctx.moveTo(x + f.dir * 30, 70); ctx.lineTo(x - f.dir * 30, 60); ctx.lineTo(x - f.dir * 30, 80); ctx.fill(); }
     }
     if (B.banner) {
       B.banner.t += 1 / 60;

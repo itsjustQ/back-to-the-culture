@@ -46,6 +46,15 @@ window.Bosses = (function () {
   X.brothersean = {
     update(e, dt) {
       const b = B();
+      // Air Force jet strike: every 20 s, once the hero is on his side of the car (right of it)
+      e.st.air = (e.st.air == null ? D.brotherSeanAir.first : e.st.air) - dt;
+      if (e.st.air <= 0 && !e.windup) {
+        const h = b.hero();
+        if (!h.ko && b.swapT <= 0 && h.x > b.car.x) {
+          e.st.air = D.brotherSeanAir.every; e.anim = 'command'; b.enemyFlybys.push({ t: 0, dir: e.x > b.W / 2 ? -1 : 1, src: e, done: false });
+          FX.text(e.x, e.y - e.h - 10, 'AIR STRIKE!', '#f44'); FX.blip(300, 0.4, 0.04);
+        }
+      }
       if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 55); if (t) { (e.hurtIds = e.hurtIds || {})[t.id] = true; t.stun = 1; FX.text(t.x, t.y - 70, 'SLAM!', '#f80'); } else FX.text(e.x, e.y - 80, 'missed', '#aaa'); } e.st.cancelled = false; return; }
       approach(e, b.W - PARK(), dt, e.def.speed); e.face = -1;
       e.st.sp = (e.st.sp || 1.5) - dt;

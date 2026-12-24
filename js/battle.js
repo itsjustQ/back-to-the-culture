@@ -14,7 +14,7 @@ window.Battle = (function () {
     B.mode = D.modes[P.mode] || D.modes.easy;
     B.W = W; B.gy = gy; B.t = 0; B.titleBanner = null; B.result = null; B.endT = 0; B.paused = false;
     B.car = { x: W / 2, w: D.car.width, h: D.car.height, cond: D.car.start, slows: [], freeze: 0, flash: 0, dmgFlash: 0 };
-    B.enemies = []; B.gunners = []; B.projs = []; B.agents = []; B.echoes = []; B.cage = 0; B.bossDefs = [];
+    B.enemies = []; B.gunners = []; B.projs = []; B.agents = []; B.echoes = []; B.cage = 0; B.bossDefs = []; B.enemyFlybys = [];
     B.shake = 0; B.hitStop = 0; B.carNums = [];
     B.platforms = []; B.carTop = { x1: 0, x2: 0, y: 0 }; B.bgGrad = null; B.bgFloor = null;
     for (const p of (B.wd.platforms || [])) B.platforms.push({ x1: p[0] * W, x2: (p[0] + p[2]) * W, y: p[1] });
