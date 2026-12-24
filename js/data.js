@@ -103,7 +103,7 @@ window.DATA = {
     voltrunner: { name: 'Miles Morales', look: "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves", sprite: 'hero_voltrunner', main: 'punch1', words: ['Miles', 'Morales'], weight: 2, jump: 210, speed: 175, color: '#14c8c8',
       range: 54, zipRange: 400, stepTime: 0.34, zipTime: 0.3, tapTime: 0.9, tapCharge: 0.55, tapRange: 220 },
     vox: { name: 'Michael Winslow', look: "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions", sprite: 'hero_vox', main: 'burst', words: ['Michael', 'Winslow'], weight: 2, jump: 85, speed: 145, color: '#3a3a44',
-      range: 340, blastRange: 250, burstTime: 0.17, blastTime: 0.55 },
+      range: 175, blastRange: 175, burstTime: 0.17, blastTime: 0.55 },
     mike: { name: 'Michael Scott', look: "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug", sprite: 'hero_mike', main: 'joke', words: ['Michael', 'Scott'], weight: 2, jump: 80, speed: 135, color: '#e0c020',
       jokeTier: 'light', jokeRange: 260, cooldown: 5, beatTier: 'superlight', beatMin: 0.6, beatMax: 4, beatPerPx: 0.012,
       jokes: ['Ho ho ho, pimp', "That’s what she said", 'Well, well, well, how the turntables', 'No, God, no! Please no!'] },
