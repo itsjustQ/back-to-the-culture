@@ -647,15 +647,29 @@ window.Battle = (function () {
       ctx.fillStyle = '#f44'; ctx.fillRect(e.x - 12, e.y - e.h - 5, 24 * Math.max(0, e.hp / e.maxHp), 3);
     }
   }
+  const pacCache = {};
+  function pacPix(m) { // low-res pixel-art Pac-Man (48x48 grid, hard pixel edges), cached per mouth step
+    const k = Math.round(m * 10); if (pacCache[k]) return pacCache[k];
+    const N = 48, c = document.createElement('canvas'); c.width = c.height = N;
+    const x = c.getContext('2d'), img = x.createImageData(N, N), R = 22, ang = k / 10;
+    for (let py = 0; py < N; py++) for (let px = 0; px < N; px++) {
+      const dx = px + 0.5 - N / 2, dy = py + 0.5 - N / 2;
+      if (dx * dx + dy * dy > R * R) continue;
+      if (dx > 0 && Math.abs(Math.atan2(dy, dx)) < ang) continue; // mouth wedge
+      const o = (py * N + px) * 4, edge = dx * dx + dy * dy > (R - 1.6) * (R - 1.6);
+      img.data[o] = edge ? 230 : 255; img.data[o + 1] = edge ? 170 : 216; img.data[o + 2] = 0; img.data[o + 3] = 255;
+    }
+    x.putImageData(img, 0, 0); return (pacCache[k] = c);
+  }
   // powered-up Pac-Man: just the classic plain yellow chomper (no eyes, limbs or face), then he returns to normal
   function plainPac(ctx, h, alpha) {
     h.d.powerAge = (h.d.powerAge == null ? 0 : h.d.powerAge) + 1 / 60;
-    const k = Math.min(1, h.d.powerAge / 0.3), r = 38 * (0.5 + 0.5 * k), cx = h.x, cy = h.y - r - 6 * k;
+    const k = Math.min(1, h.d.powerAge / 0.3), D2 = 80 * (0.5 + 0.5 * k), cx = h.x, cy = h.y - D2 / 2 - 6 * k;
     const active = h.busy > 0 || Math.abs(h.vx) > 5;
-    const m = active ? 0.06 + 0.5 * Math.abs(Math.sin(B.t * 13)) : 0.32; // mouth half-angle (rad)
-    ctx.save(); ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.fillStyle = '#ffd800';
+    const m = active ? 0.06 + 0.5 * Math.abs(Math.sin(B.t * 13)) : 0.32;
+    ctx.save(); ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.imageSmoothingEnabled = false;
     ctx.translate(cx, cy); if (h.face < 0) ctx.scale(-1, 1);
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, m, Math.PI * 2 - m); ctx.closePath(); ctx.fill();
+    ctx.drawImage(pacPix(m), -D2 / 2, -D2 / 2, D2, D2);
     ctx.restore();
   }
   function drawHero(ctx, h, alpha) {
