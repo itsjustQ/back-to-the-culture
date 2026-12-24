@@ -291,7 +291,7 @@ window.Heroes = (function () {
         if (e.dead || e.hidden || !B.onScreen(e)) continue;
         e.st.beat = (e.st.beat || 0) + dt;
         const dist = Math.abs(e.x - h.x);
-        const iv = Math.min(d.beatMax, d.beatMin + dist * d.beatPerPx);
+        const iv = dist <= d.beatArm ? d.beatEvery.arm : dist <= G.W / 2 ? d.beatEvery.half : d.beatEvery.screen;
         if (e.st.beat >= iv) { e.st.beat = 0; B.hitEnemy(e, d.beatTier, { h }); }
       }
     }
