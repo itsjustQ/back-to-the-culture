@@ -154,8 +154,9 @@ window.DATA = {
     bubbler:    { name: 'Bubble Man', kinds: ['robot'], hp: 4, weight: 3, group: 'mini', home: 'factory', guest: ['anim'], beh: 'shooter', tier: 'medium', proj: 'bubble', range: 260, rate: 3.5, speed: 45, w: 52, h: 64, color: '#2a8' },
     tyrant:     { name: 'Megatron', kinds: ['robot'], hp: 4, weight: 4, group: 'mini', home: 'gearhold', guest: ['anim'], follows: 'hauler', beh: 'shooter', tier: 'medium', proj: 'cannon', range: 260, rate: 4, speed: 40, drawH: 125, w: 70, h: 100, stunnable: true, color: '#777' },
     skyshriek:  { name: 'Starscream', kinds: ['robot'], hp: 3, weight: 4, group: 'elite', home: 'gearhold', guest: ['anim'], follows: 'hauler', beh: 'strafer', tier: 'light', proj: 'bullet', alt: 190, rate: 0.6, speed: 260, passWait: 7, passes: 2, maxAlive: { easy: 1, medium: 1, hard: 1 }, drawH: 150, w: 170, h: 50, color: '#c33' },
-    tapedeck:   { name: 'Soundwave', kinds: ['robot'], hp: 4, weight: 4, group: 'mini', home: 'gearhold', guest: ['anim'], follows: 'hauler', beh: 'spawner', spawn: 'cassette', range: 300, rate: 4, speed: 35, drawH: 115, w: 60, h: 85, color: '#335' },
-    cassette:   { name: 'Cassette', kinds: ['robot'], hp: 1, weight: 1, group: 'spawned', beh: 'melee', tier: 'light', rate: 2.2, speed: 140, w: 28, h: 20, drawH: 46, color: '#222' },
+    tapedeck:   { name: 'Soundwave', kinds: ['robot'], hp: 4, weight: 4, group: 'mini', home: 'gearhold', guest: ['anim'], follows: 'hauler', beh: 'spawner', spawn: ['rumble', 'razorbeak'], range: 300, rate: 4, speed: 35, drawH: 115, w: 60, h: 85, color: '#335' },
+    rumble:     { name: 'Rumble', kinds: ['robot'], hp: 2, weight: 3, group: 'spawned', beh: 'quaker', tier: 'light', rate: 2.4, speed: 70, quakeRange: 90, w: 30, h: 26, drawH: 50, color: '#26a' },
+    razorbeak:  { name: 'Razorbeak', kinds: ['robot'], hp: 1, weight: 1, group: 'spawned', beh: 'flyer', tier: 'light', rate: 1.8, alt: 70, speed: 190, w: 28, h: 22, drawH: 46, color: '#b33' },
     reborn:     { name: 'Galvatron', kinds: ['robot'], hp: 5, weight: 4, group: 'mini', home: 'worldeater', guest: ['anim'], follows: 'hauler', beh: 'shooter', tier: 'heavy', proj: 'cannon', range: 270, rate: 5, speed: 38, drawH: 135, w: 76, h: 108, color: '#7a4ab0' },
     husk:       { name: 'Reshaped Decepticon', kinds: ['robot'], hp: 3, weight: 4, group: 'squad', home: 'worldeater', guest: ['anim'], follows: 'hauler', beh: 'shooter', tier: 'light', proj: 'bullet', range: 200, rate: 2.2, speed: 60, color: '#73a' },
     zorbo:      { name: 'Dark Helmet', kinds: ['human'], hp: 3, weight: 2, group: 'mini', home: null, guest: [], follows: 'vox', beh: 'swinger', tier: 'heavy', windup: 1.6, rate: 3, speed: 45, locksOut: 'vox', w: 40, h: 56, drawH: 76, color: '#aab' },
@@ -232,6 +233,8 @@ window.DATA = {
     cab_starfield: { name: 'Galaga cabinet', world: 'starfield' }, ship: { name: 'Galaga fighter ship', world: 'starfield' }
   },
   // ---------- text ----------
+  // special lines: the hero or enemy says them (floating speech) when the moment happens
+  quotes: { shogunStunsBruce: 'Who is the master!', ramboHeliDown: 'I didn’t touch him', milesBeatsSpider: 'Don’t watch the mouth, watch the hands' },
   text: {
     title: 'Back to the Culture',
     flash: 'Windows 11 does not support Flash',

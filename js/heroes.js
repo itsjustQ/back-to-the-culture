@@ -119,7 +119,7 @@ window.Heroes = (function () {
     update(B, h, dt, active) {
       if (!active || h.ko) return;
       for (const e of B.enemies) if (!e.dead && e.id === 'heli' && Math.abs(e.x - h.x) < h.def.heliKillRange && B.onScreen(e)) {
-        setAnim(h, 'helikill', 0.3); B.hitEnemy(e, 'heavy', { h, kill: true }); FX.text(e.x, e.y - 40, 'HELI DOWN', '#ff0');
+        setAnim(h, 'helikill', 0.3); B.hitEnemy(e, 'heavy', { h, kill: true }); B.say(h.x, h.y - 80, D.quotes.ramboHeliDown);
       }
     }
   };

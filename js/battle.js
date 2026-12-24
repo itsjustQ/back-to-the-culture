@@ -202,6 +202,7 @@ window.Battle = (function () {
     e.dead = true; e.deathT = 0; e.hp = 0; e.windup = 0;
     const beh = Enemies[e.def.beh] || Bosses[e.def.beh];
     if (beh && beh.onDeath) beh.onDeath(e, src || {});
+    if (e.id === 'leaper' && src && src.h && src.h.id === 'voltrunner' && !src.h.isEcho) B.say(src.h.x, src.h.y - 80, D.quotes.milesBeatsSpider);
     if (e.id === 'heli') { (B.gunners = B.gunners || []).push({ x: e.x + (e.face || 1) * 8, y: e.y - 40, vx: (e.face || 1) * 30 + rnd(-20, 20), vy: -90, t: 0, face: e.face || 1, land: 0 }); }
     FX.blip(180, 0.08);
   };
@@ -222,6 +223,8 @@ window.Battle = (function () {
     if (c.slows.length > D.car.slowMaxStacks) c.slows.sort((a, b) => b - a).length = D.car.slowMaxStacks;
   };
   // juice: screen shake and a short hit-stop on heavy hits (D.juice)
+  // a character says a special line (floating text, clamped so it stays on screen)
+  B.say = function (x, y, line, color) { FX.text(Math.max(110, Math.min(B.W - 110, x)), y, '\u201c' + line + '\u201d', color || '#fff', 2.4); };
   B.jolt = function (amp) { B.shake = Math.max(B.shake, amp || D.juice.shake); B.hitStop = Math.max(B.hitStop, D.juice.hitStop); };
   B.lose = function () { if (B.result) return; B.result = 'lose'; B.endT = 0; FX.boom(B.car.x, B.gy - 20, 70); FX.blip(80, 0.5, 0.06); };
   B.win = function () { if (B.result) return; B.result = 'win'; B.endT = 0; FX.blip(880, 0.2); };

@@ -255,6 +255,17 @@ window.Enemies = (function () {
       if (approach(e, b.carEdge(e), dt, d.speed)) { b.dmgCar(d.tier, { half: e.half }); FX.boom(e.x, e.y - 10, 20); b.killEnemy(e); }
     }
   };
+  // ---- Rumble: walks up and, once close to the car, pounds the ground: screen shake + light damage ----
+  E.quaker = {
+    update(e, dt) {
+      if (pre(e, dt)) return;
+      const b = B(), d = e.def;
+      if (e.blocked > 0) { e.anim = 'move'; return; }
+      if (!approach(e, standX(e, d.quakeRange), dt)) return;
+      faceCar(e);
+      attackCycle(e, dt, d.rate, 0.5, () => { b.jolt(5); FX.ring(e.x, b.gy - 4, d.quakeRange, '#8a6'); FX.puff(e.x, b.gy - 8); FX.blip(70, 0.15); b.dmgCar(d.tier, { half: e.half }); });
+    }
+  };
   // ---- Soundwave: stays back and ejects cassettes; beating it stops new ones ----
   E.spawner = {
     update(e, dt) {
@@ -262,7 +273,7 @@ window.Enemies = (function () {
       const b = B(), d = e.def;
       if (!approach(e, standX(e, d.range), dt)) return;
       faceCar(e);
-      attackCycle(e, dt, d.rate, 0, () => { e.anim = 'eject'; b.spawnEnemy(d.spawn, e.x < b.car.x ? -1 : 1, 0, { x: e.x }); });
+      attackCycle(e, dt, d.rate, 0, () => { e.anim = 'eject'; const kinds = [].concat(d.spawn); e.st.sp = ((e.st.sp || 0) + 1) % kinds.length; b.spawnEnemy(kinds[e.st.sp], e.x < b.car.x ? -1 : 1, 0, { x: e.x }); });
     }
   };
   // ---- hit and run (Red Spider-People): dart in, medium, retreat to the edge, repeat ----
