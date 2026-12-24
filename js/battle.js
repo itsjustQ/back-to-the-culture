@@ -177,6 +177,11 @@ window.Battle = (function () {
     if (t2 === 'heavy' && e.windup > 0) { e.windup = 0; e.st.cancelled = true; }
     if (t2 === 'heavy' && !(src.h && src.h.isEcho)) B.jolt();
     e.hp -= amt; e.hitFlash = 0.12;
+    const kb = D.knockback[t2];
+    if (kb && e.hp > 0 && !e.def.uninterruptible && e.def.group !== 'boss' && !e.air) {
+      const from = h ? h.x : B.car.x, dir = Math.sign(e.x - from) || -Math.sign(B.car.x - e.x) || 1;
+      e.kbV = dir * kb * 8; e.windup = e.windup > 0 && t2 === 'heavy' ? 0 : e.windup;
+    }
     FX.spark(e.x + rnd(-6, 6), e.y - e.h / 2 + rnd(-8, 8), t2, bonus);
     if (e.hp <= 0) B.killEnemy(e, src);
     return amt;
@@ -362,22 +367,45 @@ window.Battle = (function () {
       }
       const beh = Enemies[e.def.beh] || Bosses[e.def.beh];
       if (beh && beh.update) beh.update(e, dt);
+      if (e.kbV) { // knocked back by a medium or heavy strike
+        let nx = e.x + e.kbV * dt;
+        if (Math.sign(B.car.x - e.x) === Math.sign(nx - e.x)) { const lim = B.carEdge(e); nx = e.x < B.car.x ? Math.min(nx, lim) : Math.max(nx, lim); }
+        e.x = Math.max(6, Math.min(B.W - 6, nx)); e.kbV *= Math.exp(-8 * dt); if (Math.abs(e.kbV) < 8) e.kbV = 0;
+      }
     }
-    // body blocking by the active hero
+    // body blocking by the active hero. Heavier hero: the enemy is held back. Equal weight: neither moves the other, both just stop.
+    // Lighter hero: the enemy shoves the hero back toward the DeLorean.
     if (!hh.ko && B.swapT <= 0) {
       const w = B.heroWeight(hh), bx = B.heroBox(hh);
       for (const e of B.enemies) {
-        if (e.dead || e.hidden || e.weight > w || e.noBlock) continue;
+        if (e.dead || e.hidden || e.noBlock) continue;
         if (e.y - e.h > bx.y2 || e.y < bx.y1 + 8) continue; // vertical overlap
         const half = (bx.x2 - bx.x1) / 2 + e.w / 2 - 4;
         const dx = e.x - hh.x;
         const towardCar = Math.sign(B.car.x - e.x);
         if (Math.abs(dx) < half && Math.sign(-dx) === towardCar && Math.abs(e.x - B.car.x) > Math.abs(hh.x - B.car.x) - 2) {
+          if (e.weight > w) { // too heavy to stop: the hero gets pushed back
+            const nx = e.x + towardCar * half;
+            hh.x = Math.max(12, Math.min(B.W - 12, nx));
+            if (Math.abs(hh.x - e.x) < half - 0.5) e.x = hh.x - towardCar * half; // pinned against the edge: the enemy stops instead
+            e.blocked = 0.1; continue;
+          }
+          if (e.weight === w && e.px != null && hh.px != null && B.t - hh.pxT < 0.2) { // same weight: undo whoever walked into the other
+            const eMoved = Math.abs(e.x - e.px) > 0.01, hMoved = Math.abs(hh.x - hh.px) > 0.01;
+            if (eMoved) e.x = e.px;
+            if (hMoved && Math.abs(e.x - hh.x) < half) hh.x = hh.px;
+            if (Math.abs(e.x - hh.x) < half) e.x = hh.x - towardCar * half;
+            e.blocked = 0.1;
+            if (e.def.beh === 'roller') { B.killEnemy(e); FX.text(e.x, e.y - 20, 'blocked', '#fff'); }
+            continue;
+          }
           e.x = hh.x - towardCar * half; e.blocked = 0.1;
           if (e.def.beh === 'roller') { B.killEnemy(e); FX.text(e.x, e.y - 20, 'blocked', '#fff'); }
         }
       }
     }
+    for (const e of B.enemies) e.px = e.x;
+    hh.px = hh.x; hh.pxT = B.t;
     for (const e of B.enemies) if (e.blocked > 0) e.blocked -= dt;
   }
   // ---------------- projectiles ----------------
@@ -437,7 +465,7 @@ window.Battle = (function () {
     } else if (k === 'cannon' || k === 'bomb' || k === 'bubble') {
       FX.boom(p.x, p.y, 20); B.ko(h, k);
     } else if (k === 'goo') {
-      h.pin = 3; FX.text(h.x, h.y - h.h, 'webbed!', '#dfe8ff');
+      h.pin = 3; h.pinT = 0; FX.text(h.x, h.y - h.h, 'webbed!', '#dfe8ff');
     } else if (k === 'zap') { // Wizard's cat zap
       if (p.onHero) p.onHero(p, h);
     } else { FX.spark(p.x, p.y, 'light'); } // blasts, hotfix, bolts are simply blocked
@@ -605,14 +633,13 @@ window.Battle = (function () {
       if (B.cage > 0 && !h.isEcho && !['ace', 'mike', 'djbooboo'].includes(h.id) && got('caged')) anim = 'caged';
       if (h.id === 'djbooboo' && B.djLocked() && !h.isEcho) anim = 'flash';
       if (h.id === 'vox' && B.voxLocked && !h.isEcho) anim = 'locked';
-      if (h.pin > 0) anim = 'pinned';
       if (h.id === 'ace' && h.cd <= 0 && anim === 'idle' && Assets.has(h.def.sprite + '_ready')) anim = 'ready';
       if (h.ko && anim !== 'mauled') anim = 'ko';
       if (h.dark && Assets.has(h.def.sprite + '_dark')) key = h.def.sprite + '_dark';
       else { const res = Assets.resolve(h.def.sprite, anim, h.def.main); key = res.key; fx = res.fx; }
     }
     let tint = null;
-    if (fx === 'tint' && h.pin > 0) tint = 'rgba(235,240,255,.45)';
+    if (h.pin > 0) tint = 'rgba(235,240,255,.3)';
     if (h.isEcho && !h.dark) tint = 'rgba(160,200,255,.35)';
     if (h.dark) tint = 'rgba(20,0,40,.6)';
     if (h.id === 'claude' && h.fieldTime > D.heroes.claude.glitchAfter && !h.isEcho && !/glitch$/.test(key || '')) tint = 'rgba(255,0,0,.45)';
@@ -620,6 +647,14 @@ window.Battle = (function () {
     if (h.ko) tint = 'rgba(0,0,0,.45)';
     const swapping = !h.isEcho && B.swapT > 0;
     Assets.draw(ctx, key, h.x, h.y, size, h.animT, { flip: h.face < 0, color: h.def.color, label: h.animal ? h.animal : (h.def.short || (h.def.short = h.def.name.split(' ').pop())), rot: fx === 'ko' ? (h.face < 0 ? 1.4 : -1.4) : 0, w: giant ? 70 : h.animal ? D.animals[h.animal].w : 30, alpha: fx === 'flash' && Math.floor(B.t * 16) % 2 ? 0.35 : swapping ? 0.4 + 0.6 * (B.swapT / D.swapOut) : alpha, tint });
+    if (h.pin > 0) { // wrapped in web: strands close in over the body, then it holds and shakes
+      h.pinT = (h.pinT || 0) + 1 / 60; const f = Math.min(3, Math.floor(h.pinT / 0.08));
+      const wob = f === 3 ? Math.sin(B.t * 40) * 1.2 : 0, bob = size * 0.55;
+      ctx.save(); ctx.globalAlpha = 0.5;
+      Assets.draw(ctx, 'fx_goo_pin', h.x + wob, h.y + 4, size * 1.1, 0, { frame: f });
+      if (f === 3) { ctx.strokeStyle = 'rgba(245,248,255,.85)'; ctx.lineWidth = 1; ctx.beginPath(); for (let i = -1; i <= 1; i++) { ctx.moveTo(h.x + i * 7 + wob, h.y - size * 0.9); ctx.lineTo(h.x + i * 11, h.y - 1); } ctx.moveTo(h.x - size * 0.4, h.y - bob * 0.7); ctx.lineTo(h.x + size * 0.4, h.y - bob * 0.7); ctx.moveTo(h.x - size * 0.4, h.y - bob * 1.2); ctx.lineTo(h.x + size * 0.4, h.y - bob * 1.2); ctx.stroke(); }
+      ctx.restore();
+    }
     if (h.isEcho) return;
     ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center';
     if (h.ko) { ctx.fillStyle = '#f55'; ctx.fillText('KO - SWAP', h.x, h.y - size - 6); }

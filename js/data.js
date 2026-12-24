@@ -27,6 +27,8 @@ window.DATA = {
   staggerTime: 3,            // swatted enemy stays away
   stunTyrant: 3,
   knockout: { bulletsTier2: 1, bulletsTier3: 3 },
+  // knockback: how far (px) a strike of that tier sends an enemy back. Light and superlight don't. Bosses and uninterruptible enemies are never knocked back.
+  knockback: { medium: 30, heavy: 70 },
   physics: { gravity: 1500, groundY: 312, bgFloor: 312, // bgFloor: the floor row in a 640x360 background (worlds.<id>.bgFloor overrides)
              viewH: 360, minW: 560, maxW: 820 },
   // ---------- unlocks ----------
