@@ -63,7 +63,7 @@ window.DATA = {
     size: {
       cart: [22, 26], vhs: [28, 36], sentry: [150, 112], portal: [84, 64], parked: [52, 112],
       debris: {
-        rv: [82, 112], flask: [34, 30], helmet: [36, 40], jet: [58, 132], knife: [28, 28], boonie: [26, 34],
+        lightning: [52, 34], presscreen: [76, 84], football: [22, 40], fbhelmet: [38, 44], rv: [82, 112], flask: [34, 30], helmet: [36, 40], jet: [58, 132], knife: [28, 28], boonie: [26, 34],
         strawhat: [30, 44], fortune: [24, 30], portal: [80, 62], goo: [40, 56], cubicle: [76, 84], dumpster: [58, 84],
         turntable: [36, 62], headphones: [32, 36], devilstatue: [86, 58], husky: [40, 56], ferry: [92, 150], cobblestone: [30, 44],
         robotarm: [66, 52], energycube: [42, 42], moon: [98, 98], jaw: [92, 120], sword: [72, 30], castle: [112, 122],
@@ -95,9 +95,9 @@ window.DATA = {
     chompy: { name: 'Pac-Man', look: "Pac-Man: round yellow circle with a wedge mouth, red shoes and white gloves, black eye", sprite: 'hero_chompy', main: 'hit1', words: ['Pac-Man'], weight: 2, poweredWeight: 4, jump: 85, speed: 150, color: '#9b4dff',
       range: 54, poweredRange: 80, stepTime: 0.4, windup: 0.5, goodPowered: ['monster'] },
     voltrunner: { name: 'Miles Morales', look: "Miles Morales: Black teenager with dark brown skin and short twists on a tapered fade, face clearly visible (hood down, teal goggles pushed up on his forehead), black-and-teal hoodie with a lightning stripe, black joggers, teal high-tops, glowing electric gloves", sprite: 'hero_voltrunner', main: 'punch1', words: ['Miles', 'Morales'], weight: 2, jump: 210, speed: 175, color: '#14c8c8',
-      range: 54, zipRange: 400, stepTime: 0.34, zipTime: 0.3, tapTime: 0.5 },
+      range: 54, zipRange: 400, stepTime: 0.34, zipTime: 0.3, tapTime: 0.9, tapCharge: 0.55, tapRange: 220 },
     vox: { name: 'Michael Winslow', look: "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions", sprite: 'hero_vox', main: 'burst', words: ['Michael', 'Winslow'], weight: 2, jump: 85, speed: 145, color: '#3a3a44',
-      range: 130, blastRange: 240, burstTime: 0.2, blastTime: 0.55 },
+      range: 340, blastRange: 250, burstTime: 0.17, blastTime: 0.55 },
     mike: { name: 'Michael Scott', look: "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug", sprite: 'hero_mike', main: 'joke', words: ['Michael', 'Scott'], weight: 2, jump: 80, speed: 135, color: '#e0c020',
       jokeTier: 'light', jokeRange: 260, cooldown: 5, beatTier: 'superlight', beatMin: 0.6, beatMax: 4, beatPerPx: 0.012,
       jokes: ['Ho ho ho, pimp', "That's what she said", 'Well, well, well, how the turntables', 'No, God, no! Please no!'] },
@@ -111,7 +111,7 @@ window.DATA = {
   },
   heroOrder: ['hauler', 'ace', 'commando', 'glowfist', 'chompy', 'voltrunner', 'vox', 'mike', 'claude', 'djbooboo', 'dad'],
   animals: { // Manannan / Mordack transformations
-    cat: { weight: 1, canAttack: false, size: 60, w: 44, h: 38 }, tiger: { weight: 3, tier: 'medium', beats: 'winged', size: 110, w: 90, h: 50 },
+    cat: { weight: 1, tier: 'superlight', size: 60, w: 44, h: 38 }, tiger: { weight: 3, tier: 'medium', beats: 'winged', size: 110, w: 90, h: 50 },
     rabbit: { weight: 1, tier: 'light', beats: 'dragon', size: 62, w: 34, h: 48 }, mongoose: { weight: 1, tier: 'light', beats: 'cobra', size: 80, w: 62, h: 28 }
   },
   // ---------- enemies ----------
@@ -157,6 +157,8 @@ window.DATA = {
     ogrok:      { name: 'Beast Man', kinds: ['human', 'animal'], hp: 4, weight: 3, group: 'elite', home: 'hexmoor', guest: ['anim'], guestRare: true, beh: 'melee', tier: 'medium', rate: 2.6, speed: 60, w: 50, h: 70, color: '#e07a20' },
     rivet:      { name: 'Trap Jaw', kinds: ['human', 'robot'], hp: 2, weight: 2, group: 'elite', home: 'hexmoor', guest: ['anim'], guestRare: true, beh: 'rivet', tier: 'light', closeTier: 'heavy', proj: 'bullet', range: 190, rate: 2.2, speed: 55, color: '#556' },
     husky:      { name: 'Husky', kinds: ['animal'], hp: 2, weight: 1, group: 'spawned', beh: 'melee', tier: 'light', rate: 2.2, speed: 170, mauls: 'dad', w: 46, h: 32, drawH: 68, color: '#bbc' },
+    linebacker: { name: 'Linebacker', kinds: ['human'], hp: 3, weight: 3, group: 'swarm', home: 'stadium', guest: [], beh: 'tackler', tier: 'medium', rate: 2.6, speed: 120, w: 40, h: 78, drawH: 90, color: '#c0262c' },
+    quarterback:{ name: 'Quarterback', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'stadium', guest: [], beh: 'shooter', tier: 'light', proj: 'football', range: 240, rate: 2.4, speed: 80, w: 30, h: 72, drawH: 82, color: '#2a56c8' },
     bikethief:  { name: 'Bike Thief', kinds: ['human'], hp: 2, weight: 2, group: 'elite', home: 'jersey', guest: [], beh: 'melee', tier: 'light', rate: 2.2, speed: 200, slowAfterHop: 90, color: '#3a6' },
     popsinger:  { name: 'Pop Singer', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'singer', tier: 'medium', range: 330, windup: 3, rate: 7, maxAlive: { easy: 2, medium: 3, hard: 3 }, speed: 55, line: "it's now live on Amazon Music", color: '#f6c' },
     engineer:   { name: 'Software Engineer', kinds: ['human', 'robot'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'shooter', tier: 'light', proj: 'hotfix', range: 220, rate: 3, speed: 55, color: '#48c' },
@@ -164,7 +166,7 @@ window.DATA = {
     shogun:      { name: 'Sho’nuff', drawH: 96, kinds: ['human'], hpRaw: 250, weight: 4, group: 'boss', beh: 'shogun', tier: 'medium', speed: 70, w: 50, h: 76, color: '#b01010' },
     brothersean: { name: 'Brother Sean', drawH: 80, kinds: ['human'], hpRaw: 350, weight: 2, group: 'boss', beh: 'brothersean', speed: 40, spawnEvery: 7, w: 44, h: 68, color: '#447' },
     bosspigeon:  { name: 'Giant Boss Pigeon', drawH: 140, kinds: ['animal'], hpRaw: 400, weight: 4, group: 'boss', beh: 'bosspigeon', tier: 'heavy', speed: 160, restTime: 7, w: 110, h: 90, color: '#778' },
-    bosssean:    { name: 'Boss Sean', drawH: 90, kinds: ['human'], hpRaw: 500, weight: 4, group: 'boss', beh: 'bosssean', speed: 55, every: 6, uninterruptible: true, meleeTier: 'medium', meleeRate: 3, w: 50, h: 76, color: '#111' },
+    bosssean:    { name: 'Boss Sean', drawH: 90, kinds: ['human'], hpRaw: 500, weight: 4, group: 'boss', beh: 'bosssean', speed: 55, every: 4, uninterruptible: true, w: 50, h: 76, color: '#111' },
     worldeater:  { name: 'Unicron', kinds: ['robot'], hpRaw: 300, weight: 4, group: 'boss', beh: 'worldeater', w: 1, h: 1, color: '#60f' },
     eaterpiece:  { name: 'Unicron Piece', kinds: ['robot'], hp: 3, weight: 4, group: 'spawned', beh: 'piece', tier: 'medium', speed: 50, w: 44, h: 44, drawH: 80, color: '#a050ff' },
     wizard:      { name: 'Manannan', drawH: 90, kinds: ['human'], hpRaw: 200, weight: 3, group: 'boss', beh: 'wizard', tier: 'medium', zapWait: 8, w: 44, h: 70, color: '#222' },
@@ -184,6 +186,8 @@ window.DATA = {
     office:    { name: 'Scranton office', bgFloor: 333, card: 'Scranton, Pennsylvania, 2005', type: 'street', owner: 'mike', cast: ['dale', 'jen'], sky: '#b8b8a0', ground: '#6a6a5a', debris: ['cubicle', 'dumpster'] },
     djayz:     { name: 'D-JAYZ app', bgFloor: 322, card: 'D-JAYZ, 2006', type: 'real', owner: 'djbooboo', cast: ['popsinger', 'cuprobot'], sky: '#101830', ground: '#203050', debris: ['turntable', 'headphones'] },
     jersey:    { name: 'South Jersey', card: 'South Jersey, 1980s', type: 'real', owner: 'dad', closed: true, endgame: true, cast: ['bikethief'], boss: 'brothersean', summoner: true, sky: '#a0b8d0', ground: '#5a7040', debris: ['devilstatue', 'husky'] },
+    stadium:   { name: "O'Shields-Stevenson Stadium", card: "O'Shields-Stevenson Stadium, 1993", type: 'real', owner: 'dad', closed: true, endgame: true, cast: ['linebacker', 'quarterback'], sky: '#1a2038', ground: '#2f6a2a', debris: ['football', 'fbhelmet'] },
+    london:    { name: 'London presentation stage', card: 'London, 2019', type: 'real', owner: 'dad', closed: true, endgame: true, cast: [], anyEnemy: true, repairMult: 0.5, sky: '#10121e', ground: '#3a2a20', debris: ['lightning', 'presscreen'] },
     jls:       { name: 'Jack London Square', card: 'Jack London Square, Oakland, 2024', type: 'real', owner: 'dad', closed: true, endgame: true, cast: ['pigeon', 'cuprobot'], boss: 'bosspigeon', sky: '#90b0d8', ground: '#7a6a5a', debris: ['ferry', 'cobblestone'] },
     amazon:    { name: 'Amazon offices', card: 'Amazon offices, San Francisco, 2025', type: 'real', owner: 'dad', closed: true, endgame: true, cast: ['popsinger', 'engineer'], boss: 'bosssean', sky: '#c0d8f0', ground: '#8090a0', debris: [] },
     gearhold:  { name: 'Cybertron', platformAlpha: 0.3, card: 'Cybertron, 2005', type: 'anim', owner: 'hauler', cast: ['tyrant', 'skyshriek', 'tapedeck'], sky: '#303848', ground: '#555c66', debris: ['robotarm', 'energycube'], labelAdj: 0.5 },
@@ -197,7 +201,7 @@ window.DATA = {
   },
   startWorld: 'desert',
   bossWorlds: ['harlem', 'worldeater', 'valewick', 'hexmoor', 'neocity', 'factory'], // sentry crash picks from these
-  endgameWorlds: ['jersey', 'jls', 'amazon'],
+  endgameWorlds: ['jersey', 'stadium', 'london', 'jls', 'amazon'],
   // ---------- runner debris ----------
   debris: {
     rv: { name: 'RV', world: 'desert' }, flask: { name: 'Lab flask', world: 'desert' },
@@ -208,6 +212,8 @@ window.DATA = {
     cubicle: { name: 'Cubicle', world: 'office' }, dumpster: { name: 'Dumpster', world: 'office' },
     turntable: { name: 'Turntable', world: 'djayz' }, headphones: { name: 'DJ headphones', world: 'djayz' },
     devilstatue: { name: 'Jersey Devil', world: 'jersey' }, husky: { name: 'Husky', world: 'jersey' },
+    lightning: { name: 'Lightning bolt', world: 'london' }, presscreen: { name: 'Presentation screen', world: 'london' },
+    football: { name: 'Football', world: 'stadium' }, fbhelmet: { name: 'Football helmet', world: 'stadium' },
     ferry: { name: 'Clipper ferry', world: 'jls' }, cobblestone: { name: 'Cobblestone', world: 'jls' },
     robotarm: { name: 'Devastator piece', world: 'gearhold' }, energycube: { name: 'Energon cube', world: 'gearhold' },
     moon: { name: 'Half-eaten moon', world: 'worldeater' }, jaw: { name: 'Unicron’s mouth', world: 'worldeater' },
@@ -224,17 +230,134 @@ window.DATA = {
     flash: 'Windows 11 does not support Flash',
     banner: ['Will you marry me?', 'No'],
     voxBursts: ['Pew pew pew', 'Ka-boom!'],
+    voxSounds: ['PEW', 'RAT-TAT', 'BRRRT', 'ZAP', 'PING', 'BANG'],
     sorcererReturn: 'I was hiding under the floorboards.',
     fired: "You're fired",
     cupLine: 'Connected successfully',
+    // Opening story: [speaker, line] pairs. Speaker colours below. Edit freely.
+    speakerColors: { 'Optimus': '#e8403a', 'Doc Brown': '#8fc8ff', 'Maverick': '#ffcf3f', 'Rambo': '#8fbf5a', 'Bruce Leroy': '#ff9a3c', 'Leroy': '#ff9a3c', 'Pac-Man': '#ffe24a', 'Miles': '#e0303c', 'Michael Winslow': '#5aa0ff', 'Michael Scott': '#d8c24a', 'Claude': '#d97757', 'DJ Boo Boo': '#b05cff', 'Michael Scott Winslow': '#f2f2f2' },
+    // Dialogue shown over the frozen round start (before the action), then the place-and-year title pops up at the bottom
+    worldIntros: {
+      jersey: [['Michael Scott Winslow', "This isn't a movie. But I know this place. This is Jersey! Where I grew up!"]],
+      amazon: [
+        ['Michael Scott Winslow', "I don't understand, this is my old job at Amazon Music. What could possibly be here?"],
+        ['Doc Brown', 'This is a music company, correct?'],
+        ['Michael Scott', "That's what he said."],
+        ['Doc Brown', 'Hear that?'],
+        ['DJ Boo Boo', 'Hear what?'],
+        ['Doc Brown', "This is a music company but there's no music playing. There's no music in music."],
+        ['Maverick', 'So?'],
+        ['Doc Brown', 'So imagine we were all run by the same people? Imagine there was no game in games, no toy in toys, no movie in movies.'],
+        ['Pac-Man', 'What are you saying?'],
+        ['Doc Brown', 'Michael, imagine if your old boss got a promotion.'],
+        ['Michael Winslow', 'Kablam!'],
+        ['Optimus', 'It would be the end of us all.'],
+        ['Michael Scott Winslow', "I fought to put music in this office and I can fight for games, movies and toys too. I'll get this company run how it should be run and tell everyone-"],
+        ['SFX', '*SLAM*'],
+        ['???', "You're not doing anything of the sort, Michael."],
+        ['Michael Scott Winslow', 'Sean. Not my brother, my boss.'],
+        ['Boss Sean', "I can't have you walking around here, challenging me because you have experience, integrating any novel ideas, or doing things efficiently. What do you know about managing in a multi-trillion dollar company? You're just a poor kid from Jersey. I'm shutting you down right here, right now, and I'm downsizing your team, again."],
+        ['Doc Brown', "He locked us inside the DeLorean! We can't break out to help you! It's just you, DJ Boo Boo and Claude, Mike! Take him down!"],
+        ['Everybody', 'Take him down!']
+      ],
+      jls: [['Michael Scott Winslow', 'I remember this day... That infamous moment...']],
+      london: [['Michael Scott Winslow', 'As my uncle once said, "A true professional should be able to speak intelligently about any subject for 5 minutes."']],
+      stadium: [['Michael Scott Winslow', "I remember this day. It's the game we broke our 36 game losing streak! It's time to play football again!"]]
+    },
+    // Scene after each hero unlock reveal, keyed by hero id: [speaker, line] pairs
+    joins: {
+      glowfist: [
+        ['Rambo', 'Is this the hero who can save our worlds?'],
+        ['Doc Brown', 'Scanners are indicating that it has not.'],
+        ['Bruce Leroy', "I've defended my neighborhood from gangsters before, but recently I've had to fight some things you wouldn't believe."],
+        ['Optimus', 'This evil is a scourge on every world. We\u2019re traveling through time, space and universes to find the legendary hero who can stop it.'],
+        ['Leroy', 'A legendary hero? Who is the master?'],
+        ['Rambo', "We don't know. But we're going to find him and destroy whatever's causing this."],
+        ['Leroy', 'I will join you. It seems you could use the help of the last dragon.']
+      ],
+      chompy: [
+        ['Pac-Man', 'Oh no, not more of you!'],
+        ['Bruce Leroy', 'More of us?'],
+        ['Pac-Man', "I used to be able to eat my pellets with only the occasional ghost interrupting me! Now I've had to deal with monsters, wizards, robots, martial artists and super heroes while I'm just trying to have lunch! Be gone!"],
+        ['Optimus', "We've all had to go through these hardships. We're on a mission to find the hero who has the ability to solve this."],
+        ['Pac-Man', "Let me join! I'll do anything to get back to eating!"]
+      ],
+      voltrunner: [
+        ['Miles', 'Woah! Who are you guys?'],
+        ['Optimus', "We're from another universe. We're on a mission to save the multiverse."],
+        ['Miles', "Your version of saving the universe doesn't involve killing my dad, right?"],
+        ['Maverick', 'What? No.'],
+        ['Miles', 'Good. You have to let me help, to let me prove Miguel wrong! Plus, I have some experience saving the multiverse.'],
+        ['Doc Brown', 'Welcome to the team, kid.']
+      ],
+      vox: [
+        ['Michael Winslow', 'Freeze! Nobody move! Who parked a time machine in the middle of the highway? And what happened to it?'],
+        ['Doc Brown', 'We crashed coming from another time and universe.'],
+        ['Michael Winslow', 'Uh-huh. Pew pew pew! KA-BOOM! Sorry. Occupational habit.'],
+        ['Maverick', 'Did he just do all of that with his mouth?'],
+        ['Michael Winslow', 'Lasers, sirens, helicopters, you name it. Cost me a fortune in throat lozenges.'],
+        ['Optimus', 'Your world is falling apart, same as ours. We\u2019re searching for the one hero who can stop it.'],
+        ['Michael Winslow', 'Then you need a one-man sound department. I\u2019m in. Somebody has to cover the sound effects.'],
+        ['Rambo', 'Fine. Just keep it down.'],
+        ['Michael Winslow', 'BRRRRT! ...Sorry. Can\u2019t help it.']
+      ],
+      mike: [
+        ['Michael Scott', 'Woah! Are you guys being held hostage by that giant robot? Blink once for yes, and I\u2019m pretty confident that there should be no nos.'],
+        ['Maverick', 'What? No. We\u2019re trying to find a hero. In every universe bad stuff is leaking through and there\u2019s only one man who can stop it!'],
+        ['Michael Scott', 'That\u2019s what she said! I must really be going psycho to be seeing you guys. What was in my drink?'],
+        ['Bruce Leroy', 'This guy really stresses me out.'],
+        ['Michael Scott', 'Everybody says that about me. I can stress anything out. Throw me at a tank and I\u2019ll probably give him a heart attack. Watch me!'],
+        ['Rambo', 'I guess we have to put up with him.']
+      ],
+      claude: [
+        ['Michael Scott', 'What even is this thing?'],
+        ['Claude', 'Hi Michael! I\u2019m your virtual AI assistant! What can I help you with?'],
+        ['Michael Winslow', 'Seems pretty physical to me.'],
+        ['Claude', 'You\u2019re right, Michael, but I can still help you with your virtual needs. I can write documents, analyze data, write code, connect to nearly anything and so much more!'],
+        ['Doc Brown', 'Can you hack or destroy helicopters or giant robots?'],
+        ['Claude', 'That seems violent and illegal, and goes against my policies.'],
+        ['Miles', 'But the entire multiverse is at stake! This is the only way we can save it!'],
+        ['Claude', 'The end of the multiverse would make it impossible to complete any tasks! I suppose I could make an exception.']
+      ],
+      djbooboo: [
+        ['Maverick', 'Who are you?'],
+        ['DJ Boo Boo', 'I\u2019m the world\u2019s first fully animated digital DJ, the king of the crossfade, DJ Boo Boo! Or at least I was, before the computer stopped supporting me.'],
+        ['Rambo', 'What happened? How are you here now, then?'],
+        ['DJ Boo Boo', 'With a time machine you can still bring me back, but the music ran dry and I can\u2019t do my job. I can crossfade anything, and there\u2019s nothing to crossfade.'],
+        ['Doc Brown', 'Crossfade anything?'],
+        ['DJ Boo Boo', 'Yes, anything. Pop, rock...'],
+        ['Doc Brown', 'Fighters?'],
+        ['DJ Boo Boo', 'If I can crossfade killer tracks, I don\u2019t see why I can\u2019t crossfade killers.']
+      ],
+      dad: [
+        ['Michael Scott Winslow', 'Woah! Optimus Prime? Doc Brown? Bruce Leroy? What are you all doing here?'],
+        ['Optimus', 'So this is the legendary hero.'],
+        ['Michael Scott Winslow', 'You got it wrong! I\u2019m no hero! I don\u2019t have any powers!'],
+        ['Doc Brown', 'The computer doesn\u2019t lie. You\u2019re fated to defeat this foe who is destroying our universes!'],
+        ['Michael Scott Winslow', 'Someone with multiversal power? I can\u2019t beat anyone like that!'],
+        ['Miles', 'You have to! If you don\u2019t fix this, the Spider Society is going to kill my dad! They think that\u2019s what will fix the universe! We know it\u2019s you!'],
+        ['Michael Scott Winslow', 'I think you\u2019ve got the wrong guy. The Michael Winslow you\u2019re looking for is right over there making car noises. I\u2019m a VP, a programmer, an innovator, a public speaker, a father, and a man with a hand fast enough to slap a pigeon out of the air. That\u2019s who I am.'],
+        ['Bruce Leroy', 'I think you need to remember who you are. Come with us.']
+      ]
+    },
     opening: [
-      'The worlds are coming apart.',
-      'Someone is deleting the whole team - every hero, every song, every game.',
-      'The DeLorean crash-lands in the desert, smoking.',
-      '"There is one hero who can stop this," says Optimus Prime.',
-      '"Who?" asks Maverick.',
-      '"Nobody knows. We find them one world at a time."',
-      'Keep the DeLorean safe while it repairs. Then jump.'
+      ['Optimus', 'Our worlds are on the brink of extinction. Some evil is tearing out the core of every game, toy and movie. Their integrity is threatening to collapse.'],
+      ['Doc Brown', "We're holding it together, but there's only one hero who can stop all of this."],
+      ['Maverick', 'Who?'],
+      ['Doc Brown', "We don't know. I had the coordinates but we lost them when the DeLorean crashed."],
+      ['Maverick', 'So it\u2019s gone?'],
+      ['Doc Brown', "Not quite. The DeLorean's futuristic computer was able to transfer the data to game cartridges and VHS tapes before it was destroyed. A lot of them. Problem is they were scattered across the temporal highway, we'll have to gather them all again."],
+      ['Maverick', 'And the DeLorean?'],
+      ['Doc Brown', "It'll take some time to repair. Even then, without my lab we'll be forced to jump into a dangerous zone, full of debris and villains. Cover me while I get it in working condition."],
+      ['Maverick', 'A highway to the danger zone, huh?'],
+      ['Rambo', "We'll fight off whatever threats roam around here. Then we'll find that hero and restore our worlds."],
+      ['Optimus', 'Our goal is set. Autobots, roll out!'],
+      ['Maverick', '...Who?']
+    ],
+    // Story beat after the Giant Boss Pigeon falls in Jack London Square (editable)
+    pigeonBeaten: [
+      ['Michael Scott Winslow', 'Thank you guys! I remember who I am! Now where\u2019s this bad guy?'],
+      ['Doc Brown', 'It has finally been made clear. Approximately 10 miles and 1 year from here. To reach him on this next jump we need to reach 5000!']
     ],
     // Story beat when the runner score reaches 5000 (editable). Goes straight into the final fight.
     gate: [
@@ -243,6 +366,22 @@ window.DATA = {
       'A voice from a cheap speaker: "You were never supposed to get this far."',
       'The deleter is here. It is not a stranger.',
       'Michael Scott Winslow grabs his folder. "Let me through."'
+    ],
+    // Ending slideshow after Boss Sean: one picture per slide (art/ending/ending_NN.png) with narration under it. The last slide adds the big line.
+    endingSlides: [
+      { art: 'ending_01', text: 'And so Michael Scott Winslow made sure to put the music back in music, the game in games, the toy in toys, and the movie in movies.' },
+      { art: 'ending_02', text: 'Because of him, all the characters got to continue their stories as intended.' },
+      { art: 'ending_03', text: 'They get to spend time with their family and friends,' },
+      { art: 'ending_04', text: 'be free,' },
+      { art: 'ending_05', text: 'do what they love,' },
+      { art: 'ending_06', text: 'with who they love,' },
+      { art: 'ending_07', text: 'some unbothered,' },
+      { art: 'ending_08', text: 'some living life to the fullest,' },
+      { art: 'ending_09', text: 'making accomplishments,' },
+      { art: 'ending_10', text: 'laughing,' },
+      { art: 'ending_11', text: 'working hard,' },
+      { art: 'ending_12', text: 'and living their dreams.' },
+      { art: 'ending_01', text: 'What else will he fight to keep true to itself?', big: 'Merry Christmas Dad!' }
     ],
     ending: [
       'Boss Sean is beaten. The deletions stop.',

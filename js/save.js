@@ -17,7 +17,7 @@ window.Save = (function () {
     return {
       mode: mode || 'easy', carts: 0, vhs: 0, total: 0,
       unlocked: window.DATA.starters.slice(), revealed: window.DATA.starters.slice(),
-      bossesBeaten: [], endgame: { jerseyOpen: false, seanBeaten: false, pigeonBeaten: false, finished: false },
+      bossesBeaten: [], endgame: { jerseyOpen: false, seanBeaten: false, stadiumBeaten: false, londonBeaten: false, pigeonBeaten: false, finished: false },
       squad: window.DATA.starters.slice(), world: window.DATA.startWorld, carBroken: true,
       lastSlot: null, rounds: 0, seenOpening: false
     };

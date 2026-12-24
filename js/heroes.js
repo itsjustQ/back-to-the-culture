@@ -188,8 +188,8 @@ window.Heroes = (function () {
         const t = a.tgt && !a.tgt.dead ? a.tgt : B.nearest(h.x, h.y - 30, 90);
         if (a.n <= 3) { setAnim(h, 'air_punch', d.stepTime); if (t) B.hitEnemy(t, 'light', { h }); }
         else {
-          setAnim(h, 'tap', d.tapTime || 0.5); if (t) { B.hitEnemy(t, 'heavy', { h }); FX.ring(t.x, t.y - t.h / 2, 30, '#14c8c8'); FX.say(h, 'Hey.', 0.8); }
-          h.d.air = null; h.d.hover = false;
+          // slow shoulder tap: he charges for a beat, then the electricity arcs through everyone in the group in front of him
+          setAnim(h, 'tap', d.tapTime || 0.9); h.busy = d.tapTime || 0.9; a.t = 0; h.d.tapQ = { t: d.tapCharge || 0.55, tgt: t, spark: 0 };
         }
         return;
       }
@@ -199,32 +199,65 @@ window.Heroes = (function () {
       melee(B, h, s === 2 ? 'medium' : 'light', d.range);
     },
     update(B, h, dt) {
-      const a = h.d.air;
+      const a = h.d.air, q = h.d.tapQ;
+      if (q) {
+        a && (a.t = 0); h.vy = 0; q.t -= dt; q.spark -= dt;
+        const hx = h.x + h.face * 26, hy = h.y - 34;
+        if (q.spark <= 0) { q.spark = 0.08; FX.spark(hx, hy, 'light'); FX.line(hx, hy, hx + h.face * (6 + Math.random() * 12), hy + (Math.random() - 0.5) * 18, '#8ff', 0.1); }
+        if (q.t <= 0 || h.ko) {
+          h.d.tapQ = null;
+          if (!h.ko) {
+            const f = h.face, R = h.def.tapRange || 220, group = B.enemies.filter(e => !e.dead && !e.hidden && (e.x - h.x) * f > -e.w && Math.abs(e.x - h.x) <= R).sort((p, r) => Math.abs(p.x - h.x) - Math.abs(r.x - h.x));
+            let px = hx, py = hy;
+            for (const e of group) {
+              const ex = e.x, ey = e.y - e.h / 2, n = 5;
+              let lx = px, ly = py; // jagged lightning from the last link to this enemy
+              for (let i = 1; i <= n; i++) { const k = i / n, nx = px + (ex - px) * k, ny = py + (ey - py) * k + (i < n ? (Math.random() - 0.5) * 26 : 0); FX.line(lx, ly, nx, ny, i % 2 ? '#8ff' : '#fff', 0.35); lx = nx; ly = ny; }
+              FX.ring(ex, ey, 26, '#14c8c8'); B.hitEnemy(e, e === group[0] ? 'heavy' : 'medium', { h });
+              px = ex; py = ey;
+            }
+            FX.blip(300, 0.2);
+          }
+          h.d.air = null; h.d.hover = false;
+        }
+        return;
+      }
       if (a) { a.t += dt; h.vy = 0; if (a.t > 1.2 || h.ko) { h.d.air = null; h.d.hover = false; } }
     },
-    onSwapOut(B, h) { h.d.air = null; h.d.hover = false; }
+    onSwapOut(B, h) { h.d.air = null; h.d.hover = false; h.d.tapQ = null; }
   };
 
-  // ---- Michael Winslow: six superlight sounds on everything in range, then a medium blast in a longer range ----
+  // ---- Michael Winslow: Rambo with sound effects. Six piercing sound-effect "bullets" (superlight, they pass through everything), then a wide cone "KA-BOOM!" (medium) ----
   H.vox = {
     attack(B, h) {
-      h.d.seq = { n: 0, t: 0 }; h.busy = 6 * h.def.burstTime + h.def.blastTime; h.d.lockMove = true;
-      FX.say(h, D.text.voxBursts[0], 1);
+      const d = h.def; autoFace(B, h, d.blastRange);
+      h.d.seq = { n: 0, t: 0 }; h.busy = 6 * d.burstTime + d.blastTime; h.d.lockMove = true;
     },
     update(B, h, dt) {
       const q = h.d.seq; if (!q) return;
-      q.t -= dt;
-      if (q.t <= 0) {
-        if (q.n < 6) {
-          setAnim(h, 'burst', h.busy); q.t = h.def.burstTime; q.n++;
-          for (const e of B.inRange(h.x, h.y - 30, h.def.range, { dy: 90 })) B.hitEnemy(e, 'superlight', { h });
-          FX.ring(h.x, h.y - 36, h.def.range, '#c9f'); FX.blip(1200 + q.n * 100, 0.03, 0.02);
-        } else {
-          setAnim(h, 'blast', h.def.blastTime); FX.say(h, D.text.voxBursts[1], 1);
-          for (const e of B.inRange(h.x, h.y - 30, h.def.blastRange, { dy: 140 })) B.hitEnemy(e, 'medium', { h });
-          FX.ring(h.x, h.y - 36, h.def.blastRange, '#f6f'); FX.blip(140, 0.2);
-          h.d.seq = null; h.d.lockMove = false;
+      const d = h.def; q.t -= dt;
+      if (q.t > 0) return;
+      if (q.n < 6) {
+        const word = D.text.voxSounds[q.n % D.text.voxSounds.length];
+        setAnim(h, 'burst', h.busy); q.t = d.burstTime; q.n++;
+        const sy = h.y - 38, sx = h.x + h.face * 18, spread = (Math.random() - 0.5) * 70;
+        B.addProj({ x: sx, y: sy, vx: h.face * 560, vy: spread, friendly: true, kind: 'sound', tier: 'superlight', srcInfo: { h }, life: d.range / 560, r: 9, pierce: true, word,
+          draw(ctx, p) { ctx.save(); ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#102'; ctx.strokeText(p.word, p.x, p.y); ctx.fillStyle = '#fe4'; ctx.fillText(p.word, p.x, p.y); ctx.restore(); } });
+        FX.blip(900 + q.n * 110, 0.03, 0.02);
+      } else {
+        setAnim(h, 'blast', d.blastTime); h.d.seq = null; h.d.lockMove = false;
+        const f = h.face, R = d.blastRange, cx = h.x + f * 14, cy = h.y - 36, k = 0.6;
+        for (const e of B.enemies) {
+          if (e.dead || e.hidden) continue;
+          const dx = (e.x - cx) * f; if (dx < -e.w / 2 || dx > R) continue;
+          if (Math.abs((e.y - e.h / 2) - cy) <= 26 + Math.max(0, dx) * k + e.h / 2) B.hitEnemy(e, 'medium', { h });
         }
+        B.addProj({ x: cx, y: cy, vx: 0, vy: 0, friendly: true, kind: 'cone', life: 0.45, r: 0, pierce: true, onHit() {}, draw(ctx, p) {
+          const a = Math.min(1, p.t / 0.12), fade = Math.max(0, 1 - p.t / 0.45); ctx.save(); ctx.translate(cx, cy); ctx.scale(f, 1);
+          ctx.globalAlpha = 0.55 * fade; ctx.fillStyle = '#fd6'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(R * a, -(26 + R * a * k)); ctx.lineTo(R * a, 26 + R * a * k); ctx.closePath(); ctx.fill();
+          ctx.globalAlpha = 0.8 * fade; ctx.strokeStyle = '#f84'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.globalAlpha = fade; ctx.font = 'bold 20px monospace'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#300'; ctx.strokeText('KA-BOOM!', R * 0.55, -6); ctx.fillStyle = '#ff4'; ctx.fillText('KA-BOOM!', R * 0.55, -6); ctx.restore(); } });
+        FX.blip(120, 0.25);
       }
     },
     onSwapOut(B, h) { h.d.seq = null; h.d.lockMove = false; }

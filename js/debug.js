@@ -30,7 +30,7 @@ window.Debug = (function () {
     if (a === 'car' && G.scene === 'battle') Battle.car.cond = 99;
     if (a === 'kill' && G.scene === 'battle') for (const e of Battle.enemies) if (e.def.group !== 'boss') Battle.killEnemy(e);
     if (a === 'boss' && G.scene === 'battle' && Battle.boss) { Battle.boss.hidden = false; Battle.killEnemy(Battle.boss); }
-    if (a === 'gate') { P.endgame.seanBeaten = P.endgame.pigeonBeaten = true; add(0, 0); }
+    if (a === 'gate') { P.endgame.seanBeaten = P.endgame.stadiumBeaten = P.endgame.londonBeaten = P.endgame.pigeonBeaten = true; add(0, 0); }
     if (a === 'hide') el().hidden = true;
     render();
   }

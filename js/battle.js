@@ -12,7 +12,7 @@ window.Battle = (function () {
     const W = G.W, gy = D.physics.groundY;
     B.P = P; B.world = worldId; B.wd = D.worlds[worldId];
     B.mode = D.modes[P.mode] || D.modes.easy;
-    B.W = W; B.gy = gy; B.t = 0; B.result = null; B.endT = 0; B.paused = false;
+    B.W = W; B.gy = gy; B.t = 0; B.titleBanner = null; B.result = null; B.endT = 0; B.paused = false;
     B.car = { x: W / 2, w: D.car.width, h: D.car.height, cond: D.car.start, slows: [], freeze: 0, flash: 0, dmgFlash: 0 };
     B.enemies = []; B.projs = []; B.agents = []; B.echoes = []; B.cage = 0; B.bossDefs = [];
     B.shake = 0; B.hitStop = 0; B.carNums = [];
@@ -50,6 +50,11 @@ window.Battle = (function () {
     const wd = B.wd, groups = ['swarm', 'squad', 'elite', 'mini'];
     const home = {}, guest = {};
     for (const g of groups) { home[g] = []; guest[g] = []; }
+    if (wd.anyEnemy) { // every enemy from the worlds the player has open (no bosses or spawned minions; mini bosses included), all equally likely
+      const open = window.Runner.openWorlds(B.P); B.anyPool = [];
+      for (const id in D.enemies) { const e = D.enemies[id]; if (!['swarm', 'squad', 'elite', 'mini'].includes(e.group) || !open.includes(e.home) || e.home === B.world) continue; home[e.group].push(id); B.anyPool.push(id); }
+      B.pool = { home, guest }; return;
+    }
     for (const id in D.enemies) {
       const e = D.enemies[id];
       if (!home[e.group]) continue;
@@ -108,9 +113,9 @@ window.Battle = (function () {
         let id;
         if (fam) { id = fam[famIdx++ % fam.length]; }
         else {
-          id = pickFrom(h.g); if (!id) break;
+          id = B.wd.anyEnemy ? pick(B.anyPool) : pickFrom(h.g); if (!id) break;
           const famName = D.enemies[id].family;
-          if (famName && h.g === 'squad') { fam = Object.keys(D.enemies).filter(k => D.enemies[k].family === famName); famIdx = fam.indexOf(id) + 1; }
+          if (famName && h.g === 'squad' && !B.wd.anyEnemy) { fam = Object.keys(D.enemies).filter(k => D.enemies[k].family === famName); famIdx = fam.indexOf(id) + 1; }
         }
         list.push(id);
       }
@@ -271,7 +276,7 @@ window.Battle = (function () {
     // car repair
     for (let i = c.slows.length - 1; i >= 0; i--) { c.slows[i] -= dt; if (c.slows[i] <= 0) c.slows.splice(i, 1); }
     if (c.freeze > 0) c.freeze -= dt;
-    else c.cond = Math.min(D.car.max, c.cond + D.car.repairPerSec * (1 - D.car.slowPerStack * c.slows.length) * dt);
+    else c.cond = Math.min(D.car.max, c.cond + D.car.repairPerSec * (B.wd.repairMult || 1) * (1 - D.car.slowPerStack * c.slows.length) * dt);
     c.dmgFlash = Math.max(0, c.dmgFlash - dt);
     if (c.cond >= D.car.max && !B.bossWorld) { B.win(); return; }
     // boss spawn
@@ -341,7 +346,7 @@ window.Battle = (function () {
     updateEnemies(dt);
     updateProjs(dt);
     if (B.boss && B.boss.dead && !B.bossDown) { B.bossDown = true; B.bossDownT = 0; }
-    if (B.bossDown) { B.bossDownT += dt; if (B.bossDownT > 1.6) B.win(); }
+    if (B.bossDown) { B.bossDownT += dt; if (B.bossDownT > 0.9) B.win(); }
   };
   function updateEnemies(dt) {
     const hh = B.hero();
@@ -384,7 +389,7 @@ window.Battle = (function () {
     const sx = e.x + e.face * e.w / 2, sy = e.y - e.h * 0.6;
     const sp = opts.speed || (kind === 'bullet' ? 300 : kind === 'cannon' ? 220 : 200);
     const dx = tx - sx, dy = ty - sy, d = Math.hypot(dx, dy) || 1;
-    return B.addProj({ x: sx, y: sy, vx: dx / d * sp, vy: dy / d * sp, kind, tier, src: e, half: !!e.half, r: kind === 'cannon' || kind === 'bubble' ? 7 : 4, life: 5, slow: kind === 'goo' || kind === 'hotfix' });
+    return B.addProj({ x: sx, y: sy, vx: dx / d * sp, vy: dy / d * sp, kind, tier, src: e, half: !!e.half, r: kind === 'cannon' || kind === 'bubble' ? 7 : kind === 'football' ? 6 : 4, life: 5, slow: kind === 'goo' || kind === 'hotfix' });
   };
   function updateProjs(dt) {
     const hh = B.hero(), hb = B.heroBox(hh), c = B.car;
@@ -432,7 +437,7 @@ window.Battle = (function () {
     } else if (k === 'cannon' || k === 'bomb' || k === 'bubble') {
       FX.boom(p.x, p.y, 20); B.ko(h, k);
     } else if (k === 'goo') {
-      h.pin = 3; FX.text(h.x, h.y - h.h, 'pinned!', '#8f8');
+      h.pin = 3; FX.text(h.x, h.y - h.h, 'webbed!', '#dfe8ff');
     } else if (k === 'zap') { // Wizard's cat zap
       if (p.onHero) p.onHero(p, h);
     } else { FX.spark(p.x, p.y, 'light'); } // blasts, hotfix, bolts are simply blocked
@@ -492,7 +497,15 @@ window.Battle = (function () {
     FX.drawBubbles(ctx, W);
     ctx.restore();
     drawHUD(ctx);
-    if (B.t < 2.5 && !B.result) { ctx.save(); ctx.globalAlpha = Math.min(1, 2.5 - B.t); ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 18px monospace'; ctx.textAlign = 'center'; ctx.fillText(B.bossWorld ? 'BEAT THE BOSS TO LEAVE' : 'PROTECT THE DELOREAN', W / 2, 120); ctx.font = 'bold 9px monospace'; ctx.fillStyle = '#fff'; ctx.fillText(B.bossWorld ? 'the DeLorean repairs, but you only leave by winning' : 'it repairs 1% a second - at 100% you jump', W / 2, 136); ctx.restore(); }
+    if (B.titleBanner && B.t < B.titleBanner.until) { // place-and-year title that pops up at the bottom as the round starts
+      const k = B.titleBanner.until - B.t, a = Math.min(1, (B.titleBanner.dur - k) * 4, k), pop = Math.min(1, (B.titleBanner.dur - k) * 5), parts = B.titleBanner.text.split(', '), year = parts.pop();
+      const nm = parts.join(', ').toUpperCase(), oy = (1 - pop) * 30;
+      ctx.save(); ctx.globalAlpha = Math.max(0, a); ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, G.H - 62 + oy, W, 40);
+      ctx.font = 'bold 20px monospace'; const w1 = ctx.measureText(nm).width; ctx.font = 'bold 16px monospace'; const w2 = ctx.measureText(year).width, x0 = W / 2 - (w1 + 18 + w2) / 2;
+      ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = 'bold 20px monospace'; ctx.fillText(nm, x0, G.H - 36 + oy);
+      ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 16px monospace'; ctx.fillText(year, x0 + w1 + 18, G.H - 36 + oy); ctx.restore();
+    }
+    if (B.t < 2.5 && !B.result) { ctx.save(); ctx.globalAlpha = Math.min(1, 2.5 - B.t); ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 18px monospace'; ctx.textAlign = 'center'; ctx.fillText(B.bossWorld ? 'BEAT THE BOSS TO LEAVE' : 'PROTECT THE DELOREAN', W / 2, 120); ctx.font = 'bold 9px monospace'; ctx.fillStyle = '#fff'; ctx.fillText(B.bossWorld ? 'the DeLorean repairs, but you only leave by winning' : 'it repairs ' + (D.car.repairPerSec * (B.wd.repairMult || 1)) + '% a second - at 100% you jump', W / 2, 136); ctx.restore(); }
     if (B.bossDown && !B.result) { ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 20px monospace'; ctx.textAlign = 'center'; ctx.fillText('BOSS DEFEATED!', W / 2, 120); }
     if (B.result === 'lose') { ctx.fillStyle = 'rgba(0,0,0,' + Math.min(0.6, B.endT * 0.4) + ')'; ctx.fillRect(0, 0, W, G.H); }
     if (B.result === 'win') { ctx.fillStyle = 'rgba(255,255,255,' + Math.min(0.9, B.endT * 0.6) + ')'; ctx.fillRect(0, 0, W, G.H); }
@@ -599,7 +612,7 @@ window.Battle = (function () {
       else { const res = Assets.resolve(h.def.sprite, anim, h.def.main); key = res.key; fx = res.fx; }
     }
     let tint = null;
-    if (fx === 'tint' && h.pin > 0) tint = 'rgba(120,255,120,.35)';
+    if (fx === 'tint' && h.pin > 0) tint = 'rgba(235,240,255,.45)';
     if (h.isEcho && !h.dark) tint = 'rgba(160,200,255,.35)';
     if (h.dark) tint = 'rgba(20,0,40,.6)';
     if (h.id === 'claude' && h.fieldTime > D.heroes.claude.glitchAfter && !h.isEcho && !/glitch$/.test(key || '')) tint = 'rgba(255,0,0,.45)';
@@ -607,12 +620,11 @@ window.Battle = (function () {
     if (h.ko) tint = 'rgba(0,0,0,.45)';
     const swapping = !h.isEcho && B.swapT > 0;
     Assets.draw(ctx, key, h.x, h.y, size, h.animT, { flip: h.face < 0, color: h.def.color, label: h.animal ? h.animal : (h.def.short || (h.def.short = h.def.name.split(' ').pop())), rot: fx === 'ko' ? (h.face < 0 ? 1.4 : -1.4) : 0, w: giant ? 70 : h.animal ? D.animals[h.animal].w : 30, alpha: fx === 'flash' && Math.floor(B.t * 16) % 2 ? 0.35 : swapping ? 0.4 + 0.6 * (B.swapT / D.swapOut) : alpha, tint });
-    if (h.d.glow) { ctx.save(); ctx.globalAlpha = 0.25 + 0.1 * Math.sin(B.t * 8); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(h.x, h.y - size / 2, 22, size / 2 + 4, 0, 0, 7); ctx.fill(); ctx.restore(); }
     if (h.isEcho) return;
     ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center';
     if (h.ko) { ctx.fillStyle = '#f55'; ctx.fillText('KO - SWAP', h.x, h.y - size - 6); }
     else if (h.stun > 0) { ctx.fillStyle = '#ff0'; ctx.fillText('stunned', h.x, h.y - size - 6); }
-    else if (h.pin > 0) { ctx.fillStyle = '#8f8'; ctx.fillText('pinned', h.x, h.y - size - 6); }
+    else if (h.pin > 0) { ctx.fillStyle = '#dfe8ff'; ctx.fillText('webbed', h.x, h.y - size - 6); }
     if (B.cage > 0) { ctx.strokeStyle = '#f33'; ctx.lineWidth = 2; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(h.x + i * 8, h.y - size - 4); ctx.lineTo(h.x + i * 8, h.y); ctx.stroke(); } ctx.strokeRect(h.x - 18, h.y - size - 4, 36, size + 4); }
     if (h.id === 'djbooboo' && B.djLocked()) { FX.bubble(ctx, h.x, h.y - size - 14, D.text.flash, B.W); }
     if (h.id === 'vox' && B.voxLocked) { ctx.fillStyle = '#f9f'; ctx.fillText('LOCKED (Dark Helmet)', h.x, h.y - size - 16); }
@@ -626,10 +638,12 @@ window.Battle = (function () {
     }
     if (p.draw) return p.draw(ctx, p);
     const key = 'fx_' + p.kind;
-    if (Assets.has(key)) { Assets.draw(ctx, key, p.x, p.y + p.r * 2, p.r * 4, p.t, { flip: p.vx < 0 }); return; }
-    const col = { bullet: '#ff0', cannon: '#c6f', bomb: '#333', goo: '#8f4', bubble: '#9ef', blast: '#f6c', hotfix: '#4cf', bolt: '#6f6', zap: '#f0f', blaster: '#6cf', arrow: '#fa0', potion: '#a3f' }[p.kind] || '#fff';
+    // shots point the way they travel (aimed up or down tilts them)
+    const rot = !['bullet', 'arrow', 'blaster', 'bolt', 'hotfix', 'blast', 'zap', 'football'].includes(p.kind) ? 0 : p.vx < 0 ? -Math.atan2(p.vy, -p.vx) : Math.atan2(p.vy, p.vx);
+    if (Assets.has(key)) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(rot || 0); Assets.draw(ctx, key, 0, p.r * 2, p.r * 4, p.t, { flip: p.vx < 0 }); ctx.restore(); return; }
+    const col = { bullet: '#ff0', cannon: '#c6f', bomb: '#333', goo: '#8f4', bubble: '#9ef', blast: '#f6c', hotfix: '#4cf', bolt: '#6f6', zap: '#f0f', blaster: '#6cf', arrow: '#fa0', potion: '#a3f', football: '#8a4a1a' }[p.kind] || '#fff';
     ctx.fillStyle = col;
-    if (p.kind === 'blaster' || p.kind === 'arrow') ctx.fillRect(p.x - 6, p.y - 1, 12, 3);
+    if (p.kind === 'blaster' || p.kind === 'arrow') { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.atan2(p.vy, p.vx) || 0); ctx.fillRect(-6, -1, 12, 3); ctx.restore(); }
     else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
   }
   function drawHUD(ctx) {
@@ -657,12 +671,14 @@ window.Battle = (function () {
       const h = B.squad[i], x = 6 + i * 38, y = 30;
       ctx.fillStyle = i === B.ai ? '#ffd23f' : '#333'; ctx.fillRect(x - 1, y - 1, 34, 34);
       if (!Assets.drawFull) {}
-      if (Assets.has(h.def.sprite + '_portrait')) Assets.draw(ctx, h.def.sprite + '_portrait', x + 16, y + 32, 32, 0, {});
+      if (h.animal && Assets.has('animal_' + h.animal + '_idle')) { // transformed: the animal's face replaces the hero's
+        ctx.save(); ctx.beginPath(); ctx.rect(x, y, 32, 32); ctx.clip(); ctx.fillStyle = '#556'; ctx.fillRect(x, y, 32, 32);
+        const asz = h.animal === 'tiger' ? 60 : 46; Assets.draw(ctx, 'animal_' + h.animal + '_idle', x + 16, y + 34, asz, 0, {}); ctx.restore();
+      } else if (Assets.has(h.def.sprite + '_portrait')) Assets.draw(ctx, h.def.sprite + '_portrait', x + 16, y + 32, 32, 0, {});
       else { ctx.fillStyle = h.def.color; ctx.fillRect(x, y, 32, 32); ctx.fillStyle = '#fff'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center'; ctx.fillText(h.def.name.split(' ').pop().slice(0, 6), x + 16, y + 19); }
       const cdMax = h.def.cooldown || 0;
       if (h.cd > 0 && cdMax) { ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x, y, 32, 32 * h.cd / cdMax); ctx.fillStyle = '#fff'; ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center'; ctx.fillText(Math.ceil(h.cd), x + 16, y + 28); }
       if (h.ko) { ctx.fillStyle = 'rgba(255,0,0,.5)'; ctx.fillRect(x, y, 32, 32); }
-      if (h.animal) { ctx.fillStyle = '#fff'; ctx.font = '8px monospace'; ctx.textAlign = 'center'; ctx.fillText(h.animal, x + 16, y + 8); }
     }
     // boss bar
     if (B.boss && !B.boss.gone) Bosses.drawBar(ctx, B);

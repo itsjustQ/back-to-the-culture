@@ -119,12 +119,8 @@ window.Bosses = (function () {
     init(e) { e.st.t = 3; e.at = 2; },
     update(e, dt) {
       const b = B();
-      // Boss Sean is uninterruptible (no stun, flee or cancel) and keeps pressure on: he walks up to the DeLorean and hits it between his special moves
-      const near = approach(e, b.carEdge(e), dt, e.def.speed); e.face = e.x < b.car.x ? 1 : -1;
-      if (near) {
-        e.at -= dt;
-        if (e.at <= 0) { e.at = e.def.meleeRate; hold(e, 'attack'); b.dmgCar(e.def.meleeTier); FX.spark(b.carEdge(e), b.gy - 30, e.def.meleeTier); FX.text(e.x, e.y - e.h - 6, 'MEETING INVITE', '#f66'); }
-      }
+      // Boss Sean is uninterruptible (no stun, flee or cancel). He stays back at his spot and keeps using his abilities.
+      approach(e, b.W - PARK(), dt, e.def.speed); e.face = -1;
       if (e.st.hold > 0) { e.st.hold -= dt; e.anim = e.st.ha; }
       e.st.t -= dt;
       if (e.st.t > 0) return;
@@ -220,8 +216,19 @@ window.Bosses = (function () {
   };
   // ---- Manannan (King’s Quest): cat zap, smoke teleports toward the car, 2 s potion wind-up (3 x medium) ----
   X.wizard = {
-    init(e) { e.st.ph = 'zap'; e.st.t = 2; },
+    init(e) { e.st.ph = 'zap'; e.st.t = 2; e.st.cd = 1.5; },
     update(e, dt) {
+      X.wizard.update0(e, dt);
+      const b = B(), s = e.st, h = b.hero();
+      // Whenever the hero is not a cat (or any animal) he keeps trying to turn them into one
+      s.cd -= dt; if (s.hz > 0) { s.hz -= dt; e.anim = 'zap'; }
+      if (!h.animal && !h.ko && s.cd <= 0 && !(e.windup > 0) && !e.reprog) {
+        s.cd = e.def.catRate || 2.5; s.hz = 0.4; faceTo(e, h); e.anim = 'zap';
+        const sx = e.x, sy = e.y - 50, dx = h.x - sx, dy = (h.y - 30) - sy, d = Math.hypot(dx, dy) || 1;
+        b.addProj({ x: sx, y: sy, vx: dx / d * 200, vy: dy / d * 200, kind: 'zap', tier: 'light', r: 6, life: 3, onHero: (p, hh) => { hh.animal = 'cat'; hh.animalT = 5; FX.puff(hh.x, hh.y); FX.text(hh.x, hh.y - 50, 'meow', '#fff'); } });
+      }
+    },
+    update0(e, dt) {
       const b = B(), s = e.st, h = b.hero();
       const homeX = e.x < b.car.x ? PARK() : b.W - PARK();
       if (s.ticks > 0) { s.tt -= dt; if (s.tt <= 0) { s.ticks--; s.tt = 0.4; b.dmgCar(e.def.tier); } }
@@ -363,10 +370,10 @@ window.Bosses = (function () {
     update(e, dt) {
       const b = B(), s = e.st, h = b.hero();
       if (e.reprog) { Heroes.updateReprogram(b, e, dt); return; }
-      if (e.hidden) { s.away -= dt; if (s.away <= 0) { e.hidden = false; e.hp = e.maxHp / 2; s.returned = true; s.form = 'dragon'; e.weight = 4; FX.say(e, D.text.sorcererReturn, 2.5); e.x = R() < 0.5 ? 30 : b.W - 30; } return; }
+      if (e.hidden) { s.away -= dt; if (s.away <= 0) { e.hidden = false; e.hp = e.maxHp / 2; s.returned = true; s.form = 'wizard'; s.zap = 1; e.weight = formWeight.wizard; FX.say(e, D.text.sorcererReturn, 2.5); e.x = R() < 0.5 ? 30 : b.W - 30; } return; }
       // form: stays a wizard while you are not an animal (or a cat); else his health decides
       const pct = e.hp / e.maxHp;
-      let f = s.returned ? 'dragon' : (!h.animal || h.animal === 'cat') ? 'wizard' : pct > 0.6 ? 'winged' : 'cobra';
+      let f = (!h.animal || h.animal === 'cat') ? 'wizard' : s.returned ? 'dragon' : pct > 0.6 ? 'winged' : 'cobra';
       if (f !== s.form) { s.form = f; FX.puff(e.x, e.y); }
       e.weight = formWeight[s.form]; e.anim = s.form === 'wizard' ? 'move' : s.form;
       if (s.form === 'wizard') {

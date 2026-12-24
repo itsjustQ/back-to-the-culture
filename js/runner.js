@@ -13,7 +13,9 @@ window.Runner = (function () {
       if (!w.debris.length) continue;
       if (w.endgame) {
         if (id === 'jersey' && P.unlocked.includes('dad')) out.push(id);
-        if (id === 'jls' && P.endgame.seanBeaten) out.push(id);
+        if (id === 'stadium' && P.endgame.seanBeaten) out.push(id);
+        if (id === 'london' && P.endgame.stadiumBeaten) out.push(id);
+        if (id === 'jls' && P.endgame.londonBeaten) out.push(id);
         continue;
       }
       if (!w.owner || P.unlocked.includes(w.owner)) out.push(id);
@@ -75,7 +77,7 @@ window.Runner = (function () {
     const rc = D.runner;
     if (R.crashed || R.gateHit) {
       R.crashT += dt; if (R.gateHit) R.whiteT += dt;
-      if (R.crashT > (R.gateHit ? 2.2 : 1.4)) R.done = true;
+      if (R.crashT > (R.gateHit ? 2.2 : 1.9)) R.done = true;
       return;
     }
     R.t += dt;
@@ -119,7 +121,7 @@ window.Runner = (function () {
     if (R.portalT > 0) R.portalT -= dt;
   };
   function crash(o) {
-    R.crashed = o; R.crashT = 0; FX.blip(70, 0.4, 0.06);
+    R.crashed = o; R.crashT = 0; R.crashDir = R.laneF < 0.99 ? -1 : R.laneF > 1.01 ? 1 : (Math.random() < 0.5 ? -1 : 1); FX.blip(70, 0.4, 0.06);
     if (o.type === 'debris') R.result = D.debris[o.id].world;
     else if (o.type === 'sentry') R.result = R.randomWorld(R.P, true);
     else R.result = R.randomWorld(R.P, false);
@@ -167,14 +169,22 @@ window.Runner = (function () {
     // the DeLorean
     const cp = proj(0, R.laneF);
     const key = R.crashed ? 'car_wrecked' : 'car_drive';
-    if (Assets.has(key)) Assets.draw(ctx, key, cp.x, cp.y + 6, 60, R.t, {});
+    if (R.crashed) { // the DeLorean tumbles out the side of the time stream and fades away
+      const k = Math.min(1, R.crashT / 1.5), dir = R.crashDir || 1;
+      ctx.save(); ctx.translate(cp.x + dir * k * k * 300, cp.y + 6 - Math.sin(k * Math.PI) * 50);
+      ctx.rotate(dir * k * 7); const sc = 1 - k * 0.55; ctx.scale(sc, sc); ctx.globalAlpha = Math.max(0, 1 - k * k * 0.9);
+      if (Assets.has('car_drive')) Assets.draw(ctx, k < 0.15 ? 'car_drive' : (Assets.has('car_wrecked') ? 'car_wrecked' : 'car_drive'), 0, 0, 60, R.t, {});
+      ctx.restore();
+      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,' + (0.7 * (1 - k)) + ')'; ctx.lineWidth = 2;
+      for (let i = 0; i < 14; i++) { const a = i * 0.45 + R.crashT * 3, r0 = 20 + k * 120, r1 = r0 + 30 + k * 40; ctx.beginPath(); ctx.moveTo(cp.x + Math.cos(a) * r0, cp.y - 28 + Math.sin(a) * r0 * 0.6); ctx.lineTo(cp.x + Math.cos(a) * r1, cp.y - 28 + Math.sin(a) * r1 * 0.6); ctx.stroke(); }
+      ctx.restore();
+    } else if (Assets.has(key)) Assets.draw(ctx, key, cp.x, cp.y + 6, 60, R.t, {});
     else {
       ctx.fillStyle = R.crashed ? '#555' : '#1aa6a6'; ctx.fillRect(cp.x - 36, cp.y - 34, 72, 30);
       ctx.fillStyle = '#ccd'; ctx.fillRect(cp.x - 30, cp.y - 42, 60, 8);
       ctx.fillStyle = '#6cf'; ctx.fillRect(cp.x - 30, cp.y - 22, 14, 5); ctx.fillRect(cp.x + 16, cp.y - 22, 14, 5);
       ctx.fillStyle = '#ff8a20'; if (!R.crashed) for (let i = 0; i < 3; i++) ctx.fillRect(cp.x - 24 + i * 20, cp.y - 4, 8, 4 + Math.random() * 6);
     }
-    if (R.crashed) { const k = Math.min(1, R.crashT * 2); ctx.fillStyle = 'rgba(255,120,0,' + (1 - k) + ')'; ctx.beginPath(); ctx.arc(cp.x, cp.y - 30, 30 + k * 60, 0, 7); ctx.fill(); }
     if (R.portalT > 0) { ctx.fillStyle = 'rgba(180,0,255,' + R.portalT + ')'; ctx.fillRect(0, 0, W, H); }
     // HUD
     ctx.fillStyle = '#fff'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'left';
@@ -182,7 +192,9 @@ window.Runner = (function () {
     ctx.textAlign = 'right'; ctx.fillText('DIST ' + R.score + (R.gateOpen ? ' / ' + D.runner.gate : ''), W - 10, 18);
     ctx.textAlign = 'center'; ctx.fillStyle = '#aaa'; ctx.font = '9px monospace';
     if (R.t < 3) ctx.fillText('swipe or tap left/right (arrow keys) to change lanes', W / 2, 36);
-    if (R.crashed) { ctx.fillStyle = '#ff0'; ctx.font = 'bold 16px monospace'; ctx.fillText('CRASH!', W / 2, 70); }
+    if (R.crashed) { // fade to red when the Terminator gets you, white for everything else
+      const k = Math.max(0, Math.min(1, (R.crashT - 0.5) / 1.2)); ctx.fillStyle = (R.crashed.type === 'sentry' ? 'rgba(200,0,0,' : 'rgba(255,255,255,') + k + ')'; ctx.fillRect(0, 0, W, H);
+    }
     if (R.gateHit) { ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, R.whiteT) + ')'; ctx.fillRect(0, 0, W, H); }
   };
   return R;

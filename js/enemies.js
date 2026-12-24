@@ -43,6 +43,24 @@ window.Enemies = (function () {
       if (approach(e, b.carEdge(e), dt, sp)) { faceCar(e); attackCycle(e, dt, e.def.rate, 0, () => b.dmgCar(e.def.tier, { half: e.half })); }
     }
   };
+  // ---- tackler: runs at the car, crouches (heavy hits cancel it), then lunges into it ----
+  E.tackler = {
+    update(e, dt) {
+      if (pre(e, dt)) return;
+      const b = B(), edge = b.carEdge(e);
+      if (e.st.lunge > 0) {
+        e.anim = 'attack'; faceCar(e); e.st.lunge -= dt;
+        e.x += Math.sign(edge - e.x) * Math.min(Math.abs(edge - e.x), 380 * dt);
+        if (e.st.lunge <= 0 || Math.abs(edge - e.x) < 4) { e.st.lunge = 0; b.dmgCar(e.def.tier, { half: e.half }); FX.spark(b.car.x + (e.x < b.car.x ? -1 : 1) * b.car.w / 2, b.gy - 24, 'medium'); e.at = e.def.rate; }
+        return;
+      }
+      if (e.blocked > 0) { e.anim = 'move'; return; }
+      if (e.windup > 0 || Math.abs(edge - e.x) < 120) {
+        faceCar(e); if (e.windup <= 0) e.anim = 'idle';
+        attackCycle(e, dt, e.def.rate, 0.4, () => { e.st.lunge = 0.35; });
+      } else approach(e, edge, dt);
+    }
+  };
   // ---- spooklings: drift to the car; scared and blue while Pac-Man is mega ----
   E.ghost = {
     update(e, dt) {

@@ -82,6 +82,15 @@ window.Screens = (function () {
     frame(ctx, dt) {
       const a = S.scene.a; S.scene.ct += dt; Input.mode = 'menu';
       if (!Assets.drawFull(ctx, a.art || 'ui_opening', G.W, G.H, 0.5)) bg(ctx);
+      if (Array.isArray(a.lines[0])) { // dialogue: [speaker, line] pairs shown one at a time, previous line dimmed above
+        const wrap = (s, w, size) => { ctx.font = 'bold ' + size + 'px monospace'; const out = []; let cur = ''; for (const wd of s.split(' ')) { const t = cur ? cur + ' ' + wd : wd; if (ctx.measureText(t).width > w && cur) { out.push(cur); cur = wd; } else cur = t; } out.push(cur); return out; };
+        const i = Math.min(S.scene.i, a.lines.length - 1), cur = a.lines[i], col = D.text.speakerColors[cur[0]] || '#fff';
+        if (i > 0) { const pv = a.lines[i - 1]; wrap(pv[0] + ': ' + pv[1], 560, 10).slice(0, 3).forEach((l, k) => txt(ctx, l, G.W / 2, 50 + k * 14, 10, '#888')); }
+        ctx.fillStyle = 'rgba(0,0,0,.65)'; ctx.fillRect(G.W / 2 - 300, 120, 600, 150); ctx.strokeStyle = col; ctx.strokeRect(G.W / 2 - 300 + 0.5, 120.5, 599, 149);
+        txt(ctx, cur[0].toUpperCase(), G.W / 2 - 284, 146, 14, col, 'left');
+        wrap(cur[1], 560, 14).forEach((l, k) => txt(ctx, l, G.W / 2 - 284, 174 + k * 22, 14, '#fff', 'left'));
+        txt(ctx, (i + 1) + ' / ' + a.lines.length, G.W / 2 + 284, 262, 9, '#777', 'right');
+      } else
       for (let i = 0; i <= S.scene.i && i < a.lines.length; i++) txt(ctx, a.lines[i], G.W / 2, 60 + i * 26, i === S.scene.i ? 13 : 11, i === S.scene.i ? '#fff' : '#999');
       txt(ctx, 'tap for the next line', G.W / 2, G.H - 14, 9, '#777');
       const shown = (performance.now() - S.wall0) / 1000 > 0.6;
@@ -89,6 +98,32 @@ window.Screens = (function () {
       if (shown && Input.keyPressed.Escape) { a.next(); return; }
       if (Input.taps.length || Input.btn.attack.pressed || Input.keyPressed.Enter || Input.keyPressed.Space) {
         S.scene.i++; if (S.scene.i >= a.lines.length) a.next();
+      }
+    }
+  };
+  // ---------- ending slideshow: a picture per slide with narration under it ----------
+  S.ending = {
+    enter() { S.ending.i = 0; S.ending.t = 0; S.ending.prev = null; Assets.preload(['ending_']); },
+    frame(ctx, dt) {
+      Input.mode = 'menu'; const E = S.ending, sl = D.text.endingSlides, cur = sl[E.i]; E.t += dt;
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, G.W, G.H);
+      const ph = G.H - 64, pw = ph * 640 / 360, px = (G.W - pw) / 2;
+      const drawPic = (key, alpha) => { ctx.save(); ctx.globalAlpha = alpha; const a = Assets.byKey[key]; if (a && a.ok) ctx.drawImage(a.img, 0, 0, a.frameW, a.frameH, Math.round(px), 0, Math.round(pw), Math.round(ph)); ctx.restore(); };
+      const k = Math.min(1, E.t / 0.6);
+      if (E.prev && k < 1) drawPic(E.prev.art, 1);
+      drawPic(cur.art, E.prev && k < 1 ? k : 1);
+      // narration strip
+      ctx.fillStyle = '#000'; ctx.fillRect(0, ph, G.W, G.H - ph);
+      const words = cur.text.split(' '); ctx.font = 'bold 13px monospace'; const lines = []; let c = '';
+      for (const w of words) { const t2 = c ? c + ' ' + w : w; if (ctx.measureText(t2).width > G.W - 60 && c) { lines.push(c); c = w; } else c = t2; } lines.push(c);
+      lines.forEach((l, i) => txt(ctx, l, G.W / 2, ph + 24 + i * 18, 13, '#fff'));
+      if (cur.big && E.t > 1.2) { ctx.save(); ctx.globalAlpha = Math.min(1, (E.t - 1.2) / 0.8); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(px, ph / 2 - 34, pw, 62); txt(ctx, cur.big.toUpperCase(), G.W / 2, ph / 2 + 12, 30, '#ffd23f'); ctx.restore(); }
+      txt(ctx, (E.i + 1) + ' / ' + sl.length, G.W - 12, G.H - 8, 8, '#555', 'right');
+      const shown = (performance.now() - S.wall0) / 1000 > 0.6;
+      if (shown && btn(ctx, G.W - 80, 8, 70, 24, 'SKIP \u25b6\u25b6')) { go('title'); return; }
+      if (E.t > 0.5 && (Input.taps.length || Input.btn.attack.pressed || Input.keyPressed.Enter || Input.keyPressed.Space)) {
+        if (E.i + 1 >= sl.length) { go('title'); return; }
+        E.prev = cur; E.i++; E.t = 0;
       }
     }
   };
@@ -161,6 +196,7 @@ window.Screens = (function () {
   S.card = {
     frame(ctx, dt) {
       t += dt; const wd = D.worlds[G.P.world];
+      if (D.text.worldIntros && D.text.worldIntros[G.P.world]) return S.startBattle(); // those rounds open with a dialogue pause and a bottom title instead
       if (!Assets.drawFull(ctx, 'titlecard_' + G.P.world, G.W, G.H, null, 0, 0, 'contain')) {
         ctx.fillStyle = '#000'; ctx.fillRect(0, 0, G.W, G.H);
         const parts = wd.card.split(', '), year = parts.pop();
@@ -176,7 +212,24 @@ window.Screens = (function () {
   S.startBattle = function () {
     const P = G.P;
     Battle.start(P, P.world, { squad: S.fixedSquad(P) || P.squad });
+    const wi = D.text.worldIntros && D.text.worldIntros[P.world];
+    if (wi) return go('worldintro', { lines: wi, next: () => { Battle.titleBanner = { text: D.worlds[P.world].card, until: Battle.t + 3.2, dur: 3.2 }; go('battle'); } });
     go('battle');
+  };
+  // ---------- pause before the action: the round's background and squad, frozen, with a line of dialogue (then the title banner pops up and the round starts) ----------
+  S.worldintro = {
+    enter(a) { S.worldintro.a = a; S.worldintro.i = 0; S.worldintro.t0 = performance.now(); },
+    frame(ctx, dt) {
+      const a = S.worldintro.a; Input.mode = 'menu'; Battle.draw(ctx);
+      const cur = a.lines[S.worldintro.i], col = D.text.speakerColors[cur[0]] || '#fff';
+      const wrap = (s, w, size) => { ctx.font = 'bold ' + size + 'px monospace'; const out = []; let c = ''; for (const wd of s.split(' ')) { const t2 = c ? c + ' ' + wd : wd; if (ctx.measureText(t2).width > w && c) { out.push(c); c = wd; } else c = t2; } out.push(c); return out; };
+      const fs = cur[1].length > 250 ? 12 : 14, lh = fs + 6, ls = wrap(cur[1], 560, fs), bh = 38 + ls.length * lh, by = Math.max(96, 262 - bh);
+      ctx.fillStyle = 'rgba(0,0,0,.78)'; ctx.fillRect(G.W / 2 - 300, by, 600, bh); ctx.strokeStyle = col; ctx.strokeRect(G.W / 2 - 300 + 0.5, by + 0.5, 599, bh - 1);
+      txt(ctx, cur[0].toUpperCase(), G.W / 2 - 284, by + 22, 13, col, 'left');
+      ls.forEach((l, k) => txt(ctx, l, G.W / 2 - 284, by + 46 + k * lh, fs, '#fff', 'left'));
+      if (a.lines.length > 1) txt(ctx, (S.worldintro.i + 1) + ' / ' + a.lines.length, G.W / 2 + 284, by + bh - 8, 9, '#777', 'right');
+      if ((performance.now() - S.worldintro.t0) / 1000 > 0.4 && (Input.taps.length || Input.keyPressed.Enter || Input.keyPressed.Space || Input.btn.attack.pressed)) { S.worldintro.i++; S.worldintro.t0 = performance.now(); if (S.worldintro.i >= a.lines.length) a.next(); }
+    }
   };
   // ---------- battle ----------
   S.battle = {
@@ -185,7 +238,7 @@ window.Screens = (function () {
       if (S.paused) { Battle.draw(ctx); return S.pauseMenu(ctx); }
       if (Input.tapIn(G.W - 34, 0, 34, 26) || Input.keyPressed.Escape || Input.keyPressed.KeyP) { S.paused = true; return; }
       Battle.update(dt); Battle.draw(ctx);
-      if (Battle.result === 'win' && Battle.endT > 1.4) S.roundWon();
+      if (Battle.result === 'win' && Battle.endT > (Battle.bossWorld ? 0.7 : 1.4)) S.roundWon();
       if (Battle.result === 'lose' && Battle.endT > 2.2) go('lost');
     }
   };
@@ -199,13 +252,16 @@ window.Screens = (function () {
   };
   S.roundWon = function () {
     const P = G.P, wd = D.worlds[P.world];
+    if (P.world === 'london') P.endgame.londonBeaten = true;
+    if (P.world === 'stadium') P.endgame.stadiumBeaten = true; // no boss here: surviving until the DeLorean repairs clears it
     if (wd.boss) {
       if (!P.bossesBeaten.includes(wd.boss)) P.bossesBeaten.push(wd.boss);
       if (P.world === 'jersey') P.endgame.seanBeaten = true;
       if (P.world === 'jls') P.endgame.pigeonBeaten = true;
-      if (P.world === 'amazon') { P.endgame.finished = true; persist(); return go('scene', { lines: D.text.ending, art: 'ui_ending', next: () => go('title') }); }
+      if (P.world === 'amazon') { P.endgame.finished = true; persist(); return go('ending'); }
     }
     P.rounds++; persist();
+    if (P.world === 'jls') return go('scene', { lines: D.text.pigeonBeaten, art: 'ui_ending', next: () => go('breather') });
     go('breather');
   };
   // ---------- break between a won round and the runner ----------
@@ -213,10 +269,10 @@ window.Screens = (function () {
     enter() { S.breather.t = 0; },
     frame(ctx, dt) {
       const P = G.P; S.breather.t += dt; Input.mode = 'menu'; bg(ctx);
-      txt(ctx, 'ROUND COMPLETE!', G.W / 2, 70, 20, '#ffd23f');
-      txt(ctx, 'The DeLorean is repairing... take a breath.', G.W / 2, 104, 10, '#fff');
-      txt(ctx, 'Next: the runner. Swipe or tap left / right to change lanes.', G.W / 2, 126, 9, '#aaa');
-      txt(ctx, 'Collected so far: ' + P.total, G.W / 2, 148, 9, '#9cf');
+      txt(ctx, 'ENTERING THE HIGHWAY', G.W / 2, 64, 18, '#ffd23f');
+      txt(ctx, 'TO THE DANGER ZONE', G.W / 2, 94, 18, '#ffd23f');
+      txt(ctx, 'Ready?', G.W / 2, 128, 12, '#fff');
+      txt(ctx, 'Collected so far: ' + P.total, G.W / 2, 150, 9, '#9cf');
       if (btn(ctx, G.W / 2 - 80, 170, 160, 34, 'SAVE', {})) go('slots', { mode: 'save', back: 'breather' });
       if (btn(ctx, G.W / 2 - 80, 212, 160, 40, 'READY \u25b6', { col: '#2a6a2a', size: 14 })) { Runner.start(P); go('runner'); }
     }
@@ -254,9 +310,9 @@ window.Screens = (function () {
     for (const u of D.unlocks) if (P.total >= u.at && !P.unlocked.includes(u.hero)) { P.unlocked.push(u.hero); newly.push(u.hero); }
     persist();
     if (R.gateHit) {
-      // 5000 reached: no run results, no reveal, no squad select. Story beat, then straight into the fight.
+      // 5000 reached: no run results, no reveal, no squad select. Straight to the Amazon intro dialogue, then the fight.
       P.endgame.gateSeen = true; persist();
-      return go('scene', { lines: D.text.gate, art: 'ui_ending', next: () => { S.preloadRound(P, S.fixedSquad(P) || P.squad); go('card'); } });
+      S.preloadRound(P, S.fixedSquad(P) || P.squad); return go('card'); // card -> Amazon intro dialogue -> fight
     }
     go('runresult', { before, newly, gate: R.gateHit });
   };
@@ -269,7 +325,6 @@ window.Screens = (function () {
       const col = a.gate ? '#000' : '#fff';
       txt(ctx, 'Cartridges +' + Runner.got.cart + '   VHS +' + Runner.got.vhs + '   Distance ' + Runner.score, G.W / 2, 150, 11, col);
       txt(ctx, 'Collected this playthrough: ' + a.before + ' \u2192 ' + P.total, G.W / 2, 172, 11, col);
-      txt(ctx, Runner.crashed ? 'You crashed into: ' + crashName(Runner.crashed) : '', G.W / 2, 196, 10, a.gate ? '#000' : '#f9c');
       if (t > 0.8 && (btn(ctx, G.W / 2 - 70, 230, 140, 30, 'NEXT') || Input.keyPressed.Enter)) {
         if (a.newly.length) go('reveal', { list: a.newly.slice() }); else go('squad');
       }
@@ -299,7 +354,7 @@ window.Screens = (function () {
       }
       if (showArt && ct > 2 + hd.words.length * 0.7) {
         txt(ctx, 'tap to continue', G.W / 2, G.H - 14, 9, '#777');
-        if (Input.taps.length || Input.keyPressed.Enter) { a.list.shift(); if (a.list.length) go('reveal', a); else go('squad'); }
+        if (Input.taps.length || Input.keyPressed.Enter) { a.list.shift(); const after = () => { if (a.list.length) go('reveal', a); else go('squad'); }; const j = D.text.joins && D.text.joins[id]; if (j) go('scene', { lines: j, next: after }); else after(); }
       }
     }
   };
