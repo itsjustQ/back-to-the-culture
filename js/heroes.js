@@ -352,10 +352,17 @@ window.Heroes = (function () {
     for (let i = B.agents.length - 1; i >= 0; i--) {
       const a = B.agents[i]; a.t += dt; a.zap -= dt;
       const tgt = B.nearest(a.x, a.y, 9999);
-      if (tgt) { a.x += Math.sign(tgt.x - a.x) * Math.min(Math.abs(tgt.x - a.x) - 30, 90 * dt) || 0; }
-      if (a.zap <= 0) {
-        a.zap = d.agentEvery;
-        if (tgt) { FX.line(a.x, a.y, tgt.x, tgt.y - tgt.h / 2, '#6ff', 0.15); B.hitEnemy(tgt, tgt.kinds.includes('robot') ? d.agentRobotTier : d.agentTier, { h: a.h, mult: a.mult, noBonus: true }); }
+      // agents float (up, down or sideways) right up to their target and hit it in melee
+      if (tgt) {
+        const tx = tgt.x - Math.sign(tgt.x - a.x || 1) * Math.min(24, tgt.w / 2 + 8), ty = tgt.y - tgt.h / 2 - 16; // hover beside the target's upper body
+        const dx = tx - a.x, dy = ty - a.y, dist = Math.hypot(dx, dy), step = Math.min(dist, (d.agentSpeed || 90) * dt);
+        if (dist > 0.5) { a.x += dx / dist * step; a.y += dy / dist * step; }
+        const reach = Math.hypot(tgt.x - a.x, (tgt.y - tgt.h / 2) - a.y) <= (d.agentReach || 40) + tgt.w / 2;
+        if (a.zap <= 0 && reach) {
+          a.zap = d.agentEvery;
+          FX.puff(tgt.x, tgt.y - tgt.h / 2); FX.blip(300, 0.04);
+          B.hitEnemy(tgt, tgt.kinds.includes('robot') ? d.agentRobotTier : d.agentTier, { h: a.h, mult: a.mult, noBonus: true });
+        }
       }
       if (a.t >= a.life) { B.agents.splice(i, 1); FX.puff(a.x, a.y + 20); }
     }

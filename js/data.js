@@ -112,7 +112,7 @@ window.DATA = {
       cooldown: 8, shoutTier: 'light', bannerChance: 0.05, crossfade: 3, lockLow: 51, lockHigh: 80, good: ['human'],
       shouts: ['Boo boo, boo boo', 'Are you not entertained?', 'Black in America'] },
     dad: { name: 'Michael Scott Winslow', look: "Michael Scott Winslow (Dad): as in the design doc and his reference pictures", sprite: 'hero_dad', main: 'swat', words: ['Michael', 'Scott', 'Winslow'], weight: 2, jump: 85, speed: 150, color: '#d04040',
-      swatRange: 64, swatTier: 'light', swatGood: ['animal'], swatTime: 0.45, summonTime: 0.45, maxAgents: 5, agentLife: 10, agentEvery: 2, agentTier: 'light', agentRobotTier: 'medium' },
+      swatRange: 64, swatTier: 'light', swatGood: ['animal'], swatTime: 0.45, summonTime: 0.45, maxAgents: 5, agentLife: 10, agentSpeed: 90, agentReach: 40, agentEvery: 2, agentTier: 'light', agentRobotTier: 'medium' },
     claude: { name: 'Claude', look: "Claude: rolling orange starburst blob with stretchy tendrils", sprite: 'hero_claude', main: 'hit', walkAnim: 'roll', words: ['Claude'], weight: 3, jump: 90, speed: 140, color: '#e07a3a',
       grabRange: 200, range: 70, slamRange: 110, pullRange: 170, windup: 0.8, grabTime: 0.45, jabTime: 0.34, slamTime: 0.45, good: ['robot'], reprogramChance: 0.2, glitchAfter: 15 }
   },
