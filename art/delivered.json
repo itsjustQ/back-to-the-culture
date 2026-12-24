@@ -3826,5 +3826,11 @@
   "frameW": 64,
   "frameH": 64,
   "status": "done"
+ },
+ "art/effects/fx_firering.png": {
+  "frames": 6,
+  "frameW": 128,
+  "frameH": 128,
+  "status": "done"
  }
 }
