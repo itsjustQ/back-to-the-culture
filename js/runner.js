@@ -104,6 +104,9 @@ window.Runner = (function () {
       const q = R.objs[i]; if (q.type !== 'cart' && q.type !== 'vhs') continue;
       if (obst.some(o => o.lane === q.lane && q.d < o.d + 30 && o.d - q.d < VIEW_GAP)) q.dead = true;
     }
+    // only one pickup per row: a tape if the row has one, otherwise one cartridge
+    const mine = R.objs.slice(n0).filter(o => (o.type === 'cart' || o.type === 'vhs') && !o.dead);
+    if (mine.length > 1) { const keep = mine.find(o => o.type === 'vhs') || pick(mine); for (const o of mine) if (o !== keep) o.dead = true; }
     for (let i = R.objs.length - 1; i >= 0; i--) if (R.objs[i].dead) R.objs.splice(i, 1);
   }
   function spawnRowRaw() {
