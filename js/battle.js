@@ -417,7 +417,7 @@ window.Battle = (function () {
         const dx = e.x - hh.x;
         const towardCar = Math.sign(B.car.x - e.x);
         if (Math.abs(dx) < half && Math.sign(-dx) === towardCar && Math.abs(e.x - B.car.x) > Math.abs(hh.x - B.car.x) - 2) {
-          if (e.weight > w) { // too heavy to stop: the hero gets pushed back
+          if (e.weight > w || (e.st && e.st.lunge > 0)) { // too heavy to stop (or mid-tackle: shoves every hero): the hero gets pushed back
             const nx = e.x + towardCar * half;
             hh.x = Math.max(12, Math.min(B.W - 12, nx));
             if (Math.abs(hh.x - e.x) < half - 0.5) e.x = hh.x - towardCar * half; // pinned against the edge: the enemy stops instead
@@ -489,7 +489,7 @@ window.Battle = (function () {
     const w = B.heroWeight(h);
     const k = p.kind;
     if (p.src && !(h.def.catchesBullets && !h.animal)) (p.src.hurtIds = p.src.hurtIds || {})[h.id] = true;
-    if (k === 'bullet') {
+    if (k === 'bullet' || k === 'football') { // footballs count as bullets
       if (h.def.catchesBullets && !h.animal) { FX.text(h.x, h.y - h.h - 4, 'caught!', '#ffd23f'); h.anim = 'catch'; h.animT = 0; return; }
       if (w >= 4) { FX.spark(p.x, p.y, 'superlight'); return; }
       h.bullets++;

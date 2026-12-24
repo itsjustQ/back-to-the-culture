@@ -54,7 +54,6 @@ window.Enemies = (function () {
         if (e.st.lunge <= 0 || Math.abs(edge - e.x) < 4) {
           e.st.lunge = 0; e.at = e.def.rate;
           if (Math.abs(edge - e.x) < 8) { b.dmgCar(e.def.tier, { half: e.half }); FX.spark(b.car.x + (e.x < b.car.x ? -1 : 1) * b.car.w / 2, b.gy - 24, 'medium'); } // only if he actually reached the DeLorean
-          else FX.text(e.x, e.y - e.h - 6, 'stopped!', '#fff'); // somebody was in the way
         }
         return;
       }
