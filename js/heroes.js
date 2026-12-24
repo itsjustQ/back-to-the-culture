@@ -217,7 +217,7 @@ window.Heroes = (function () {
         if (a.n <= 3) { setAnim(h, 'air_punch', d.stepTime); if (t) B.hitEnemy(t, 'light', { h }); }
         else {
           // slow shoulder tap: he charges for a beat, then the electricity arcs through everyone in the group in front of him
-          setAnim(h, 'tap', d.tapTime || 0.9); h.busy = d.tapTime || 0.9; a.t = 0; FX.text(h.x + h.face * 14, h.y - 78, 'Hey', '#8ff', 1.0); h.d.tapQ = { t: d.tapCharge || 0.55, tgt: t, spark: 0 };
+          setAnim(h, 'tap', d.tapTime || 0.9); h.busy = d.tapTime || 0.9; a.t = 0; B.say(h, 'Hey', 1.0); // speech bubble h.d.tapQ = { t: d.tapCharge || 0.55, tgt: t, spark: 0 };
         }
         return;
       }
