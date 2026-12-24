@@ -3754,5 +3754,11 @@
   "frameW": 640,
   "frameH": 360,
   "status": "done"
+ },
+ "art/heroes/hero_docbrown_idle.png": {
+  "frames": 4,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
  }
 }
