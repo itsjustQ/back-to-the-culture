@@ -45,9 +45,9 @@ window.DATA = {
     cost: { swarm: 1, squad: 2, elite: 5, mini: 10 },
     baseGapAt0: 10, baseGapZeroAtStars: 6, perCost: 0.5,
     guestChance: 0.2,        // 1 in 5 enemies may be a guest
-    guestGroupWeight: 0,     // a group the world's own cast lacks rolls at this share of its odds (all-guest halves stay rare)
+    guestGroupWeight: 0,     // a group the world’s own cast lacks rolls at this share of its odds (all-guest halves stay rare)
     // to-tune generosity knobs (mode.firstWave = seconds before the first wave, mode.walkMult = enemy movement speed)
-    firstWaveGroups: ['swarm', 'squad'], // no elite or mini boss in a round's first wave
+    firstWaveGroups: ['swarm', 'squad'], // no elite or mini boss in a round’s first wave
     bigRampTime: 45,         // elite and mini boss odds ramp from 0 to full over the first 45 s of a round
     bossDelay: { easy: 15, medium: 25, hard: 25 }, // seconds before a boss enters
     maxOnField: 40           // safety cap for phones
@@ -59,7 +59,7 @@ window.DATA = {
     laneSwitchTime: 0.12,
     gate: 5000,
     portalChance: 0.07, portalGap: 170,   // portal pairs: chance per row, distance between entry and exit
-    // draw size [height, width] at the DeLorean's lane (the runner car is 60 tall / ~112 wide)
+    // draw size [height, width] at the DeLorean’s lane (the runner car is 60 tall / ~112 wide)
     size: {
       cart: [22, 26], vhs: [28, 36], sentry: [150, 112], portal: [84, 64], parked: [52, 112],
       debris: {
@@ -98,9 +98,9 @@ window.DATA = {
       range: 54, zipRange: 400, stepTime: 0.34, zipTime: 0.3, tapTime: 0.9, tapCharge: 0.55, tapRange: 220 },
     vox: { name: 'Michael Winslow', look: "Michael Winslow: Black comedian and sound-effects master in his 40s, short neat fade, trimmed mustache, police officer uniform with blue shirt, badge, black tie and cap, holding a microphone; confident expression, normal proportions", sprite: 'hero_vox', main: 'burst', words: ['Michael', 'Winslow'], weight: 2, jump: 85, speed: 145, color: '#3a3a44',
       range: 340, blastRange: 250, burstTime: 0.17, blastTime: 0.55 },
-    mike: { name: 'Michael Scott', look: "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug", sprite: 'hero_mike', main: 'joke', words: ['Michael', 'Scott'], weight: 2, jump: 80, speed: 135, color: '#e0c020',
+    mike: { name: 'Michael Scott', look: "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug", sprite: 'hero_mike', main: 'joke', words: ['Michael', 'Scott'], weight: 2, jump: 80, speed: 135, color: '#e0c020',
       jokeTier: 'light', jokeRange: 260, cooldown: 5, beatTier: 'superlight', beatMin: 0.6, beatMax: 4, beatPerPx: 0.012,
-      jokes: ['Ho ho ho, pimp', "That's what she said", 'Well, well, well, how the turntables', 'No, God, no! Please no!'] },
+      jokes: ['Ho ho ho, pimp', "That’s what she said", 'Well, well, well, how the turntables', 'No, God, no! Please no!'] },
     djbooboo: { name: 'DJ Boo Boo', look: "DJ Boo Boo: as in the design doc and his reference pictures", sprite: 'hero_djbooboo', main: 'shout', words: ['DJ', 'Boo', 'Boo'], weight: 2, jump: 85, speed: 145, color: '#3060ff',
       cooldown: 8, shoutTier: 'light', bannerChance: 0.05, crossfade: 3, lockLow: 51, lockHigh: 80, good: ['human'],
       shouts: ['Boo boo, boo boo', 'Are you not entertained?', 'Black in America'] },
@@ -160,7 +160,7 @@ window.DATA = {
     linebacker: { name: 'Linebacker', kinds: ['human'], hp: 3, weight: 3, group: 'swarm', home: 'stadium', guest: [], beh: 'tackler', tier: 'medium', rate: 2.6, speed: 120, w: 40, h: 78, drawH: 90, color: '#c0262c' },
     quarterback:{ name: 'Quarterback', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'stadium', guest: [], beh: 'shooter', tier: 'light', proj: 'football', range: 240, rate: 2.4, speed: 80, w: 30, h: 72, drawH: 82, color: '#2a56c8' },
     bikethief:  { name: 'Bike Thief', kinds: ['human'], hp: 2, weight: 2, group: 'elite', home: 'jersey', guest: [], beh: 'melee', tier: 'light', rate: 2.2, speed: 200, slowAfterHop: 90, color: '#3a6' },
-    popsinger:  { name: 'Pop Singer', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'singer', tier: 'medium', range: 330, windup: 3, rate: 7, maxAlive: { easy: 2, medium: 3, hard: 3 }, speed: 55, line: "it's now live on Amazon Music", color: '#f6c' },
+    popsinger:  { name: 'Pop Singer', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'singer', tier: 'medium', range: 330, windup: 3, rate: 7, maxAlive: { easy: 2, medium: 3, hard: 3 }, speed: 55, line: "it’s now live on Amazon Music", color: '#f6c' },
     engineer:   { name: 'Software Engineer', kinds: ['human', 'robot'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'shooter', tier: 'light', proj: 'hotfix', range: 220, rate: 3, speed: 55, color: '#48c' },
     // ---- bosses (group boss; own health; never guest or follow) ----
     shogun:      { name: 'Sho’nuff', drawH: 96, kinds: ['human'], hpRaw: 250, weight: 4, group: 'boss', beh: 'shogun', tier: 'medium', speed: 70, w: 50, h: 76, color: '#b01010' },
@@ -186,7 +186,7 @@ window.DATA = {
     office:    { name: 'Scranton office', bgFloor: 333, card: 'Scranton, Pennsylvania, 2005', type: 'street', owner: 'mike', cast: ['dale', 'jen'], sky: '#b8b8a0', ground: '#6a6a5a', debris: ['cubicle', 'dumpster'] },
     djayz:     { name: 'D-JAYZ app', bgFloor: 322, card: 'D-JAYZ, 2006', type: 'real', owner: 'djbooboo', cast: ['popsinger', 'cuprobot'], sky: '#101830', ground: '#203050', debris: ['turntable', 'headphones'] },
     jersey:    { name: 'South Jersey', card: 'South Jersey, 1980s', type: 'real', owner: 'dad', closed: true, endgame: true, cast: ['bikethief'], boss: 'brothersean', summoner: true, sky: '#a0b8d0', ground: '#5a7040', debris: ['devilstatue', 'husky'] },
-    stadium:   { name: "O'Shields-Stevenson Stadium", card: "O'Shields-Stevenson Stadium, 1993", type: 'real', owner: 'dad', closed: true, endgame: true, cast: ['linebacker', 'quarterback'], sky: '#1a2038', ground: '#2f6a2a', debris: ['football', 'fbhelmet'] },
+    stadium:   { name: "O’Shields-Stevenson Stadium", card: "O’Shields-Stevenson Stadium, 1993", type: 'real', owner: 'dad', closed: true, endgame: true, cast: ['linebacker', 'quarterback'], sky: '#1a2038', ground: '#2f6a2a', debris: ['football', 'fbhelmet'] },
     london:    { name: 'London presentation stage', card: 'London, 2019', type: 'real', owner: 'dad', closed: true, endgame: true, cast: [], anyEnemy: true, repairMult: 0.5, sky: '#10121e', ground: '#3a2a20', debris: ['lightning', 'presscreen'] },
     jls:       { name: 'Jack London Square', card: 'Jack London Square, Oakland, 2024', type: 'real', owner: 'dad', closed: true, endgame: true, cast: ['pigeon', 'cuprobot'], boss: 'bosspigeon', sky: '#90b0d8', ground: '#7a6a5a', debris: ['ferry', 'cobblestone'] },
     amazon:    { name: 'Amazon offices', card: 'Amazon offices, San Francisco, 2025', type: 'real', owner: 'dad', closed: true, endgame: true, cast: ['popsinger', 'engineer'], boss: 'bosssean', sky: '#c0d8f0', ground: '#8090a0', debris: [] },
@@ -232,60 +232,60 @@ window.DATA = {
     voxBursts: ['Pew pew pew', 'Ka-boom!'],
     voxSounds: ['PEW', 'RAT-TAT', 'BRRRT', 'ZAP', 'PING', 'BANG'],
     sorcererReturn: 'I was hiding under the floorboards.',
-    fired: "You're fired",
+    fired: "You’re fired",
     cupLine: 'Connected successfully',
     // Opening story: [speaker, line] pairs. Speaker colours below. Edit freely.
     speakerColors: { 'Optimus': '#e8403a', 'Doc Brown': '#8fc8ff', 'Maverick': '#ffcf3f', 'Rambo': '#8fbf5a', 'Bruce Leroy': '#ff9a3c', 'Leroy': '#ff9a3c', 'Pac-Man': '#ffe24a', 'Miles': '#e0303c', 'Michael Winslow': '#5aa0ff', 'Michael Scott': '#d8c24a', 'Claude': '#d97757', 'DJ Boo Boo': '#b05cff', 'Michael Scott Winslow': '#f2f2f2' },
     // Dialogue shown over the frozen round start (before the action), then the place-and-year title pops up at the bottom
     worldIntros: {
-      jersey: [['Michael Scott Winslow', "This isn't a movie. But I know this place. This is Jersey! Where I grew up!"]],
+      jersey: [['Michael Scott Winslow', "This isn’t a movie. But I know this place. This is Jersey! Where I grew up!"]],
       amazon: [
-        ['Michael Scott Winslow', "I don't understand, this is my old job at Amazon Music. What could possibly be here?"],
+        ['Michael Scott Winslow', "I don’t understand, this is my old job at Amazon Music. What could possibly be here?"],
         ['Doc Brown', 'This is a music company, correct?'],
-        ['Michael Scott', "That's what he said."],
+        ['Michael Scott', "That’s what he said."],
         ['Doc Brown', 'Hear that?'],
         ['DJ Boo Boo', 'Hear what?'],
-        ['Doc Brown', "This is a music company but there's no music playing. There's no music in music."],
+        ['Doc Brown', "This is a music company but there’s no music playing. There’s no music in music."],
         ['Maverick', 'So?'],
-        ['Doc Brown', 'So imagine we were all run by the same people? Imagine there was no game in games, no toy in toys, no movie in movies.'],
+        ['Doc Brown', 'So imagine we were all run by the same people. Imagine there was no game in games, no toy in toys, no movie in movies.'],
         ['Pac-Man', 'What are you saying?'],
         ['Doc Brown', 'Michael, imagine if your old boss got a promotion.'],
         ['Michael Winslow', 'Kablam!'],
         ['Optimus', 'It would be the end of us all.'],
-        ['Michael Scott Winslow', "I fought to put music in this office and I can fight for games, movies and toys too. I'll get this company run how it should be run and tell everyone-"],
+        ['Michael Scott Winslow', "I fought to put music in this office and I can fight for games, movies and toys too. I’ll get this company run how it should be run and tell everyone-"],
         ['SFX', '*SLAM*'],
-        ['???', "You're not doing anything of the sort, Michael."],
+        ['???', "You’re not doing anything of the sort, Michael."],
         ['Michael Scott Winslow', 'Sean. Not my brother, my boss.'],
-        ['Boss Sean', "I can't have you walking around here, challenging me because you have experience, integrating any novel ideas, or doing things efficiently. What do you know about managing in a multi-trillion dollar company? You're just a poor kid from Jersey. I'm shutting you down right here, right now, and I'm downsizing your team, again."],
-        ['Doc Brown', "He locked us inside the DeLorean! We can't break out to help you! It's just you, DJ Boo Boo and Claude, Mike! Take him down!"],
+        ['Boss Sean', "I can’t have you walking around here, challenging me because you have experience, integrating any novel ideas, or doing things efficiently. What do you know about managing in a multi-trillion dollar company? You’re just a poor kid from Jersey. I’m shutting you down right here, right now, and I’m downsizing your team, again."],
+        ['Doc Brown', "He locked us inside the DeLorean! We can’t break out to help you! It’s just you, DJ Boo Boo and Claude, Mike! Take him down!"],
         ['Everybody', 'Take him down!']
       ],
       jls: [['Michael Scott Winslow', 'I remember this day... That infamous moment...']],
       london: [['Michael Scott Winslow', 'As my uncle once said, "A true professional should be able to speak intelligently about any subject for 5 minutes."']],
-      stadium: [['Michael Scott Winslow', "I remember this day. It's the game we broke our 36 game losing streak! It's time to play football again!"]]
+      stadium: [['Michael Scott Winslow', "I remember this day. It’s the game we broke our 36-game losing streak! It’s time to play football again!"]]
     },
     // Scene after each hero unlock reveal, keyed by hero id: [speaker, line] pairs
     joins: {
       glowfist: [
         ['Rambo', 'Is this the hero who can save our worlds?'],
-        ['Doc Brown', 'Scanners are indicating that it has not.'],
-        ['Bruce Leroy', "I've defended my neighborhood from gangsters before, but recently I've had to fight some things you wouldn't believe."],
+        ['Doc Brown', 'Scanners are indicating that he is not.'],
+        ['Bruce Leroy', "I’ve defended my neighborhood from gangsters before, but recently I’ve had to fight some things you wouldn’t believe."],
         ['Optimus', 'This evil is a scourge on every world. We\u2019re traveling through time, space and universes to find the legendary hero who can stop it.'],
-        ['Leroy', 'A legendary hero? Who is the master?'],
-        ['Rambo', "We don't know. But we're going to find him and destroy whatever's causing this."],
-        ['Leroy', 'I will join you. It seems you could use the help of the last dragon.']
+        ['Bruce Leroy', 'A legendary hero? Who is the master?'],
+        ['Rambo', "We don’t know. But we’re going to find him and destroy whatever’s causing this."],
+        ['Bruce Leroy', 'I will join you. It seems you could use the help of the last dragon.']
       ],
       chompy: [
         ['Pac-Man', 'Oh no, not more of you!'],
         ['Bruce Leroy', 'More of us?'],
-        ['Pac-Man', "I used to be able to eat my pellets with only the occasional ghost interrupting me! Now I've had to deal with monsters, wizards, robots, martial artists and super heroes while I'm just trying to have lunch! Be gone!"],
-        ['Optimus', "We've all had to go through these hardships. We're on a mission to find the hero who has the ability to solve this."],
-        ['Pac-Man', "Let me join! I'll do anything to get back to eating!"]
+        ['Pac-Man', "I used to be able to eat my pellets with only the occasional ghost interrupting me! Now I’ve had to deal with monsters, wizards, robots, martial artists and superheroes while I’m just trying to have lunch! Be gone!"],
+        ['Optimus', "We’ve all had to go through these hardships. We’re on a mission to find the hero who has the ability to solve this."],
+        ['Pac-Man', "Let me join! I’ll do anything to get back to eating!"]
       ],
       voltrunner: [
-        ['Miles', 'Woah! Who are you guys?'],
-        ['Optimus', "We're from another universe. We're on a mission to save the multiverse."],
-        ['Miles', "Your version of saving the universe doesn't involve killing my dad, right?"],
+        ['Miles', 'Whoa! Who are you guys?'],
+        ['Optimus', "We’re from another universe. We’re on a mission to save the multiverse."],
+        ['Miles', "Your version of saving the universe doesn’t involve killing my dad, right?"],
         ['Maverick', 'What? No.'],
         ['Miles', 'Good. You have to let me help, to let me prove Miguel wrong! Plus, I have some experience saving the multiverse.'],
         ['Doc Brown', 'Welcome to the team, kid.']
@@ -302,7 +302,7 @@ window.DATA = {
         ['Michael Winslow', 'BRRRRT! ...Sorry. Can\u2019t help it.']
       ],
       mike: [
-        ['Michael Scott', 'Woah! Are you guys being held hostage by that giant robot? Blink once for yes, and I\u2019m pretty confident that there should be no nos.'],
+        ['Michael Scott', 'Whoa! Are you guys being held hostage by that giant robot? Blink once for yes, and I\u2019m pretty confident that there should be no nos.'],
         ['Maverick', 'What? No. We\u2019re trying to find a hero. In every universe bad stuff is leaking through and there\u2019s only one man who can stop it!'],
         ['Michael Scott', 'That\u2019s what she said! I must really be going psycho to be seeing you guys. What was in my drink?'],
         ['Bruce Leroy', 'This guy really stresses me out.'],
@@ -330,7 +330,7 @@ window.DATA = {
         ['DJ Boo Boo', 'If I can crossfade killer tracks, I don\u2019t see why I can\u2019t crossfade killers.']
       ],
       dad: [
-        ['Michael Scott Winslow', 'Woah! Optimus Prime? Doc Brown? Bruce Leroy? What are you all doing here?'],
+        ['Michael Scott Winslow', 'Whoa! Optimus Prime? Doc Brown? Bruce Leroy? What are you all doing here?'],
         ['Optimus', 'So this is the legendary hero.'],
         ['Michael Scott Winslow', 'You got it wrong! I\u2019m no hero! I don\u2019t have any powers!'],
         ['Doc Brown', 'The computer doesn\u2019t lie. You\u2019re fated to defeat this foe who is destroying our universes!'],
@@ -342,15 +342,15 @@ window.DATA = {
     },
     opening: [
       ['Optimus', 'Our worlds are on the brink of extinction. Some evil is tearing out the core of every game, toy and movie. Their integrity is threatening to collapse.'],
-      ['Doc Brown', "We're holding it together, but there's only one hero who can stop all of this."],
+      ['Doc Brown', "We’re holding it together, but there’s only one hero who can stop all of this."],
       ['Maverick', 'Who?'],
-      ['Doc Brown', "We don't know. I had the coordinates but we lost them when the DeLorean crashed."],
+      ['Doc Brown', "We don’t know. I had the coordinates but we lost them when the DeLorean crashed."],
       ['Maverick', 'So it\u2019s gone?'],
-      ['Doc Brown', "Not quite. The DeLorean's futuristic computer was able to transfer the data to game cartridges and VHS tapes before it was destroyed. A lot of them. Problem is they were scattered across the temporal highway, we'll have to gather them all again."],
+      ['Doc Brown', "Not quite. The DeLorean’s futuristic computer was able to transfer the data to game cartridges and VHS tapes before it was destroyed. A lot of them. The problem is they were scattered across the temporal highway, so we’ll have to gather them all again."],
       ['Maverick', 'And the DeLorean?'],
-      ['Doc Brown', "It'll take some time to repair. Even then, without my lab we'll be forced to jump into a dangerous zone, full of debris and villains. Cover me while I get it in working condition."],
+      ['Doc Brown', "It’ll take some time to repair. Even then, without my lab we’ll be forced to jump into a dangerous zone, full of debris and villains. Cover me while I get it into working condition."],
       ['Maverick', 'A highway to the danger zone, huh?'],
-      ['Rambo', "We'll fight off whatever threats roam around here. Then we'll find that hero and restore our worlds."],
+      ['Rambo', "We’ll fight off whatever threats roam around here. Then we’ll find that hero and restore our worlds."],
       ['Optimus', 'Our goal is set. Autobots, roll out!'],
       ['Maverick', '...Who?']
     ],
@@ -374,7 +374,7 @@ window.DATA = {
       { art: 'ending_03', text: 'They get to spend time with their family and friends,' },
       { art: 'ending_04', text: 'be free,' },
       { art: 'ending_05', text: 'do what they love,' },
-      { art: 'ending_06', text: 'with who they love,' },
+      { art: 'ending_06', text: 'with the people they love,' },
       { art: 'ending_07', text: 'some unbothered,' },
       { art: 'ending_08', text: 'some living life to the fullest,' },
       { art: 'ending_09', text: 'making accomplishments,' },
@@ -398,3 +398,34 @@ window.DATA = {
   for (const id in D.heroes) { const h = D.heroes[id]; h.sprite = h.sprite || 'hero_' + id; h.main = h.main || 'attack'; }
   for (const id in D.enemies) { const e = D.enemies[id]; e.sprite = e.sprite || (e.group === 'boss' ? 'boss_' : 'enemy_') + id; e.main = e.main || 'attack'; }
 })(window.DATA);
+
+// ---- story pacing: any long speech is broken into a few shorter lines of the same speaker, to be tapped through ----
+(function () {
+  const MAX = 90;
+  function chunks(text) {
+    const sents = text.match(/[^.!?]+(?:[.!?]+["')\u2019]*|$)\s*/g) || [text], out = [];
+    let cur = '';
+    const push = () => { if (cur.trim()) out.push(cur.trim()); cur = ''; };
+    for (let s of sents) {
+      s = s.trim(); if (!s) continue;
+      if (s.length > 135) { // a very long single sentence: break at commas
+        push();
+        const parts = s.split(/(?<=,)\s+/);
+        for (const pt of parts) { if (cur && (cur + ' ' + pt).length > MAX) push(); cur = cur ? cur + ' ' + pt : pt; }
+        continue;
+      }
+      if (cur && (cur + ' ' + s).length > MAX) push();
+      cur = cur ? cur + ' ' + s : s;
+    }
+    push(); return out;
+  }
+  function split(lines) {
+    const out = [];
+    for (const l of lines) { if (l[0] === 'SFX' || l[1].length <= MAX + 12) { out.push(l); continue; } chunks(l[1]).forEach(c => out.push([l[0], c])); }
+    return out;
+  }
+  const T = window.DATA.text;
+  T.opening = split(T.opening); T.pigeonBeaten = split(T.pigeonBeaten);
+  for (const k in T.joins) T.joins[k] = split(T.joins[k]);
+  for (const k in T.worldIntros) T.worldIntros[k] = split(T.worldIntros[k]);
+})();

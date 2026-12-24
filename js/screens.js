@@ -53,7 +53,7 @@ window.Screens = (function () {
       ms.forEach((m, i) => {
         const md = D.modes[m];
         if (btn(ctx, G.W / 2 - 240 + i * 165, 120, 150, 90, md.name.toUpperCase(), { size: 14 })) { G.P = Save.fresh(m); persist(); go('scene', { lines: D.text.opening, next: () => { G.P.seenOpening = true; persist(); go('squad'); } }); }
-        txt(ctx, 'stars ' + md.stars[0] + '-' + md.stars[1] + ', car dmg x' + md.carMult, G.W / 2 - 165 + i * 165, 228, 8, '#aaa');
+        txt(ctx, { easy: 'A relaxed ride', medium: 'The intended way', hard: 'For the brave' }[m] || '', G.W / 2 - 165 + i * 165, 228, 9, '#aaa');
       });
       if (btn(ctx, 10, 10, 60, 22, 'BACK')) go('title');
     }
@@ -202,7 +202,7 @@ window.Screens = (function () {
       });
       if (fixed) txt(ctx, 'The final squad is set.', G.W / 2, 216, 9, '#f9c');
       else if (S.dadMandatory(P)) txt(ctx, 'Michael Scott Winslow must be in the squad on his own maps.', G.W / 2, 216, 9, '#f9c');
-      else if (P.unlocked.includes('dad')) txt(ctx, 'Michael Scott Winslow is optional here (required only on his 3 maps).', G.W / 2, 216, 9, '#f9c');
+      else if (P.unlocked.includes('dad')) txt(ctx, 'Michael Scott Winslow is optional here (required only on his own maps).', G.W / 2, 216, 9, '#f9c');
       else { const nx = D.unlocks.find(u => !P.unlocked.includes(u.hero)); if (nx) txt(ctx, 'Next hero at ' + nx.at + ' collected', G.W / 2, 216, 9, '#9cf'); }
       const ready = S.squad.sel.length === 3 || (S.squad.sel.length > 0 && S.squad.sel.length === P.unlocked.length);
       if (btn(ctx, G.W - 170, G.H - 46, 150, 34, 'START \u25b6', { disabled: !ready, col: '#2a6a2a', size: 13 })) {
