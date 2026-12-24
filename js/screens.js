@@ -77,6 +77,27 @@ window.Screens = (function () {
     }
   };
 
+
+  // ---------- typewriter: text types itself out quickly; it slows down on punctuation and lingers on "..." ----------
+  const TW = { cache: {} };
+  function twTimes(text) { // cumulative reveal time (s) before each character appears
+    if (TW.cache[text]) return TW.cache[text];
+    const ts = []; let t = 0;
+    for (let i = 0; i < text.length; i++) {
+      ts.push(t); const c = text[i], nx = text[i + 1], pv = text[i - 1];
+      if (c === '.' && (nx === '.' || pv === '.')) t += 0.28;                 // each dot of an ellipsis hangs in the air
+      else if (c === '.' || c === '!' || c === '?') t += (nx === '"' || nx === "'") ? 0.02 : 0.14;
+      else if (c === ',' || c === ';' || c === ':' || c === '-') t += 0.07;
+      else t += 0.018;
+    }
+    ts.push(t); return (TW.cache[text] = ts);
+  }
+  function twCount(text, t) { const ts = twTimes(text); let n = 0; while (n < text.length && ts[n] <= t) n++; return n; }
+  function twDone(text, t) { return twCount(text, t) >= text.length; }
+  // draws wrapped lines `ls` (from the full text) showing only the first n characters
+  function twLines(ctx, ls, n, x, y0, lh, size, col) { let left = n; ls.forEach((l, k) => { const part = left > 0 ? l.slice(0, left) : ''; left -= l.length + 1; if (part) txt(ctx, part, x, y0 + k * lh, size, col, 'left'); }); }
+  let twTick = 0;
+  function twBlip(n) { if (n > twTick + 2) { FX.blip(520 + (n % 5) * 40, 0.012, 0.01); twTick = n; } if (n < twTick) twTick = n; }
   // ---------- story stage: the speakers' sprites stand over a darkened background; the current speaker is bright and bobbing ----------
   const STAGE_ALIAS = { 'Optimus': 'hauler', 'Optimus Prime': 'hauler', 'Maverick': 'ace', 'Rambo': 'commando', 'Bruce Leroy': 'glowfist', 'Leroy': 'glowfist', 'Pac-Man': 'chompy', 'Miles': 'voltrunner', 'Michael Winslow': 'vox', 'Michael Scott': 'mike', 'Claude': 'claude', 'DJ Boo Boo': 'djbooboo', 'Michael Scott Winslow': 'dad' };
   function stageKey(name) {
@@ -108,9 +129,10 @@ window.Screens = (function () {
   }
   // ---------- text scenes (opening / ending; placeholders until written) ----------
   S.scene = {
-    enter(a) { S.scene.a = a; S.scene.i = 0; S.scene.ct = 0; },
+    enter(a) { S.scene.a = a; S.scene.i = 0; S.scene.ct = 0; S.scene.lt = 0; S.scene.li = 0; },
     frame(ctx, dt) {
       const a = S.scene.a; S.scene.ct += dt; Input.mode = 'menu';
+      if (S.scene.li !== S.scene.i) { S.scene.li = S.scene.i; S.scene.lt = 0; } S.scene.lt += dt;
       if (!Assets.drawFull(ctx, a.art || 'ui_opening', G.W, G.H, 0.5)) bg(ctx);
       if (Array.isArray(a.lines[0])) { // dialogue: [speaker, line] pairs shown one at a time, previous line dimmed above
         const wrap = (s, w, size) => { ctx.font = 'bold ' + size + 'px monospace'; const out = []; let cur = ''; for (const wd of s.split(' ')) { const t = cur ? cur + ' ' + wd : wd; if (ctx.measureText(t).width > w && cur) { out.push(cur); cur = wd; } else cur = t; } out.push(cur); return out; };
@@ -121,7 +143,8 @@ window.Screens = (function () {
         if (i > 0) { const pv = a.lines[i - 1]; wrap(pv[0] + ': ' + pv[1], 560, 10).slice(0, 2).forEach((l, k) => txt(ctx, l, G.W / 2, 24 + k * 14, 10, '#888')); }
         ctx.fillStyle = 'rgba(0,0,0,.78)'; ctx.fillRect(G.W / 2 - 300, by, 600, bh); ctx.strokeStyle = col; ctx.strokeRect(G.W / 2 - 300 + 0.5, by + 0.5, 599, bh - 1);
         txt(ctx, cur[0].toUpperCase(), G.W / 2 - 284, by + 22, 13, col, 'left');
-        ls.forEach((l, k) => txt(ctx, l, G.W / 2 - 284, by + 46 + k * lh, fs, '#fff', 'left'));
+        const tn = twCount(cur[1], S.scene.lt); twBlip(tn); twLines(ctx, ls, tn, G.W / 2 - 284, by + 46, lh, fs, '#fff');
+        S.scene.typing = tn < cur[1].length;
         txt(ctx, (i + 1) + ' / ' + a.lines.length, G.W / 2 + 284, by + bh - 8, 9, '#777', 'right');
       } else
       for (let i = 0; i <= S.scene.i && i < a.lines.length; i++) txt(ctx, a.lines[i], G.W / 2, 60 + i * 26, i === S.scene.i ? 13 : 11, i === S.scene.i ? '#fff' : '#999');
@@ -130,6 +153,7 @@ window.Screens = (function () {
       if (shown && btn(ctx, G.W - 80, 8, 70, 24, 'SKIP \u25b6\u25b6')) { a.next(); return; }
       if (shown && Input.keyPressed.Escape) { a.next(); return; }
       if (Input.taps.length || Input.btn.attack.pressed || Input.keyPressed.Enter || Input.keyPressed.Space) {
+        if (S.scene.typing && Array.isArray(a.lines[0])) { S.scene.lt = 1e9; S.scene.typing = false; return; } // first tap finishes the line, the next one moves on
         S.scene.i++; if (S.scene.i >= a.lines.length) a.next();
       }
     }
@@ -149,12 +173,14 @@ window.Screens = (function () {
       ctx.fillStyle = '#000'; ctx.fillRect(0, ph, G.W, G.H - ph);
       const words = cur.text.split(' '); ctx.font = 'bold 13px monospace'; const lines = []; let c = '';
       for (const w of words) { const t2 = c ? c + ' ' + w : w; if (ctx.measureText(t2).width > G.W - 60 && c) { lines.push(c); c = w; } else c = t2; } lines.push(c);
-      lines.forEach((l, i) => txt(ctx, l, G.W / 2, ph + 24 + i * 18, 13, '#fff'));
+      const tn = twCount(cur.text, Math.max(0, E.t - 0.4)); twBlip(tn); E.typing = tn < cur.text.length; let left = tn;
+      lines.forEach((l, i) => { ctx.font = 'bold 13px monospace'; const wl = ctx.measureText(l).width, part = left > 0 ? l.slice(0, left) : ''; left -= l.length + 1; if (part) txt(ctx, part, G.W / 2 - wl / 2, ph + 24 + i * 18, 13, '#fff', 'left'); });
       if (cur.big && E.t > 1.2) { ctx.save(); ctx.globalAlpha = Math.min(1, (E.t - 1.2) / 0.8); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(px, ph / 2 - 34, pw, 62); txt(ctx, cur.big.toUpperCase(), G.W / 2, ph / 2 + 12, 30, '#ffd23f'); ctx.restore(); }
       txt(ctx, (E.i + 1) + ' / ' + sl.length, G.W - 12, G.H - 8, 8, '#555', 'right');
       const shown = (performance.now() - S.wall0) / 1000 > 0.6;
       if (shown && btn(ctx, G.W - 80, 8, 70, 24, 'SKIP \u25b6\u25b6')) { go('title'); return; }
       if (E.t > 0.5 && (Input.taps.length || Input.btn.attack.pressed || Input.keyPressed.Enter || Input.keyPressed.Space)) {
+        if (E.typing) { E.t = 1e4; E.typing = false; return; }
         if (E.i + 1 >= sl.length) { go('title'); return; }
         E.prev = cur; E.i++; E.t = 0;
       }
@@ -260,9 +286,11 @@ window.Screens = (function () {
       ctx.fillStyle = 'rgba(0,0,12,.64)'; ctx.fillRect(0, 0, G.W, G.H); stageDraw(ctx, a, S.worldintro.i, (performance.now() - S.worldintro.t0) / 1000, by - 2);
       ctx.fillStyle = 'rgba(0,0,0,.78)'; ctx.fillRect(G.W / 2 - 300, by, 600, bh); ctx.strokeStyle = col; ctx.strokeRect(G.W / 2 - 300 + 0.5, by + 0.5, 599, bh - 1);
       txt(ctx, cur[0].toUpperCase(), G.W / 2 - 284, by + 22, 13, col, 'left');
-      ls.forEach((l, k) => txt(ctx, l, G.W / 2 - 284, by + 46 + k * lh, fs, '#fff', 'left'));
+      const wt = (performance.now() - S.worldintro.t0) / 1000, tn = twCount(cur[1], wt); twBlip(tn); twLines(ctx, ls, tn, G.W / 2 - 284, by + 46, lh, fs, '#fff'); S.worldintro.typing = tn < cur[1].length;
       if (a.lines.length > 1) txt(ctx, (S.worldintro.i + 1) + ' / ' + a.lines.length, G.W / 2 + 284, by + bh - 8, 9, '#777', 'right');
-      if ((performance.now() - S.worldintro.t0) / 1000 > 0.4 && (Input.taps.length || Input.keyPressed.Enter || Input.keyPressed.Space || Input.btn.attack.pressed)) { S.worldintro.i++; S.worldintro.t0 = performance.now(); if (S.worldintro.i >= a.lines.length) a.next(); }
+      if ((performance.now() - S.worldintro.t0) / 1000 > 0.4 && (Input.taps.length || Input.keyPressed.Enter || Input.keyPressed.Space || Input.btn.attack.pressed)) {
+        if (S.worldintro.typing) { S.worldintro.t0 = performance.now() - 1e7; S.worldintro.typing = false; return; }
+        S.worldintro.i++; S.worldintro.t0 = performance.now(); if (S.worldintro.i >= a.lines.length) a.next(); }
     }
   };
   // ---------- battle ----------
