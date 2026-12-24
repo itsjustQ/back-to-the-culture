@@ -203,15 +203,17 @@ window.Screens = (function () {
       if (!fixed && S.dadMandatory(P) && !S.squad.sel.includes('dad')) { S.squad.sel.unshift('dad'); if (S.squad.sel.length > 3) S.squad.sel.length = 3; }
       txt(ctx, 'Pick your squad of three', G.W / 2, 22, 15, '#ffd23f');
       txt(ctx, 'Next: ' + (P.carBroken !== false ? 'the DeLorean is wrecked (10%)' : '') + '  |  Collected ' + P.total + ' (cart ' + P.carts + ', VHS ' + P.vhs + ')  |  ' + D.modes[P.mode].name, G.W / 2, 38, 8, '#aaa');
-      const ids = D.heroOrder, cols = 6, cw = Math.min(96, (G.W - 40) / cols), ch = 70;
+      const ids = D.heroOrder, cols = 5, cw = Math.min(96, (G.W - 40) / cols), ch = 66;
       ids.forEach((id, i) => {
-        const x = 20 + (i % cols) * cw + (G.W - 40 - cols * cw) / 2, y = 50 + Math.floor(i / cols) * (ch + 6);
+        const own = id === 'dad', ri = own ? 2 : Math.floor(i / cols), ci = own ? 2 : i % cols; // 2 rows of 5, Michael Scott Winslow gets a row to himself
+        const x = 20 + ci * cw + (G.W - 40 - cols * cw) / 2, y = 44 + ri * (ch + 4);
         const un = P.unlocked.includes(id), on = S.squad.sel.includes(id), hd = D.heroes[id];
         ctx.fillStyle = on ? '#ffd23f' : '#222'; ctx.fillRect(x, y, cw - 6, ch);
         if (un) {
           if (Assets.has(D.heroes[id].sprite + '_portrait')) Assets.draw(ctx, D.heroes[id].sprite + '_portrait', x + (cw - 6) / 2, y + 46, 40, 0, {});
           else { ctx.fillStyle = hd.color; ctx.fillRect(x + (cw - 6) / 2 - 18, y + 6, 36, 40); }
-          txt(ctx, hd.name.length > 13 ? hd.name.split(' ').slice(-1)[0] : hd.name, x + (cw - 6) / 2, y + 60, 8, on ? '#000' : '#fff');
+          if (hd.name.length > 13) { const pr = hd.name.split(' '), last = pr.pop(); txt(ctx, pr.join(' '), x + (cw - 6) / 2, y + 53, 7, on ? '#000' : '#fff'); txt(ctx, last, x + (cw - 6) / 2, y + 62, 7, on ? '#000' : '#fff'); }
+          else txt(ctx, hd.name, x + (cw - 6) / 2, y + 60, 8, on ? '#000' : '#fff');
           if (on) txt(ctx, String(S.squad.sel.indexOf(id) + 1), x + 8, y + 12, 10, '#000');
           const locked = (id === 'dad' && S.dadMandatory(P)) || fixed;
           if (!locked && Input.tapIn(x, y, cw - 6, ch)) {
@@ -227,10 +229,10 @@ window.Screens = (function () {
           txt(ctx, '???  ' + (u ? u.at : ''), x + (cw - 6) / 2, y + 60, 8, '#777');
         }
       });
-      if (fixed) txt(ctx, 'The final squad is set.', G.W / 2, 216, 9, '#f9c');
-      else if (S.dadMandatory(P)) txt(ctx, 'Michael Scott Winslow must be in the squad on his own maps.', G.W / 2, 216, 9, '#f9c');
-      else if (P.unlocked.includes('dad')) txt(ctx, 'Michael Scott Winslow is optional here (required only on his own maps).', G.W / 2, 216, 9, '#f9c');
-      else { const nx = D.unlocks.find(u => !P.unlocked.includes(u.hero)); if (nx) txt(ctx, 'Next hero at ' + nx.at + ' collected', G.W / 2, 216, 9, '#9cf'); }
+      if (fixed) txt(ctx, 'The final squad is set.', G.W / 2, 292, 9, '#f9c');
+      else if (S.dadMandatory(P)) txt(ctx, 'Michael Scott Winslow must be in the squad on his own maps.', G.W / 2, 292, 9, '#f9c');
+      else if (P.unlocked.includes('dad')) txt(ctx, 'Michael Scott Winslow is optional here (required only on his own maps).', G.W / 2, 292, 9, '#f9c');
+      else { const nx = D.unlocks.find(u => !P.unlocked.includes(u.hero)); if (nx) txt(ctx, 'Next hero at ' + nx.at + ' collected', G.W / 2, 292, 9, '#9cf'); }
       const ready = S.squad.sel.length === 3 || (S.squad.sel.length > 0 && S.squad.sel.length === P.unlocked.length);
       if (btn(ctx, G.W - 170, G.H - 46, 150, 34, 'START \u25b6', { disabled: !ready, col: '#2a6a2a', size: 13 })) {
         P.squad = S.squad.sel.slice(); persist(); S.preloadRound(P, S.fixedSquad(P) || P.squad); go('card');
