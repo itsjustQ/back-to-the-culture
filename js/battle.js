@@ -14,7 +14,7 @@ window.Battle = (function () {
     B.mode = D.modes[P.mode] || D.modes.easy;
     B.W = W; B.gy = gy; B.t = 0; B.titleBanner = null; B.result = null; B.endT = 0; B.paused = false;
     B.car = { x: W / 2, w: D.car.width, h: D.car.height, cond: D.car.start, slows: [], freeze: 0, flash: 0, dmgFlash: 0 };
-    B.enemies = []; B.projs = []; B.agents = []; B.echoes = []; B.cage = 0; B.bossDefs = [];
+    B.enemies = []; B.gunners = []; B.projs = []; B.agents = []; B.echoes = []; B.cage = 0; B.bossDefs = [];
     B.shake = 0; B.hitStop = 0; B.carNums = [];
     B.platforms = []; B.carTop = { x1: 0, x2: 0, y: 0 }; B.bgGrad = null; B.bgFloor = null;
     for (const p of (B.wd.platforms || [])) B.platforms.push({ x1: p[0] * W, x2: (p[0] + p[2]) * W, y: p[1] });
@@ -202,7 +202,7 @@ window.Battle = (function () {
     e.dead = true; e.deathT = 0; e.hp = 0; e.windup = 0;
     const beh = Enemies[e.def.beh] || Bosses[e.def.beh];
     if (beh && beh.onDeath) beh.onDeath(e, src || {});
-    if (e.id === 'heli') FX.text(e.x, e.y, 'pilot bails!', '#fff');
+    if (e.id === 'heli') { (B.gunners = B.gunners || []).push({ x: e.x + (e.face || 1) * 8, y: e.y - 40, vx: (e.face || 1) * 30 + rnd(-20, 20), vy: -90, t: 0, face: e.face || 1, land: 0 }); }
     FX.blip(180, 0.08);
   };
   // ---------------- car ----------------
@@ -360,6 +360,7 @@ window.Battle = (function () {
     // agents
     Heroes.updateAgents(B, dt);
     updateEnemies(dt);
+    for (let i = (B.gunners || []).length - 1; i >= 0; i--) { const g = B.gunners[i]; g.t += dt; if (g.land > 0) { g.land += dt; if (g.land > 0.8) B.gunners.splice(i, 1); continue; } g.vy += 520 * dt; g.x += g.vx * dt; g.y += g.vy * dt; if (g.y >= B.gy) { g.y = B.gy; g.land = 0.001; FX.blip(120, 0.06); } }
     updateProjs(dt);
     if (B.boss && B.boss.dead && !B.bossDown) { B.bossDown = true; B.bossDownT = 0; }
     if (B.bossDown) { B.bossDownT += dt; if (B.bossDownT > 0.9) B.win(); }
@@ -528,6 +529,7 @@ window.Battle = (function () {
     if (Bosses.drawBack) Bosses.drawBack(ctx);
     // enemies
     for (const e of B.enemies) drawEnemy(ctx, e);
+    for (const g of (B.gunners || [])) { const lt = g.land > 0; ctx.save(); if (lt) ctx.globalAlpha = Math.max(0, 1 - g.land / 0.8); Assets.draw(ctx, 'art/enemies/enemy_heli_pilot_fall.png', g.x, g.y, 64, g.t, { flip: g.face < 0, fps: 10, frame: lt ? 3 : null }); ctx.restore(); }
     // agents
     Heroes.drawAgents(ctx, B);
     // echoes
