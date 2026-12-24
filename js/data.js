@@ -246,6 +246,7 @@ window.DATA = {
     darkHelmetAttack: 'I don’t suppose this thing can go ludicrous speed.', skeletorHit: 'I must possess all, or I possess nothing.'
   },
   // chances (0 to 1) for lines that don't happen every time; claudeEvery = seconds between his glitch lines at most
+  shogunGoons: 4,
   quoteChance: { dwightEntry: 0.2, spiderEntry: 0.2, shogunKick: 0.2, miguelCage: 0.35, claudeGlitch: 0.3, claudeEvery: 3, starscreamEntry: 0.2, darkHelmetEvery: 8, skeletorEvery: 6 },
   text: {
     title: 'Back to the Culture',

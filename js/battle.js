@@ -154,7 +154,7 @@ window.Battle = (function () {
     Object.assign(e, opts.extra || {});
     const eq = { dale: ['dwightEntry', 'dwightEntry'], leaper: ['spiderEntry', 'spiderEntry'], skyshriek: ['starscreamEntry', 'starscreamEntry'], tyrant: ['megatronEntry'], shogun: ['shogunEntry'] }[id];
     if (eq && (eq[1] == null || Math.random() < D.quoteChance[eq[1]])) e.entryLine = D.quotes[eq[0]];
-    if (id === 'shogun') e.st.goons = 1.4;
+    if (id === 'shogun') { e.st.goons = 1.4; if (!opts.noGoons) for (let g = 0; g < D.shogunGoons; g++) B.spawnEnemy('kane_fighter', g % 2 ? 1 : -1, Math.floor(g / 2), { noGoons: true }); }
     B.enemies.push(e);
     const beh = Enemies[def.beh] || Bosses[def.beh];
     if (beh && beh.init) beh.init(e);
@@ -385,7 +385,7 @@ window.Battle = (function () {
       const e = B.enemies[i];
       e.t += dt; e.hitFlash = Math.max(0, e.hitFlash - dt);
       if (e.entryLine && !e.dead && B.onScreen(e)) { B.say(e, e.entryLine, 2.2); e.entryLine = null; if (e.st.goons) e.st.goonsOn = true; }
-      if (e.st.goonsOn && !e.dead) { e.st.goons -= dt; if (e.st.goons <= 0) { e.st.goonsOn = false; e.st.goons = 0; B.say({ x: e.x + (e.x < B.W / 2 ? 70 : -70), y: e.y, h: e.h }, D.quotes.shogunGoons, 1.6); } }
+      if (e.st.goonsOn && !e.dead) { e.st.goons -= dt; if (e.st.goons <= 0) { e.st.goonsOn = false; e.st.goons = 0; const gg = B.enemies.filter(o => o.id === 'kane_fighter' && !o.dead && B.onScreen(o)); if (gg.length) gg.slice(0, D.shogunGoons).forEach(o => B.say(o, D.quotes.shogunGoons, 1.6)); else B.say({ x: e.x + (e.x < B.W / 2 ? 70 : -70), y: e.y, h: e.h }, D.quotes.shogunGoons, 1.6); } }
       if (e.dead) { e.deathT += dt; if (e.air) e.y = Math.min(B.gy, e.y + 160 * dt); if (e.deathT > 0.6) { e.gone = true; B.enemies.splice(i, 1); } continue; }
       if (e.hidden) { const bh = Bosses[e.def.beh]; if (bh && bh.update) bh.update(e, dt); continue; }
       if (e.stun > 0) { e.stun -= dt; continue; }
