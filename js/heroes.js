@@ -325,8 +325,15 @@ window.Heroes = (function () {
   H.dad = {
     attack(B, h) {
       const d = h.def;
-      h.d.alt = !h.d.alt;
-      if (h.d.alt) {
+      h.d.step = ((h.d.step == null ? -1 : h.d.step) + 1) % 3; // folder slap -> shoulder check -> agent summon
+      if (h.d.step === 1) {
+        autoFace(B, h, 120);
+        setAnim(h, 'shoulder', d.shoulderTime || 0.45);
+        h.x = Math.max(20, Math.min(B.W - 20, h.x + h.face * (d.shoulderLunge || 0)));
+        const t = B.nearest(h.x + h.face * 20, h.y - 30, d.shoulderRange, { face: h.face });
+        if (t) { B.hitEnemy(t, d.shoulderTier, { h, good: d.shoulderGood }); FX.text(t.x, t.y - t.h, 'CHECK!', '#fff'); FX.spark(t.x, t.y - t.h / 2, 'medium'); }
+        FX.blip(200, 0.06);
+      } else if (h.d.step === 0) {
         autoFace(B, h, 120);
         setAnim(h, 'swat', d.swatTime || 0.45); h.d.swatFx = 0.3;
         const t = B.nearest(h.x + h.face * 20, h.y - 30, d.swatRange, { face: h.face });
