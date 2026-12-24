@@ -702,73 +702,73 @@
   "frames": 6
  },
  "art/heroes/hero_mike_idle.png": {
-  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. idle. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug. idle. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_mike_walk.png": {
-  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. walk. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug. walk. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_mike_jump_up.png": {
-  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. jump up. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug. jump up. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_mike_jump_down.png": {
-  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. jump down. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug. jump down. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_mike_swapout.png": {
-  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. swap-out (0.5 s). Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug. swap-out (0.5 s). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_mike_ko.png": {
-  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. knocked out. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug. knocked out. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_mike_recover.png": {
-  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. recovery pose on swap-in. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug. recovery pose on swap-in. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
  "art/heroes/hero_mike_pinned.png": {
-  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. pinned by goo. Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug. pinned by goo. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
  "art/heroes/hero_mike_joke.png": {
-  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. joke pose (speech bubble). Side view, facing right.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug. joke pose (speech bubble). Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
  },
  "art/heroes/hero_mike_portrait.png": {
-  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. Square portrait for squad bar and hero select.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug. Square portrait for squad bar and hero select.",
   "frameW": 48,
   "frameH": 48,
   "frames": 1
  },
  "art/heroes/hero_mike_silhouette.png": {
-  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. Solid black silhouette for unlock reveal.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug. Solid black silhouette for unlock reveal.",
   "frameW": 64,
   "frameH": 64,
   "frames": 1
  },
  "art/heroes/hero_mike_dark.png": {
-  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD'S OKAYEST BOSS mug. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
+  "description": "Michael Scott: awkward office manager, gray suit, loud yellow tie, WORLD’S OKAYEST BOSS mug. Dark recolor (Boss Sean's dark hero), idle+walk+attack frames.",
   "frameW": 64,
   "frameH": 64,
   "frames": 6
@@ -2225,32 +2225,62 @@
   "frameH": 96,
   "frames": 4
  },
- "art/enemies/enemy_cassette_move.png": {
-  "description": "cassette bug with legs. move. Side view, facing right.",
+ "art/enemies/enemy_rumble_move.png": {
+  "description": "Rumble: stocky blue cassette robot with big fists. move. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
- "art/enemies/enemy_cassette_attack.png": {
-  "description": "cassette bug with legs. attack. Side view, facing right.",
+ "art/enemies/enemy_rumble_attack.png": {
+  "description": "Rumble: stocky blue cassette robot with big fists. attack. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
- "art/enemies/enemy_cassette_hurt.png": {
-  "description": "cassette bug with legs. hurt. Side view, facing right.",
+ "art/enemies/enemy_rumble_hurt.png": {
+  "description": "Rumble: stocky blue cassette robot with big fists. hurt. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 2
  },
- "art/enemies/enemy_cassette_defeated.png": {
-  "description": "cassette bug with legs. defeated. Side view, facing right.",
+ "art/enemies/enemy_rumble_defeated.png": {
+  "description": "Rumble: stocky blue cassette robot with big fists. defeated. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
  },
- "art/enemies/enemy_cassette_arrive.png": {
-  "description": "cassette bug with legs. arrive. Side view, facing right.",
+ "art/enemies/enemy_rumble_arrive.png": {
+  "description": "Rumble: stocky blue cassette robot with big fists. arrive. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_razorbeak_move.png": {
+  "description": "Razorbeak: red-and-gray robot hawk. move. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_razorbeak_attack.png": {
+  "description": "Razorbeak: red-and-gray robot hawk. attack. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_razorbeak_hurt.png": {
+  "description": "Razorbeak: red-and-gray robot hawk. hurt. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 2
+ },
+ "art/enemies/enemy_razorbeak_defeated.png": {
+  "description": "Razorbeak: red-and-gray robot hawk. defeated. Side view, facing right.",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 4
+ },
+ "art/enemies/enemy_razorbeak_arrive.png": {
+  "description": "Razorbeak: red-and-gray robot hawk. arrive. Side view, facing right.",
   "frameW": 64,
   "frameH": 64,
   "frames": 4
@@ -3978,13 +4008,13 @@
   "frames": 1
  },
  "art/backgrounds/bg_stadium.png": {
-  "description": "Background: O'Shields-Stevenson Stadium. Side-on, ground band at bottom 15%.",
+  "description": "Background: O’Shields-Stevenson Stadium. Side-on, ground band at bottom 15%.",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
  },
  "art/titlecards/titlecard_stadium.png": {
-  "description": "Title card: \"O'Shields-Stevenson Stadium, 1993\" (place and year only)",
+  "description": "Title card: \"O’Shields-Stevenson Stadium, 1993\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
