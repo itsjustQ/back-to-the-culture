@@ -189,7 +189,7 @@ window.Heroes = (function () {
         if (a.n <= 3) { setAnim(h, 'air_punch', d.stepTime); if (t) B.hitEnemy(t, 'light', { h }); }
         else {
           // slow shoulder tap: he charges for a beat, then the electricity arcs through everyone in the group in front of him
-          setAnim(h, 'tap', d.tapTime || 0.9); h.busy = d.tapTime || 0.9; a.t = 0; h.d.tapQ = { t: d.tapCharge || 0.55, tgt: t, spark: 0 };
+          setAnim(h, 'tap', d.tapTime || 0.9); h.busy = d.tapTime || 0.9; a.t = 0; FX.text(h.x + h.face * 14, h.y - 78, 'Hey', '#8ff', 1.0); h.d.tapQ = { t: d.tapCharge || 0.55, tgt: t, spark: 0 };
         }
         return;
       }
@@ -229,23 +229,21 @@ window.Heroes = (function () {
 
   // ---- Michael Winslow: Rambo with sound effects. Six piercing sound-effect "bullets" (superlight, they pass through everything), then a wide cone "KA-BOOM!" (medium) ----
   H.vox = {
-    attack(B, h) {
+    // every press of the attack button fires ONE sound (like Rambo's gun); the 7th press is the KA-BOOM cone
+    attack(B, h) { this.fire(B, h); },
+    hold(B, h, dt) { if (h.busy <= 0) this.fire(B, h); },
+    fire(B, h) {
       const d = h.def; autoFace(B, h, d.blastRange);
-      h.d.seq = { n: 0, t: 0 }; h.busy = 6 * d.burstTime + d.blastTime; h.d.lockMove = true;
-    },
-    update(B, h, dt) {
-      const q = h.d.seq; if (!q) return;
-      const d = h.def; q.t -= dt;
-      if (q.t > 0) return;
-      if (q.n < 6) {
-        const word = D.text.voxSounds[q.n % D.text.voxSounds.length];
-        setAnim(h, 'burst', h.busy); q.t = d.burstTime; q.n++;
+      h.d.vn = h.d.vn || 0; h.d.vIdle = 0;
+      if (h.d.vn < 6) {
+        const word = D.text.voxSounds[h.d.vn % D.text.voxSounds.length];
+        setAnim(h, 'burst', d.burstTime); h.busy = d.burstTime; h.d.vn++;
         const sy = h.y - 38, sx = h.x + h.face * 18, spread = (Math.random() - 0.5) * 70;
         B.addProj({ x: sx, y: sy, vx: h.face * 560, vy: spread, friendly: true, kind: 'sound', tier: 'superlight', srcInfo: { h }, life: d.range / 560, r: 9, pierce: true, word,
           draw(ctx, p) { ctx.save(); ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#102'; ctx.strokeText(p.word, p.x, p.y); ctx.fillStyle = '#fe4'; ctx.fillText(p.word, p.x, p.y); ctx.restore(); } });
-        FX.blip(900 + q.n * 110, 0.03, 0.02);
+        FX.blip(900 + h.d.vn * 110, 0.03, 0.02);
       } else {
-        setAnim(h, 'blast', d.blastTime); h.d.seq = null; h.d.lockMove = false;
+        h.d.vn = 0; setAnim(h, 'blast', d.blastTime); h.busy = d.blastTime;
         const f = h.face, R = d.blastRange, cx = h.x + f * 14, cy = h.y - 36, k = 0.6;
         for (const e of B.enemies) {
           if (e.dead || e.hidden) continue;
@@ -260,7 +258,8 @@ window.Heroes = (function () {
         FX.blip(120, 0.25);
       }
     },
-    onSwapOut(B, h) { h.d.seq = null; h.d.lockMove = false; }
+    update(B, h, dt) { if (h.d.vn) { h.d.vIdle = (h.d.vIdle || 0) + dt; if (h.d.vIdle > 2.5) h.d.vn = 0; } },
+    onSwapOut(B, h) { h.d.vn = 0; h.d.lockMove = false; }
   };
 
   // ---- Michael Scott: heartbeat ticks (faster when close) on every enemy; joke (light) on humans, 5 s cooldown ----

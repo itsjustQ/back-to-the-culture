@@ -45,13 +45,52 @@ window.Runner = (function () {
     add('portal', ex, { role: 'out', pair: id, d: FAR + gap });
     if (withSentry) add('sentry', ex, { d: FAR + gap * 0.5 });
   }
+  // ---------- pickups: trails with fractional lanes and heights instead of plain rows ----------
+  const clampL = v => Math.max(0, Math.min(2, v));
+  function trail(kind, a, b, base, n, step, opt) { // a trail of n pickups from lane a toward lane b starting `base` units out
+    opt = opt || {};
+    for (let i = 0; i < n; i++) {
+      const k = n > 1 ? i / (n - 1) : 0;
+      let lane = a + (b - a) * k, up = 0;
+      if (opt.zig) lane = i % 2 ? b : a;
+      if (opt.wave) lane = clampL(lane + Math.sin(k * Math.PI * 2) * opt.wave);
+      if (opt.hump) up = Math.sin(k * Math.PI) * opt.hump;
+      add(opt.kind || kind, clampL(lane), { d: FAR + base + i * step, up });
+    }
+  }
+  function cartTrail(base, blocked) {
+    const free = [0, 1, 2].filter(l => !(blocked || []).includes(l)), a = pick(free.length ? free : [0, 1, 2]);
+    let b = pick([0, 1, 2]); const r = Math.random();
+    if (r < 0.2) trail('cart', a, a, base, 5, 48, { hump: 46 });               // a hop: a lane's carts rise and fall like a jump
+    else if (r < 0.4) trail('cart', a, b === a ? (a + 1) % 3 : b, base, 5, 56);  // diagonal
+    else if (r < 0.6) trail('cart', a, b === a ? (a + 2) % 3 : b, base, 6, 52, { zig: true }); // zig-zag
+    else if (r < 0.8) trail('cart', a, b === a ? (a + 1) % 3 : b, base, 6, 50, { hump: 34, wave: 0.35 }); // swooping arc
+    else { const o = a === 2 ? -0.6 : 0.6; for (let i = 0; i < 4; i++) add('cart', clampL(a + (i % 2 ? o : 0)), { d: FAR + base + i * 34, up: 0 }); } // a little cluster
+  }
+  function vhsStunt(blocked) { // VHS tapes are never just sitting in a free lane
+    const r = Math.random(), L = pick([0, 1, 2]);
+    if (r < 0.34) { // hidden right behind an obstacle in its own lane: swerve around it and cut back in
+      add(Math.random() < 0.5 ? 'parked' : 'debris', L, { id: pick(R.debrisPool), d: FAR });
+      add('vhs', L, { d: FAR + 150, up: 0 });
+      cartTrail(40, [L]);
+    } else if (r < 0.68) { // staircase: two staggered obstacles, the tape tucked in the first one's lane
+      const M = pick([0, 1, 2].filter(l => l !== L));
+      add('debris', L, { id: pick(R.debrisPool), d: FAR }); add('debris', M, { id: pick(R.debrisPool), d: FAR + 130 });
+      add('vhs', L, { d: FAR + 135, up: 0 });
+    } else { // a bait trail of cartridges leads one way while the tape is out on the far edge, high on a hop
+      const edge = pick([0, 2]), bait = edge === 0 ? 2 : 0;
+      trail('cart', 1, bait, 0, 4, 50);
+      add('vhs', edge, { d: FAR + 215, up: 22 });
+      add('debris', 1, { id: pick(R.debrisPool), d: FAR + 215 });
+    }
+  }
   function spawnRow() {
     const rc = D.runner, easy = R.t < rc.easyStretch;
     const lanes = [0, 1, 2].sort(() => Math.random() - 0.5);
     if (easy) {
-      add(Math.random() < rc.vhsChance ? 'vhs' : 'cart', lanes[0]);
-      if (Math.random() < 0.6) add('cart', lanes[0], { d: FAR + 60 });
-      if (R.t > 3 && Math.random() < 0.35) add('debris', lanes[1], { id: pick(R.debrisPool) });
+      if (Math.random() < rc.vhsChance) add('vhs', pick([0, 2]), { d: FAR + 120, up: 0 }); // even early on a tape is tucked off to the side
+      cartTrail(0, []);
+      if (R.t > 3 && Math.random() < 0.35) add('debris', lanes[1], { id: pick(R.debrisPool), d: FAR + 60 });
       return;
     }
     const r = Math.random();
@@ -59,17 +98,21 @@ window.Runner = (function () {
       const ex = pick([0, 1, 2]), en = pick([0, 1, 2].filter(l => l !== ex)), gap = rc.portalGap;
       portalPair(en, ex, gap, true);
       const other = [0, 1, 2].find(l => l !== ex && l !== en); add('debris', other, { id: pick(R.debrisPool) });
+      if (Math.random() < 0.5) add('vhs', ex, { d: FAR + gap + 90, up: 0 }); // the reward for coming out behind him
     } else if (r < rc.setPieceChance / 2 + rc.portalChance) { // plain portal pair: jump to the lit exit lane
       const ex = pick([0, 1, 2]), en = pick([0, 1, 2].filter(l => l !== ex));
       portalPair(en, ex, rc.portalGap, false);
-      const other = [0, 1, 2].find(l => l !== ex && l !== en); if (Math.random() < 0.5) add('cart', other); else add('debris', other, { id: pick(R.debrisPool) });
+      const other = [0, 1, 2].find(l => l !== ex && l !== en); if (Math.random() < 0.5) cartTrail(0, [ex, en]); else add('debris', other, { id: pick(R.debrisPool) });
+      if (Math.random() < 0.35) trail('cart', ex, ex, rc.portalGap + 40, 4, 44, { hump: 40 }); // a hop of carts waiting past the exit
     } else if (r < rc.setPieceChance) {
-      add('parked', lanes[0]); add(Math.random() < rc.vhsChance * 2 ? 'vhs' : 'cart', lanes[1]);
+      add('parked', lanes[0]);
+      if (Math.random() < rc.vhsChance * 3) add('vhs', lanes[0], { d: FAR + 140, up: 0 }); else cartTrail(30, [lanes[0]]);
+    } else if (Math.random() < rc.vhsChance * 1.5) {
+      vhsStunt();
     } else {
-      const n = Math.random() < Math.min(0.6, R.t / 90) ? 2 : 1;
-      for (let i = 0; i < n; i++) add('debris', lanes[i], { id: pick(R.debrisPool) });
-      add(Math.random() < rc.vhsChance ? 'vhs' : 'cart', lanes[2]);
-      if (Math.random() < 0.4) add('cart', lanes[2], { d: FAR + 70 });
+      const n = Math.random() < Math.min(0.6, R.t / 90) ? 2 : 1, blocked = [];
+      for (let i = 0; i < n; i++) { add('debris', lanes[i], { id: pick(R.debrisPool) }); blocked.push(lanes[i]); }
+      if (Math.random() < 0.8) cartTrail(25, blocked);
     }
   }
   R.update = function (dt) {
@@ -97,9 +140,11 @@ window.Runner = (function () {
     const myLane = Math.round(R.laneF);
     for (let i = R.objs.length - 1; i >= 0; i--) {
       const o = R.objs[i]; o.d -= R.speed * dt;
-      if (o.d < 26 && o.d > -10 && o.lane === myLane && !o.hit) {
+      if ((o.type === 'cart' || o.type === 'vhs') && o.d < 30 && o.d > -14 && Math.abs(o.lane - R.laneF) < 0.62 && !o.hit) { // pickups: grab them if the car is anywhere near
+        o.hit = true; R.got[o.type]++; FX.blip(o.type === 'vhs' ? 1300 : 990, 0.05); R.objs.splice(i, 1); continue;
+      }
+      if (o.type !== 'cart' && o.type !== 'vhs' && o.d < 26 && o.d > -10 && o.lane === myLane && !o.hit) {
         o.hit = true;
-        if (o.type === 'cart' || o.type === 'vhs') { R.got[o.type]++; FX.blip(o.type === 'vhs' ? 1300 : 990, 0.05); R.objs.splice(i, 1); continue; }
         if (o.type === 'portal') {
           if (o.role === 'in') { // jump to the exit lane, skipping everything in between (the Terminator stays behind us)
             R.portalT = 0.5; FX.blip(600, 0.15); const g = o.gap;
@@ -164,7 +209,15 @@ window.Runner = (function () {
       }
       else if (o.type === 'parked') { key = 'parked'; col = '#1aa6a6'; label = 'COUPE'; h = Z.parked[0] * s; w = Z.parked[1] * s; }
       else { const dd = D.debris[o.id]; key = 'debris_' + dd.world + '_' + o.id; col = D.worlds[dd.world].ground; label = dd.name; const z = Z.debris[o.id] || [60, 64]; h = z[0] * s; w = z[1] * s; }
-      Assets.draw(ctx, key, p.x, p.y, h, R.t, { color: col, label: s > 0.4 ? label : '', w: w || h * 0.9 });
+      let py = p.y - (o.up || 0) * s;
+      if (o.type === 'cart' || o.type === 'vhs') { // soft glow and a ground shadow so the pickups are easy to spot
+        const gr = h * 0.95, hc = o.type === 'vhs' ? '255,70,200' : '255,225,60';
+        ctx.save(); ctx.globalAlpha = 0.28 + 0.14 * Math.sin(R.t * 7 + o.d * 0.02); const g = ctx.createRadialGradient(p.x, py - h * 0.5, 2, p.x, py - h * 0.5, gr);
+        g.addColorStop(0, 'rgba(' + hc + ',.95)'); g.addColorStop(1, 'rgba(' + hc + ',0)'); ctx.fillStyle = g; ctx.fillRect(p.x - gr, py - h * 0.5 - gr, gr * 2, gr * 2);
+        if (o.up) { ctx.globalAlpha = 0.35; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(p.x, p.y, w * 0.4, 4 * s, 0, 0, 7); ctx.fill(); }
+        ctx.restore();
+      }
+      Assets.draw(ctx, key, p.x, py, h, R.t, { color: col, label: s > 0.4 ? label : '', w: w || h * 0.9 });
     }
     // the DeLorean
     const cp = proj(0, R.laneF);

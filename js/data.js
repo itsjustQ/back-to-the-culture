@@ -61,7 +61,7 @@ window.DATA = {
     portalChance: 0.07, portalGap: 170,   // portal pairs: chance per row, distance between entry and exit
     // draw size [height, width] at the DeLorean’s lane (the runner car is 60 tall / ~112 wide)
     size: {
-      cart: [22, 26], vhs: [28, 36], sentry: [150, 112], portal: [84, 64], parked: [52, 112],
+      cart: [40, 46], vhs: [50, 62], sentry: [150, 112], portal: [84, 64], parked: [52, 112],
       debris: {
         lightning: [52, 34], presscreen: [76, 84], football: [22, 40], fbhelmet: [38, 44], rv: [82, 112], flask: [34, 30], helmet: [36, 40], jet: [58, 132], knife: [28, 28], boonie: [26, 34],
         strawhat: [30, 44], fortune: [24, 30], portal: [80, 62], goo: [40, 56], cubicle: [76, 84], dumpster: [58, 84],

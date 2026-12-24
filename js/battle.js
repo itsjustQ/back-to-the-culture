@@ -659,11 +659,12 @@ window.Battle = (function () {
     if (B.squadIds.includes('djbooboo')) { ctx.fillStyle = 'rgba(255,0,0,.25)'; ctx.fillRect(bx + bw * 0.51, by, bw * 0.29, 10); }
     ctx.fillStyle = '#fff'; ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center';
     if (B.barFrame) Assets.draw(ctx, 'ui_bar_frame', W / 2, by + 13, 18, 0, { });
-    ctx.fillText('DELOREAN', W / 2, by + 8);
+    ctx.fillText('DELOREAN ' + Math.floor(c.cond) + '%', W / 2, by + 8);
     if (c.slows.length) { ctx.fillStyle = '#8f8'; ctx.textAlign = 'left'; ctx.fillText('DRAG', bx + bw + 6, by + 8); }
     if (c.freeze > 0) { ctx.fillStyle = '#9cf'; ctx.textAlign = 'right'; ctx.fillText('FROZEN', bx - 6, by + 8); }
     // stars label
-    // (star rating and wave count are tracked behind the scenes, not shown)
+    ctx.textAlign = 'left'; ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 9px monospace';
+    ctx.fillText('\u2605 ' + (Math.round(B.label * 2) / 2).toFixed(1), 6, 12);
     // squad portraits
     for (let i = 0; i < B.squad.length; i++) {
       const h = B.squad[i], x = 6 + i * 38, y = 30;
