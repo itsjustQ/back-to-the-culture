@@ -218,6 +218,7 @@ window.Screens = (function () {
             if (on) S.squad.sel.splice(S.squad.sel.indexOf(id), 1);
             else if (S.squad.sel.length < 3) S.squad.sel.push(id);
             FX.blip(700, 0.03);
+            if (!fixed) { P.squad = S.squad.sel.slice(); persist(); } // every change sticks
           }
         } else {
           if (Assets.has(D.heroes[id].sprite + '_silhouette')) Assets.draw(ctx, D.heroes[id].sprite + '_silhouette', x + (cw - 6) / 2, y + 50, 44, 0, {});
@@ -234,7 +235,7 @@ window.Screens = (function () {
       if (btn(ctx, G.W - 170, G.H - 46, 150, 34, 'START \u25b6', { disabled: !ready, col: '#2a6a2a', size: 13 })) {
         P.squad = S.squad.sel.slice(); persist(); S.preloadRound(P, S.fixedSquad(P) || P.squad); go('card');
       }
-      if (btn(ctx, 20, G.H - 46, 90, 34, 'SAVE')) go('slots', { mode: 'save', back: 'squad' });
+      if (btn(ctx, 20, G.H - 46, 90, 34, 'SAVE')) { if (!fixed) { P.squad = S.squad.sel.slice(); persist(); } go('slots', { mode: 'save', back: 'squad' }); } // save the lineup as picked, not the old one
       if (btn(ctx, 120, G.H - 46, 90, 34, 'TITLE')) go('title');
       if (S.toast) { txt(ctx, S.toast, G.W / 2, G.H - 60, 10, '#6f6'); S.toastT = (S.toastT || 0) + dt; if (S.toastT > 2) { S.toast = null; S.toastT = 0; } }
     }
@@ -335,8 +336,7 @@ window.Screens = (function () {
       txt(ctx, 'TO THE DANGER ZONE', G.W / 2, 94, 18, '#ffd23f');
       txt(ctx, 'Ready?', G.W / 2, 128, 12, '#fff');
       txt(ctx, 'Collected so far: ' + P.total, G.W / 2, 150, 9, '#9cf');
-      if (btn(ctx, G.W / 2 - 80, 170, 160, 34, 'SAVE', {})) go('slots', { mode: 'save', back: 'breather' });
-      if (btn(ctx, G.W / 2 - 80, 212, 160, 40, 'READY \u25b6', { col: '#2a6a2a', size: 14 })) { Runner.start(P); go('runner'); }
+      if (btn(ctx, G.W / 2 - 80, 190, 160, 40, 'READY \u25b6', { col: '#2a6a2a', size: 14 })) { Runner.start(P); go('runner'); }
     }
   };
   // ---------- lost: the DeLorean exploded -> back to the last save ----------

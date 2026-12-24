@@ -29,6 +29,8 @@ window.DATA = {
   knockout: { bulletsTier2: 1, bulletsTier3: 3 },
   // knockback: how far (px) a strike of that tier sends an enemy back. Light and superlight don't. Bosses and uninterruptible enemies are never knocked back.
   knockback: { medium: 30, heavy: 70 },
+  // bosses hop away from the hero after taking this many hits in a row (each within `window` s of the last): distance, hop time, hop height, seconds before they can hop again. These bosses never hop.
+  bossEvade: { hits: 3, window: 1.1, dist: 170, time: 0.55, height: 50, cooldown: 3, skip: ['worldeater', 'splat', 'bosspigeon'] },
   // Sho’nuff’s kick: how far (px) it sends a hero flying, how long the hero is stunned, wind-up (s), and seconds between kicks
   shogunKick: { dist: 200, stun: 0.6, windup: 0.7, cooldown: 4 },
   physics: { gravity: 1500, groundY: 312, bgFloor: 312, // bgFloor: the floor row in a 640x360 background (worlds.<id>.bgFloor overrides)
@@ -154,7 +156,7 @@ window.DATA = {
     tapedeck:   { name: 'Soundwave', kinds: ['robot'], hp: 4, weight: 4, group: 'mini', home: 'gearhold', guest: ['anim'], follows: 'hauler', beh: 'spawner', spawn: 'cassette', range: 300, rate: 4, speed: 35, drawH: 115, w: 60, h: 85, color: '#335' },
     cassette:   { name: 'Cassette', kinds: ['robot'], hp: 1, weight: 1, group: 'spawned', beh: 'melee', tier: 'light', rate: 2.2, speed: 140, w: 28, h: 20, drawH: 46, color: '#222' },
     reborn:     { name: 'Galvatron', kinds: ['robot'], hp: 5, weight: 4, group: 'mini', home: 'worldeater', guest: ['anim'], follows: 'hauler', beh: 'shooter', tier: 'heavy', proj: 'cannon', range: 270, rate: 5, speed: 38, drawH: 135, w: 76, h: 108, color: '#7a4ab0' },
-    husk:       { name: 'Reshaped Decepticon', kinds: ['robot'], hp: 3, weight: 3, group: 'squad', home: 'worldeater', guest: ['anim'], follows: 'hauler', beh: 'shooter', tier: 'light', proj: 'bullet', range: 200, rate: 2.2, speed: 60, color: '#73a' },
+    husk:       { name: 'Reshaped Decepticon', kinds: ['robot'], hp: 3, weight: 4, group: 'squad', home: 'worldeater', guest: ['anim'], follows: 'hauler', beh: 'shooter', tier: 'light', proj: 'bullet', range: 200, rate: 2.2, speed: 60, color: '#73a' },
     zorbo:      { name: 'Dark Helmet', kinds: ['human'], hp: 3, weight: 2, group: 'mini', home: null, guest: [], follows: 'vox', beh: 'swinger', tier: 'heavy', windup: 1.6, rate: 3, speed: 45, locksOut: 'vox', w: 40, h: 56, drawH: 76, color: '#aab' },
     sorcerer:   { name: 'Mordack', kinds: ['human'], hp: 5, weight: 2, group: 'mini', home: 'valewick', guest: ['anim', 'arcade'], beh: 'sorcerer', speed: 45, w: 48, h: 66, color: '#2a4ad0' },
     fangor:     { name: 'Panthor', kinds: ['animal'], hp: 3, weight: 3, group: 'elite', home: 'hexmoor', guest: ['anim'], guestRare: true, beh: 'melee', tier: 'medium', rate: 2.2, speed: 200, w: 80, h: 44, drawH: 84, color: '#1a9a9a' },

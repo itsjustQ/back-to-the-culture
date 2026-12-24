@@ -35,6 +35,8 @@ window.Runner = (function () {
     R.gateHit = false; R.whiteT = 0;
     R.worlds = R.openWorlds(P);
     R.debrisPool = []; for (const id in D.debris) if (R.worlds.includes(D.debris[id].world)) R.debrisPool.push(id);
+    const want = new Set(['pickup_cart', 'pickup_vhs', 'parked', 'sentry', 'portal']); for (const id of R.debrisPool) want.add('debris_' + D.debris[id].world + '_' + id);
+    Assets.preload(k => want.has(k)); // every obstacle is loaded before it appears, so none shows up as a plain box that turns into art
     R.active = true;
   };
   function add(type, lane, extra) {
@@ -233,7 +235,7 @@ window.Runner = (function () {
         ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.globalAlpha = 0.55 + 0.35 * Math.sin(R.t * 8); ctx.beginPath(); ctx.ellipse(p.x, p.y - h * 0.5, w * 0.55, h * 0.58, 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
       }
       else if (o.type === 'parked') { key = 'parked'; col = '#1aa6a6'; label = 'COUPE'; h = Z.parked[0] * s; w = Z.parked[1] * s; }
-      else { const dd = D.debris[o.id]; key = 'debris_' + dd.world + '_' + o.id; col = D.worlds[dd.world].ground; label = dd.name; const z = Z.debris[o.id] || [60, 64]; h = z[0] * s; w = z[1] * s; }
+      else { const dd = D.debris[o.id]; key = 'debris_' + dd.world + '_' + o.id; col = D.worlds[dd.world].ground; label = dd.name; const z = Z.debris[o.id] || [60, 64], f = Math.max(1, 56 / z[0]); h = z[0] * f * s; w = z[1] * f * s; } // small obstacles are drawn big enough that they can't be mistaken for a pickup
       let py = p.y - (o.up || 0) * s;
       if (o.type === 'cart' || o.type === 'vhs') { // soft glow and a ground shadow so the pickups are easy to spot
         const gr = h * 0.95, hc = o.type === 'vhs' ? '255,70,200' : '255,225,60';

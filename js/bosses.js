@@ -303,13 +303,13 @@ window.Bosses = (function () {
           e.y = b.gy;
           if (Math.abs(h.x - e.x) < 40 && h.onGround && !h.ko) { b.cage = 5; FX.text(h.x, h.y - 70, 'CAGED', '#f33'); }
           else FX.text(e.x, e.y - 80, 'dodged!', '#fff');
-          if (h.id === 'voltrunner') { s.ph = 'retreat'; } else { s.ph = 'hit'; s.tier = 'medium'; }
+          s.ph = 'hit'; s.tier = 'medium'; // caged or not, he goes on to hit the DeLorean
         }
       } else if (s.ph === 'swing') {
         e.y = b.gy - 30;
         if (approach(e, b.carEdge(e), dt, d.speed)) { s.ph = 'hit'; s.tier = 'heavy'; }
       } else if (s.ph === 'hit') {
-        if (approach(e, b.carEdge(e), dt, d.speed)) { e.y = b.gy; b.dmgCar(s.tier); FX.spark(b.carEdge(e), b.gy - 20, s.tier); s.ph = 'retreat'; }
+        if (approach(e, b.carEdge(e), dt, d.speed)) { e.y = b.gy; e.face = b.car.x >= e.x ? 1 : -1; e.anim = 'attack'; b.dmgCar(s.tier); FX.spark(b.carEdge(e), b.gy - 20, s.tier); FX.text(b.carEdge(e), b.gy - 60, 'SLASH!', '#f66'); s.ph = 'retreat'; }
       } else if (s.ph === 'retreat') {
         e.y = b.gy; if (approach(e, e.x < b.car.x ? PARK() : b.W - PARK(), dt, d.speed * 0.7)) { s.ph = 'edge'; s.t = d.restTime || 3; }
       }

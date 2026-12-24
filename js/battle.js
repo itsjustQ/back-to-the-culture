@@ -183,6 +183,17 @@ window.Battle = (function () {
       e.kbV = dir * kb * 8; e.windup = e.windup > 0 && t2 === 'heavy' ? 0 : e.windup;
     }
     FX.spark(e.x + rnd(-6, 6), e.y - e.h / 2 + rnd(-8, 8), t2, bonus);
+    if (h && e.hp > 0 && e.def.group === 'boss' && !e.air && !e.jmp && !D.bossEvade.skip.includes(e.def.beh)) { // bosses don't just stand there for a whole combo
+      const be = D.bossEvade;
+      e.st.cmb = (B.t - (e.st.cmbT || -9) <= be.window ? (e.st.cmb || 0) : 0) + 1; e.st.cmbT = B.t;
+      if (e.st.cmb >= be.hits && (e.st.evadeCd || 0) <= B.t) {
+        e.st.cmb = 0; e.st.evadeCd = B.t + be.cooldown;
+        const away = Math.sign(e.x - h.x) || (e.x < B.car.x ? -1 : 1); let x1 = e.x + away * be.dist;
+        if (Math.sign(B.car.x - e.x) === Math.sign(x1 - e.x)) { const lim = B.carEdge(e); x1 = e.x < B.car.x ? Math.min(x1, lim) : Math.max(x1, lim); }
+        x1 = Math.max(30, Math.min(B.W - 30, x1));
+        if (Math.abs(x1 - e.x) > 40) { e.jmp = { x0: e.x, x1, k: 0 }; e.face = -away; e.windup = 0; e.st.cancelled = true; FX.text(e.x, e.y - e.h - 10, 'hop!', '#fff'); }
+      }
+    }
     if (e.hp <= 0) B.killEnemy(e, src);
     return amt;
   };
@@ -364,6 +375,12 @@ window.Battle = (function () {
       if (e.stun > 0) { e.stun -= dt; continue; }
       if (e.flee > 0) { // swatted: run away, come back after
         e.flee -= dt; const away = e.x < B.car.x ? -1 : 1; e.face = away; e.x += away * Math.max(60, (e.def.speed || 60)) * dt; e.windup = 0; continue;
+      }
+      if (e.jmp) { // a boss that just ate a full combo hops away from the hero before resuming
+        const j = e.jmp; j.k = Math.min(1, j.k + dt / D.bossEvade.time);
+        e.x = j.x0 + (j.x1 - j.x0) * j.k; e.y = B.gy - Math.sin(j.k * Math.PI) * D.bossEvade.height; e.anim = 'move'; e.windup = 0;
+        if (j.k >= 1) { e.y = B.gy; e.jmp = null; }
+        continue;
       }
       const beh = Enemies[e.def.beh] || Bosses[e.def.beh];
       if (beh && beh.update) beh.update(e, dt);

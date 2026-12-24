@@ -450,7 +450,7 @@ window.Heroes = (function () {
       if (e.id === 'sorcerer' && e.st.form && e.st.form !== 'wizard') {
         if (a.beats === e.st.form) { const ti = D.tierOrder.indexOf(a.tier) + 1; B.hitEnemy(e, D.tierOrder[Math.min(3, ti)], { h, noBonus: true }); }
         else { B.ko(h, 'wrong form'); return; }
-      } else B.hitEnemy(e, a.tier, { h });
+      } else B.hitEnemy(e, a.tier, { h, good: ['animal'] }); // animal forms hit animals a tier harder
     }
   };
   // every non-hero is listed for drawing overlays in battle (none now)
