@@ -231,7 +231,6 @@ window.Screens = (function () {
       });
       if (fixed) txt(ctx, 'The final squad is set.', G.W / 2, 292, 9, '#f9c');
       else if (S.dadMandatory(P)) txt(ctx, 'Michael Scott Winslow must be in the squad on his own maps.', G.W / 2, 292, 9, '#f9c');
-      else if (P.unlocked.includes('dad')) txt(ctx, 'Michael Scott Winslow is optional here (required only on his own maps).', G.W / 2, 292, 9, '#f9c');
       else { const nx = D.unlocks.find(u => !P.unlocked.includes(u.hero)); if (nx) txt(ctx, 'Next hero at ' + nx.at + ' collected', G.W / 2, 292, 9, '#9cf'); }
       const ready = S.squad.sel.length === 3 || (S.squad.sel.length > 0 && S.squad.sel.length === P.unlocked.length);
       if (btn(ctx, G.W - 170, G.H - 46, 150, 34, 'START \u25b6', { disabled: !ready, col: '#2a6a2a', size: 13 })) {
