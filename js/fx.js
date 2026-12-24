@@ -56,12 +56,17 @@ window.FX = (function () {
   }
   function bubble(ctx, x, y, s, W) {
     ctx.save(); ctx.font = 'bold 9px monospace';
-    const w = Math.min(220, ctx.measureText(s).width + 10), h = 15;
+    // wrap long lines so the whole speech stays readable
+    const words = String(s).split(' '), lines = []; let cur = '';
+    for (const wd of words) { const t = cur ? cur + ' ' + wd : wd; if (cur && ctx.measureText(t).width > 190) { lines.push(cur); cur = wd; } else cur = t; }
+    lines.push(cur);
+    const w = Math.min(220, Math.max.apply(null, lines.map(l => ctx.measureText(l).width)) + 10), h = 6 + lines.length * 10;
     let bx = Math.max(2, Math.min((W || 640) - w - 2, x - w / 2)), by = Math.max(2, y - h);
     ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1;
     ctx.fillRect(bx, by, w, h); ctx.strokeRect(bx + 0.5, by + 0.5, w - 1, h - 1);
     ctx.beginPath(); ctx.moveTo(x - 3, by + h); ctx.lineTo(x + 3, by + h); ctx.lineTo(x, by + h + 5); ctx.fill();
-    ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.fillText(s, bx + w / 2, by + 11, w - 4);
+    ctx.fillStyle = '#000'; ctx.textAlign = 'center';
+    lines.forEach((l, i) => ctx.fillText(l, bx + w / 2, by + 11 + i * 10, w - 4));
     ctx.restore();
   }
   // tiny optional blips

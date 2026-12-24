@@ -234,7 +234,16 @@ window.DATA = {
   },
   // ---------- text ----------
   // special lines: the hero or enemy says them (floating speech) when the moment happens
-  quotes: { shogunStunsBruce: 'Who is the master!', ramboHeliDown: 'I didn’t touch him', milesBeatsSpider: 'Don’t watch the mouth, watch the hands' },
+  quotes: {
+    shogunStunsBruce: 'Who is the master!', brucePerMaster: 'I am!',
+    ramboHeliDown: 'I didn’t touch him', milesBeatsSpider: 'Don’t watch the mouth, watch the hands',
+    dadBeatsFootball: 'That’s Muscles Marinara for ya!', aceReady: 'Requesting a fly by.',
+    claudeGlitch: ['There’s 5 Rs in the word fig.', 'Not only was I an AI language model, but also a warrior.', 'AAAAAAAAH!'],
+    dwightEntry: 'Hardcore parkour!', spiderEntry: 'Alright, let’s do this one last time.', webShot: 'Thwip!',
+    shogunKick: 'You think you can mess with the Shogun of Harlem?', pigeonSlap: '♪ Slapping a human felt so right! ♪', miguelCage: 'You’re an anomaly!'
+  },
+  // chances (0 to 1) for lines that don't happen every time; claudeEvery = seconds between his glitch lines at most
+  quoteChance: { dwightEntry: 0.2, spiderEntry: 0.2, shogunKick: 0.2, miguelCage: 0.35, claudeGlitch: 0.3, claudeEvery: 3 },
   text: {
     title: 'Back to the Culture',
     flash: 'Windows 11 does not support Flash',
@@ -243,7 +252,7 @@ window.DATA = {
     voxSounds: ['PEW', 'RAT-TAT', 'BRRRT', 'ZAP', 'PING', 'BANG'],
     sorcererReturn: 'I was hiding under the floorboards.',
     fired: "You’re fired",
-    cupLine: 'Connected successfully',
+    cupLine: 'Ze bruetooff device is connected uh successfurry',
     // Opening story: [speaker, line] pairs. Speaker colours below. Edit freely.
     speakerColors: { 'Optimus': '#e8403a', 'Doc Brown': '#8fc8ff', 'Maverick': '#ffcf3f', 'Rambo': '#8fbf5a', 'Bruce Leroy': '#ff9a3c', 'Leroy': '#ff9a3c', 'Pac-Man': '#ffe24a', 'Miles': '#e0303c', 'Michael Winslow': '#5aa0ff', 'Michael Scott': '#d8c24a', 'Claude': '#d97757', 'DJ Boo Boo': '#b05cff', 'Michael Scott Winslow': '#f2f2f2' },
     // Dialogue shown over the frozen round start (before the action), then the place-and-year title pops up at the bottom

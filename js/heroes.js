@@ -74,6 +74,7 @@ window.Heroes = (function () {
 
   // ---- Ace: flyby only, heavy 32 to everything on screen, 20 s cooldown that ticks while benched ----
   H.ace = {
+    onSwapIn(B, h) { if (h.cd <= 0 && !h.isEcho) B.say(h, D.quotes.aceReady, 2); },
     attack(B, h) {
       if (h.cd > 0) { if (!h.isEcho) FX.text(h.x, h.y - 70, Math.ceil(h.cd) + 's', '#aaa'); return; }
       h.cd = h.def.cooldown; setAnim(h, 'callin', 0.5);
@@ -119,7 +120,7 @@ window.Heroes = (function () {
     update(B, h, dt, active) {
       if (!active || h.ko) return;
       for (const e of B.enemies) if (!e.dead && e.id === 'heli' && Math.abs(e.x - h.x) < h.def.heliKillRange && B.onScreen(e)) {
-        setAnim(h, 'helikill', 0.3); B.hitEnemy(e, 'heavy', { h, kill: true }); B.say(h.x, h.y - 80, D.quotes.ramboHeliDown);
+        setAnim(h, 'helikill', 0.3); B.hitEnemy(e, 'heavy', { h, kill: true }); B.say(h, D.quotes.ramboHeliDown);
       }
     }
   };

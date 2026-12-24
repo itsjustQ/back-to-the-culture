@@ -152,6 +152,8 @@ window.Battle = (function () {
       face: side < 0 ? 1 : -1, t: 0, at: rnd(0, 0.5), stun: 0, flee: 0, windup: 0, dead: false, deathT: 0, st: {}, hitFlash: 0, air: !!def.alt };
     if (opts.hp) { e.hp = e.maxHp = opts.hp; }
     Object.assign(e, opts.extra || {});
+    const eq = { dale: ['dwightEntry', 'dwightEntry'], leaper: ['spiderEntry', 'spiderEntry'] }[id];
+    if (eq && Math.random() < D.quoteChance[eq[1]]) e.entryLine = D.quotes[eq[0]];
     B.enemies.push(e);
     const beh = Enemies[def.beh] || Bosses[def.beh];
     if (beh && beh.init) beh.init(e);
@@ -166,6 +168,7 @@ window.Battle = (function () {
     src = src || {};
     const h = src.h;
     if (h && e.def.immuneTo && e.def.immuneTo.includes(h.id)) { FX.text(e.x, e.y - e.h, 'immune', '#aaa'); return 0; }
+    if (h && h.id === 'glowfist' && !h.isEcho && e.id === 'shogun' && e.st.masterAt != null && B.t - e.st.masterAt < 6) { e.st.masterAt = null; B.say(h, D.quotes.brucePerMaster, 1.6); }
     let ti = D.tierOrder.indexOf(tier), bonus = false;
     if (!src.noBonus && src.good && src.good.some(k => e.kinds.includes(k)) && ti < 3) { ti++; bonus = true; }
     const t2 = D.tierOrder[ti];
@@ -202,7 +205,8 @@ window.Battle = (function () {
     e.dead = true; e.deathT = 0; e.hp = 0; e.windup = 0;
     const beh = Enemies[e.def.beh] || Bosses[e.def.beh];
     if (beh && beh.onDeath) beh.onDeath(e, src || {});
-    if (e.id === 'leaper' && src && src.h && src.h.id === 'voltrunner' && !src.h.isEcho) B.say(src.h.x, src.h.y - 80, D.quotes.milesBeatsSpider);
+    if (e.id === 'leaper' && src && src.h && src.h.id === 'voltrunner' && !src.h.isEcho) B.say(src.h, D.quotes.milesBeatsSpider);
+    if (src && src.h && src.h.id === 'dad' && (e.id === 'linebacker' || e.id === 'quarterback')) B.say(src.h, D.quotes.dadBeatsFootball);
     if (e.id === 'heli') { (B.gunners = B.gunners || []).push({ x: e.x + (e.face || 1) * 8, y: e.y - 40, vx: (e.face || 1) * 30 + rnd(-20, 20), vy: -90, t: 0, face: e.face || 1, land: 0 }); }
     FX.blip(180, 0.08);
   };
@@ -223,8 +227,8 @@ window.Battle = (function () {
     if (c.slows.length > D.car.slowMaxStacks) c.slows.sort((a, b) => b - a).length = D.car.slowMaxStacks;
   };
   // juice: screen shake and a short hit-stop on heavy hits (D.juice)
-  // a character says a special line (floating text, clamped so it stays on screen)
-  B.say = function (x, y, line, color) { FX.text(Math.max(110, Math.min(B.W - 110, x)), y, '\u201c' + line + '\u201d', color || '#fff', 2.4); };
+  // a character says a special line (speech bubble above them)
+  B.say = function (o, line, life) { FX.say(o, line, life || 2.4); };
   B.jolt = function (amp) { B.shake = Math.max(B.shake, amp || D.juice.shake); B.hitStop = Math.max(B.hitStop, D.juice.hitStop); };
   B.lose = function () { if (B.result) return; B.result = 'lose'; B.endT = 0; FX.boom(B.car.x, B.gy - 20, 70); FX.blip(80, 0.5, 0.06); };
   B.win = function () { if (B.result) return; B.result = 'win'; B.endT = 0; FX.blip(880, 0.2); };
@@ -324,7 +328,7 @@ window.Battle = (function () {
       hh.fieldTime += dt;
       // Claude glitch: after 15 s on the field he acts randomly
       if (hh.id === 'claude' && hh.fieldTime > D.heroes.claude.glitchAfter) {
-        if (!hh.d.gT || hh.d.gT <= 0) { hh.d.gT = rnd(0.4, 1); hh.d.gMx = pick([-1, 0, 1]); hh.d.gA = Math.random() < 0.5; }
+        if (!hh.d.gT || hh.d.gT <= 0) { hh.d.gT = rnd(0.4, 1); hh.d.gMx = pick([-1, 0, 1]); hh.d.gA = Math.random() < 0.5; hh.d.gSay = (hh.d.gSay || 0) - 1; if (B.t - (hh.d.gSayAt || -99) > D.quoteChance.claudeEvery && Math.random() < D.quoteChance.claudeGlitch) { hh.d.gSayAt = B.t; B.say(hh, pick(D.quotes.claudeGlitch), 2.4); } }
         hh.d.gT -= dt; mx = hh.d.gMx; ap = hh.d.gA && Math.random() < 0.1; ah = false;
       }
     }
@@ -374,6 +378,7 @@ window.Battle = (function () {
     for (let i = B.enemies.length - 1; i >= 0; i--) {
       const e = B.enemies[i];
       e.t += dt; e.hitFlash = Math.max(0, e.hitFlash - dt);
+      if (e.entryLine && !e.dead && B.onScreen(e)) { B.say(e, e.entryLine, 2.2); e.entryLine = null; }
       if (e.dead) { e.deathT += dt; if (e.air) e.y = Math.min(B.gy, e.y + 160 * dt); if (e.deathT > 0.6) { e.gone = true; B.enemies.splice(i, 1); } continue; }
       if (e.hidden) { const bh = Bosses[e.def.beh]; if (bh && bh.update) bh.update(e, dt); continue; }
       if (e.stun > 0) { e.stun -= dt; continue; }

@@ -87,7 +87,7 @@ window.Enemies = (function () {
           if (e.st.bn > 0) { b.enemyShot(e, d.proj, d.tier); e.st.bn--; e.at = d.rate; e.anim = 'attack'; }
           else { e.st.bn = d.burst; e.at = d.burstRest; }
         }
-      } else attackCycle(e, dt, d.rate, 0, () => b.enemyShot(e, d.proj, d.tier));
+      } else attackCycle(e, dt, d.rate, 0, () => { b.enemyShot(e, d.proj, d.tier); if (e.id === 'goo_gunner') b.say(e, D.quotes.webShot, 0.8); });
     }
   };
   // ---- Trap Jaw: shoots from behind Beast Man; heavy melee (knocks a hero out) when one gets super close ----

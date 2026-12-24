@@ -33,7 +33,7 @@ window.Bosses = (function () {
     update(e, dt) {
       const b = B(), h = b.hero();
       if (e.st.kb) { const kb = e.st.kb; kb.k += dt / 0.35; const k = Math.min(1, kb.k); kb.h.x = kb.from + (kb.to - kb.from) * (1 - (1 - k) * (1 - k)); kb.h.y = b.gy - Math.sin(k * Math.PI) * 38; if (k >= 1) { kb.h.y = b.gy; e.st.kb = null; } } // a kicked hero flies back
-      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, e.st.kick ? 90 : 70); if (e.st.kick) { e.st.kick = false; if (t) { e.st.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * D.shogunKick.dist)), k: 0 }; t.stun = Math.max(t.stun, D.shogunKick.stun); FX.text(t.x, t.y - 70, 'KICKED!', '#fff'); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); } else FX.text(e.x, e.y - 80, 'missed', '#aaa'); } else if (t && t.id === 'glowfist') { t.stun = 3; FX.text(t.x, t.y - 70, 'STUNNED', '#ff0'); b.say(e.x, e.y - 100, D.quotes.shogunStunsBruce); } else if (e.st.carPunch) b.dmgCar(e.def.tier); } e.st.cancelled = false; return; }
+      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, e.st.kick ? 90 : 70); if (e.st.kick) { e.st.kick = false; if (Math.random() < D.quoteChance.shogunKick) b.say(e, D.quotes.shogunKick); if (t) { e.st.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * D.shogunKick.dist)), k: 0 }; t.stun = Math.max(t.stun, D.shogunKick.stun); FX.text(t.x, t.y - 70, 'KICKED!', '#fff'); if (t.weight <= 2 && !t.ko) b.ko(t, 'kicked'); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); } else FX.text(e.x, e.y - 80, 'missed', '#aaa'); } else if (t && t.id === 'glowfist') { t.stun = 3; FX.text(t.x, t.y - 70, 'STUNNED', '#ff0'); e.st.masterAt = b.t; b.say(e, D.quotes.shogunStunsBruce); } else if (e.st.carPunch) b.dmgCar(e.def.tier); } e.st.cancelled = false; return; }
       const near = heroNear(e, 60);
       if (near && near.id === 'glowfist' && (e.st.cd || 0) <= 0) { e.windup = 1; e.st.carPunch = false; e.st.cd = 3; e.anim = 'punch_windup'; return; }
       e.st.cd = (e.st.cd || 0) - dt; e.st.kcd = (e.st.kcd || 0) - dt;
@@ -87,7 +87,7 @@ window.Bosses = (function () {
           if (e.windup <= 0) {
             if (!s.cancelled) {
               s.swing = 0.45; e.anim = 'slap'; const t = heroNear(e, 95) || s.target;
-              if (t && Math.abs(t.x - e.x) < 130) { s.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * 260)), k: 0 }; FX.text(t.x, t.y - 70, 'SMACK!', '#fff'); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); }
+              if (t && Math.abs(t.x - e.x) < 130) { s.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * 260)), k: 0 }; FX.text(t.x, t.y - 70, 'SMACK!', '#fff'); b.say(e, D.quotes.pigeonSlap, 2.6); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); }
               s.slapCd = 3;
             }
             s.cancelled = false;
@@ -301,7 +301,7 @@ window.Bosses = (function () {
         const landed = approach(e, s.tx, dt, d.speed * 1.4); e.anim = 'leap'; // approach() would show the walk sheet
         if (landed) {
           e.y = b.gy;
-          if (Math.abs(h.x - e.x) < 40 && h.onGround && !h.ko) { b.cage = 5; FX.text(h.x, h.y - 70, 'CAGED', '#f33'); }
+          if (Math.abs(h.x - e.x) < 40 && h.onGround && !h.ko) { b.cage = 5; FX.text(h.x, h.y - 70, 'CAGED', '#f33'); if (Math.random() < D.quoteChance.miguelCage) b.say(e, D.quotes.miguelCage); }
           else FX.text(e.x, e.y - 80, 'dodged!', '#fff');
           s.ph = 'hit'; s.tier = 'medium'; // caged or not, he goes on to hit the DeLorean
         }
