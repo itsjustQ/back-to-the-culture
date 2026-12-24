@@ -168,7 +168,7 @@ window.Battle = (function () {
     if (!e || e.dead || e.hidden || e.invuln) return 0;
     src = src || {};
     const h = src.h;
-    if (h && e.def.immuneTo && e.def.immuneTo.includes(h.id)) { FX.text(e.x, e.y - e.h, 'immune', '#aaa'); return 0; }
+    if (h && e.def.immuneTo && e.def.immuneTo.includes(h.id)) { void 0; return 0; }
     if (h && h.id === 'glowfist' && !h.isEcho && e.id === 'shogun' && e.st.masterAt != null && B.t - e.st.masterAt < 6) { e.st.masterAt = null; B.say(h, D.quotes.brucePerMaster, 1.6); }
     let ti = D.tierOrder.indexOf(tier), bonus = false;
     if (!src.noBonus && src.good && src.good.some(k => e.kinds.includes(k)) && ti < 3) { ti++; bonus = true; }
@@ -177,7 +177,7 @@ window.Battle = (function () {
     e.lastTier = t2;
     let amt = src.kill ? e.hp : D.dmg[t2] * (src.mult != null ? src.mult : (h ? h.dmgMult : 1));
     if (e.def.uninterruptible) { /* never cancelled */ } else
-    if (t2 === 'heavy' && (src.mult == null || src.mult >= 1) && e.windup > 0) { e.windup = 0; e.st.cancelled = true; FX.text(e.x, e.y - e.h - 10, 'CANCEL', '#0ff'); }
+    if (t2 === 'heavy' && (src.mult == null || src.mult >= 1) && e.windup > 0) { e.windup = 0; e.st.cancelled = true; void 0; }
     if (!e.def.uninterruptible)
     if (t2 === 'heavy' && e.windup > 0) { e.windup = 0; e.st.cancelled = true; }
     if (t2 === 'heavy' && !(src.h && src.h.isEcho)) B.jolt();
@@ -242,7 +242,7 @@ window.Battle = (function () {
   B.ko = function (h, why) {
     if (h.ko || h.isEcho) return;
     h.ko = true; h.koWhy = why || 'KO'; h.busy = 0; h.d.hover = false;
-    FX.text(h.x, h.y - h.h - 4, 'KO! swap', '#f66');
+    void 0;
     FX.blip(120, 0.15);
   };
   B.canAct = function (h) { return !h.ko && h.stun <= 0 && !(h.id === 'vox' && B.voxLocked) && !(h.id === 'djbooboo' && B.djLocked()); };
@@ -429,11 +429,11 @@ window.Battle = (function () {
             if (hMoved && Math.abs(e.x - hh.x) < half) hh.x = hh.px;
             if (Math.abs(e.x - hh.x) < half) e.x = hh.x - towardCar * half;
             e.blocked = 0.1;
-            if (e.def.beh === 'roller') { B.killEnemy(e); FX.text(e.x, e.y - 20, 'blocked', '#fff'); }
+            if (e.def.beh === 'roller') { B.killEnemy(e); void 0; }
             continue;
           }
           e.x = hh.x - towardCar * half; e.blocked = 0.1;
-          if (e.def.beh === 'roller') { B.killEnemy(e); FX.text(e.x, e.y - 20, 'blocked', '#fff'); }
+          if (e.def.beh === 'roller') { B.killEnemy(e); void 0; }
         }
       }
     }
@@ -490,7 +490,7 @@ window.Battle = (function () {
     const k = p.kind;
     if (p.src && !(h.def.catchesBullets && !h.animal)) (p.src.hurtIds = p.src.hurtIds || {})[h.id] = true;
     if (k === 'bullet' || k === 'football') { // footballs count as bullets
-      if (h.def.catchesBullets && !h.animal) { FX.text(h.x, h.y - h.h - 4, 'caught!', '#ffd23f'); h.anim = 'catch'; h.animT = 0; return; }
+      if (h.def.catchesBullets && !h.animal) { void 0; h.anim = 'catch'; h.animT = 0; return; }
       if (w >= 4) { FX.spark(p.x, p.y, 'superlight'); return; }
       h.bullets++;
       const need = w <= 2 ? D.knockout.bulletsTier2 : D.knockout.bulletsTier3;
@@ -499,7 +499,7 @@ window.Battle = (function () {
     } else if (k === 'cannon' || k === 'bomb' || k === 'bubble') {
       FX.boom(p.x, p.y, 20); B.ko(h, k);
     } else if (k === 'goo') {
-      h.pin = 3; h.pinT = 0; FX.text(h.x, h.y - h.h, 'webbed!', '#dfe8ff');
+      h.pin = 3; h.pinT = 0; void 0;
     } else if (k === 'zap') { // Wizard's cat zap
       if (p.onHero) p.onHero(p, h);
     } else { FX.spark(p.x, p.y, 'light'); } // blasts, hotfix, bolts are simply blocked
@@ -545,7 +545,7 @@ window.Battle = (function () {
     if (Bosses.drawBack) Bosses.drawBack(ctx);
     // enemies
     for (const e of B.enemies) drawEnemy(ctx, e);
-    for (const g of (B.gunners || [])) { const lt = g.land > 0; ctx.save(); if (lt) ctx.globalAlpha = Math.max(0, 1 - g.land / 0.8); Assets.draw(ctx, 'art/enemies/enemy_heli_pilot_fall.png', g.x, g.y, 64, g.t, { flip: g.face < 0, fps: 10, frame: lt ? 3 : null }); ctx.restore(); }
+    for (const g of (B.gunners || [])) { const lt = g.land > 0; ctx.save(); if (lt) ctx.globalAlpha = Math.max(0, 1 - g.land / 0.8); Assets.draw(ctx, 'enemy_heli_pilot_fall', g.x, g.y, 64, g.t, { flip: g.face < 0, fps: 10, frame: lt ? 3 : null }); ctx.restore(); }
     // agents
     Heroes.drawAgents(ctx, B);
     // echoes

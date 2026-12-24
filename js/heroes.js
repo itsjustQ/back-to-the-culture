@@ -90,7 +90,7 @@ window.Heroes = (function () {
       if (!f.done && f.t > 0.55) {
         f.done = true; B.dmgCar(A.tier); FX.boom(B.car.x, B.gy - 30, 40); B.jolt();
         const h = B.hero();
-        if (h && !h.ko) { f.push = { h, from: h.x, to: Math.max(20, Math.min(B.W - 20, h.x + f.dir * A.pushScreens * B.W)), k: 0 }; h.stun = Math.max(h.stun, A.stun); FX.text(h.x, h.y - 70, 'BLASTED!', '#fff'); if (f.src) (f.src.hurtIds = f.src.hurtIds || {})[h.id] = true; }
+        if (h && !h.ko) { f.push = { h, from: h.x, to: Math.max(20, Math.min(B.W - 20, h.x + f.dir * A.pushScreens * B.W)), k: 0 }; h.stun = Math.max(h.stun, A.stun); void 0; if (f.src) (f.src.hurtIds = f.src.hurtIds || {})[h.id] = true; }
       }
       if (f.push) { const p = f.push; p.k += dt / A.pushTime; const k = Math.min(1, p.k); p.h.x = p.from + (p.to - p.from) * (1 - (1 - k) * (1 - k)); p.h.y = B.gy - Math.sin(k * Math.PI) * 38; if (k >= 1) { p.h.y = B.gy; f.push = null; } }
       if (f.t > 1.2 && !f.push) B.enemyFlybys.splice(i, 1);
@@ -323,7 +323,7 @@ window.Heroes = (function () {
         B.banner = { t: 0 };
         for (const e of B.enemies) if (!e.dead && !e.hidden && B.onScreen(e)) B.hitEnemy(e, 'heavy', { h, noBonus: true });
         const surv = B.alive().filter(e => e.def.group !== 'boss');
-        if (surv.length) { const s = B.pick(surv); s.flee = 4; FX.text(s.x, s.y - s.h, 'retreats', '#fff'); }
+        if (surv.length) { const s = B.pick(surv); s.flee = 4; void 0; }
       } else {
         FX.say(h, B.pick(d.shouts), 1.6);
         for (const e of B.enemies) if (!e.dead && !e.hidden && B.onScreen(e)) B.hitEnemy(e, d.shoutTier, { h, good: d.good });
@@ -342,7 +342,7 @@ window.Heroes = (function () {
         setAnim(h, 'shoulder', d.shoulderTime || 0.45);
         h.x = Math.max(20, Math.min(B.W - 20, h.x + h.face * (d.shoulderLunge || 0)));
         const t = B.nearest(h.x + h.face * 20, h.y - 30, d.shoulderRange, { face: h.face });
-        if (t) { B.hitEnemy(t, d.shoulderTier, { h, good: d.shoulderGood }); FX.text(t.x, t.y - t.h, 'CHECK!', '#fff'); FX.spark(t.x, t.y - t.h / 2, 'medium'); }
+        if (t) { B.hitEnemy(t, d.shoulderTier, { h, good: d.shoulderGood }); void 0; FX.spark(t.x, t.y - t.h / 2, 'medium'); }
         FX.blip(200, 0.06);
       } else if (h.d.step === 0) {
         autoFace(B, h, 120);
@@ -350,13 +350,13 @@ window.Heroes = (function () {
         const t = B.nearest(h.x + h.face * 20, h.y - 30, d.swatRange, { face: h.face });
         if (t) {
           B.hitEnemy(t, d.swatTier, { h, good: d.swatGood });
-          if (!t.dead && t.def.group !== 'boss') { t.flee = D.staggerTime; t.windup = 0; FX.text(t.x, t.y - t.h, 'swatted!', '#fff'); }
+          if (!t.dead && t.def.group !== 'boss') { t.flee = D.staggerTime; t.windup = 0; void 0; }
         }
         FX.blip(260, 0.05);
       } else {
         setAnim(h, 'summon', d.summonTime || 0.45);
         const mine = B.agents.filter(a => a.owner === h.id);
-        if (mine.length >= d.maxAgents) { FX.text(h.x, h.y - 70, 'max agents', '#aaa'); return; }
+        if (mine.length >= d.maxAgents) { void 0; return; }
         B.agents.push({ owner: h.id, x: h.x, y: h.y - 70 - R() * 30, t: 0, life: d.agentLife, zap: 0.4, mult: h.dmgMult, h });
         FX.puff(h.x, h.y - 60);
       }
@@ -442,7 +442,7 @@ window.Heroes = (function () {
       }
     },
     reprogram(B, t) {
-      FX.text(t.x, t.y - t.h - 6, 'REPROGRAMMED', '#e07a3a');
+      void 0;
       t.reprog = { shots: 3, t: 0.2 }; t.noBlock = true; t.invuln = true;
     },
     update(B, h, dt) {

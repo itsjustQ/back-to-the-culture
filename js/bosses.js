@@ -33,7 +33,7 @@ window.Bosses = (function () {
     update(e, dt) {
       const b = B(), h = b.hero();
       if (e.st.kb) { const kb = e.st.kb; kb.k += dt / 0.35; const k = Math.min(1, kb.k); kb.h.x = kb.from + (kb.to - kb.from) * (1 - (1 - k) * (1 - k)); kb.h.y = b.gy - Math.sin(k * Math.PI) * 38; if (k >= 1) { kb.h.y = b.gy; e.st.kb = null; } } // a kicked hero flies back
-      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, e.st.kick ? 90 : 70); if (e.st.kick) { e.st.kick = false; if (Math.random() < D.quoteChance.shogunKick) b.say(e, D.quotes.shogunKick); if (t) { e.st.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * D.shogunKick.dist)), k: 0 }; (e.hurtIds = e.hurtIds || {})[t.id] = true; t.stun = Math.max(t.stun, D.shogunKick.stun); FX.text(t.x, t.y - 70, 'KICKED!', '#fff'); if (t.weight <= 2 && !t.ko) b.ko(t, 'kicked'); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); } else FX.text(e.x, e.y - 80, 'missed', '#aaa'); } else if (t && t.id === 'glowfist') { t.stun = 3; FX.text(t.x, t.y - 70, 'STUNNED', '#ff0'); e.st.masterAt = b.t; b.say(e, D.quotes.shogunStunsBruce); } else if (e.st.carPunch) b.dmgCar(e.def.tier); } e.st.cancelled = false; return; }
+      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, e.st.kick ? 90 : 70); if (e.st.kick) { e.st.kick = false; if (Math.random() < D.quoteChance.shogunKick) b.say(e, D.quotes.shogunKick); if (t) { e.st.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * D.shogunKick.dist)), k: 0 }; (e.hurtIds = e.hurtIds || {})[t.id] = true; t.stun = Math.max(t.stun, D.shogunKick.stun); void 0; if (t.weight <= 2 && !t.ko) b.ko(t, 'kicked'); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); } else void 0; } else if (t && t.id === 'glowfist') { t.stun = 3; void 0; e.st.masterAt = b.t; b.say(e, D.quotes.shogunStunsBruce); } else if (e.st.carPunch) b.dmgCar(e.def.tier); } e.st.cancelled = false; return; }
       const near = heroNear(e, 60);
       if (near && near.id === 'glowfist' && (e.st.cd || 0) <= 0) { e.windup = 1; e.st.carPunch = false; e.st.cd = 3; e.anim = 'punch_windup'; return; }
       e.st.cd = (e.st.cd || 0) - dt; e.st.kcd = (e.st.kcd || 0) - dt;
@@ -52,10 +52,10 @@ window.Bosses = (function () {
         const h = b.hero();
         if (!h.ko && b.swapT <= 0 && h.x > b.car.x) {
           e.st.air = D.brotherSeanAir.every; e.anim = 'command'; b.enemyFlybys.push({ t: 0, dir: e.x > b.W / 2 ? -1 : 1, src: e, done: false });
-          FX.text(e.x, e.y - e.h - 10, 'AIR STRIKE!', '#f44'); FX.blip(300, 0.4, 0.04);
+          void 0; FX.blip(300, 0.4, 0.04);
         }
       }
-      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 55); if (t) { (e.hurtIds = e.hurtIds || {})[t.id] = true; t.stun = 1; FX.text(t.x, t.y - 70, 'SLAM!', '#f80'); } else FX.text(e.x, e.y - 80, 'missed', '#aaa'); } e.st.cancelled = false; return; }
+      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 55); if (t) { (e.hurtIds = e.hurtIds || {})[t.id] = true; t.stun = 1; void 0; } else void 0; } e.st.cancelled = false; return; }
       approach(e, b.W - PARK(), dt, e.def.speed); e.face = -1;
       e.st.sp = (e.st.sp || 1.5) - dt;
       if (e.st.sp <= 0) { e.st.sp = e.def.spawnEvery; e.anim = 'command'; b.spawnEnemy('husky', 1, 0, { x: e.x - 20 }); }
@@ -96,7 +96,7 @@ window.Bosses = (function () {
           if (e.windup <= 0) {
             if (!s.cancelled) {
               s.swing = 0.45; e.anim = 'slap'; const t = heroNear(e, 95) || s.target;
-              if (t && Math.abs(t.x - e.x) < 130) { s.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * 260)), k: 0 }; FX.text(t.x, t.y - 70, 'SMACK!', '#fff'); b.say(e, D.quotes.pigeonSlap, 2.6); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); }
+              if (t && Math.abs(t.x - e.x) < 130) { s.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * 260)), k: 0 }; void 0; b.say(e, D.quotes.pigeonSlap, 2.6); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); }
               s.slapCd = 3;
             }
             s.cancelled = false;
@@ -140,7 +140,7 @@ window.Bosses = (function () {
       const m = moves[Math.floor(R() * moves.length)];
       if (m === 'fired') { FX.say(e, D.text.fired, 1.6); hold(e, 'fired'); b.startSwap(true); }
       else if (m === 'dark') { hold(e, 'summon_dark'); X.spawnDark(b, e); }
-      else if (m === 'waste') { hold(e, 'waste_time'); FX.text(b.car.x, b.gy - 70, 'REPAIRS FROZEN', '#9cf'); b.car.freeze = D.car.freezeDuration; }
+      else if (m === 'waste') { hold(e, 'waste_time'); void 0; b.car.freeze = D.car.freezeDuration; }
       else if (m === 'replace') {
         const c = b.alive().filter(o => o.def.group !== 'boss' && !o.isDark && !o.weaker && typeof o.def.hp === 'number');
         if (!c.length) return X.bosssean.summon(b, e);
@@ -168,7 +168,7 @@ window.Bosses = (function () {
     const def = { name: 'Dark ' + hd.name, kinds: [], hpRaw: D.hpTiers[hd.weight], weight: hd.weight, group: 'spawned', beh: 'darkhero', speed: hd.speed * 0.6, w: 30, h: 64, color: '#203' };
     const side = R() < 0.5 ? -1 : 1;
     const e = { id: 'dark_' + hid, hero: hid, def, side, x: side < 0 ? -30 : b.W + 30, y: b.gy, w: 30, h: 64, hp: def.hpRaw, maxHp: def.hpRaw, weight: hd.weight, kinds: [], face: -side, t: 0, at: 0, stun: 0, flee: 0, windup: 0, dead: false, st: {}, hitFlash: 0, isDark: true, half: true };
-    b.enemies.push(e); FX.text(e.x, e.y - 70, 'DARK HERO', '#c6f');
+    b.enemies.push(e); void 0;
   };
   X.darkhero = {
     update(e, dt) {
@@ -186,7 +186,7 @@ window.Bosses = (function () {
     onHit(e, tier, src) {
       const amt = D.dmg[tier] * (src.mult != null ? src.mult : (src.h ? src.h.dmgMult : 1));
       e.hp -= amt; e.hitFlash = 0.12; FX.spark(e.x, e.y - 30, tier);
-      if (e.hp <= 0 && !e.dead) { FX.text(e.x, e.y - 70, 'turned!', '#6f6'); X.turn(B(), e); }
+      if (e.hp <= 0 && !e.dead) { void 0; X.turn(B(), e); }
       return false;
     },
     draw(ctx, e) {
@@ -210,7 +210,7 @@ window.Bosses = (function () {
     update(e, dt) {
       const b = B();
       e.st.pt -= dt;
-      if (e.st.pt <= 0) { e.st.pt = D.worldeater.pieceEvery; b.spawnEnemy('eaterpiece', R() < 0.5 ? -1 : 1, 0); FX.text(b.W / 2, 60, 'A piece breaks loose!', '#c8f'); }
+      if (e.st.pt <= 0) { e.st.pt = D.worldeater.pieceEvery; b.spawnEnemy('eaterpiece', R() < 0.5 ? -1 : 1, 0); void 0; }
       e.st.hz -= dt;
       if (e.st.hz <= 0) { // map hazard: falling gear (any hero under it blocks it)
         e.st.hz = 14 + R() * 8;
@@ -221,7 +221,7 @@ window.Bosses = (function () {
   };
   X.chunkDestroyed = function () {
     const b = B(), boss = b.boss; if (!boss || boss.id !== 'worldeater') return;
-    boss.st.chunks--; FX.text(b.W / 2, 80, 'CHUNK DESTROYED', '#ff0');
+    boss.st.chunks--; void 0;
     boss.hp = boss.maxHp * boss.st.chunks / D.worldeater.chunks;
     if (boss.st.chunks <= 0) { boss.hidden = false; b.killEnemy(boss); boss.hidden = true; }
   };
@@ -236,7 +236,7 @@ window.Bosses = (function () {
       if (!h.animal && !h.ko && s.cd <= 0 && !(e.windup > 0) && !e.reprog) {
         s.cd = e.def.catRate || 2.5; s.hz = 0.4; faceTo(e, h); e.anim = 'zap';
         const sx = e.x, sy = e.y - 50, dx = h.x - sx, dy = (h.y - 30) - sy, d = Math.hypot(dx, dy) || 1;
-        b.addProj({ x: sx, y: sy, vx: dx / d * 200, vy: dy / d * 200, kind: 'zap', tier: 'light', r: 6, life: 3, onHero: (p, hh) => { hh.animal = 'cat'; hh.animalT = 5; FX.puff(hh.x, hh.y); FX.text(hh.x, hh.y - 50, 'meow', '#fff'); } });
+        b.addProj({ x: sx, y: sy, vx: dx / d * 200, vy: dy / d * 200, kind: 'zap', tier: 'light', r: 6, life: 3, onHero: (p, hh) => { hh.animal = 'cat'; hh.animalT = 5; FX.puff(hh.x, hh.y); void 0; } });
       }
     },
     update0(e, dt) {
@@ -249,7 +249,7 @@ window.Bosses = (function () {
           e.anim = 'zap'; faceTo(e, h);
           if (!h.animal) {
             const sx = e.x, sy = e.y - 50, dx = h.x - sx, dy = (h.y - 30) - sy, d = Math.hypot(dx, dy) || 1;
-            b.addProj({ x: sx, y: sy, vx: dx / d * 200, vy: dy / d * 200, kind: 'zap', tier: 'light', r: 6, life: 3, onHero: (p, hh) => { hh.animal = 'cat'; hh.animalT = 5; FX.puff(hh.x, hh.y); FX.text(hh.x, hh.y - 50, 'meow', '#fff'); } });
+            b.addProj({ x: sx, y: sy, vx: dx / d * 200, vy: dy / d * 200, kind: 'zap', tier: 'light', r: 6, life: 3, onHero: (p, hh) => { hh.animal = 'cat'; hh.animalT = 5; FX.puff(hh.x, hh.y); void 0; } });
           }
           s.ph = 'tp'; s.t = 0.9;
         }
@@ -265,7 +265,7 @@ window.Bosses = (function () {
         if (between(e, h) && !h.ko) { if (h.animal === 'cat') s.ph = 'standoff'; else { s.ph = 'tp'; s.t = 0.1; s.tries = (s.tries || 0) + 1; if (s.tries > 4) { s.tries = 0; goHome(e, b); } } }
         else { e.windup = 2; s.ph = 'potion'; e.anim = 'potion_windup'; }
       } else if (s.ph === 'potion') {
-        if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { if (between(e, h) && !h.ko) FX.text(h.x, h.y - 60, 'blocked!', '#fff'); else { s.ticks = 3; s.tt = 0; e.anim = 'potion'; } goHome(e, b); } return; }
+        if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { if (between(e, h) && !h.ko) void 0; else { s.ticks = 3; s.tt = 0; e.anim = 'potion'; } goHome(e, b); } return; }
         s.cancelled = false; goHome(e, b);
       } else if (s.ph === 'standoff') {
         if (h.animal !== 'cat' || !between(e, h)) goHome(e, b);
@@ -310,15 +310,15 @@ window.Bosses = (function () {
         const landed = approach(e, s.tx, dt, d.speed * 1.4); e.anim = 'leap'; // approach() would show the walk sheet
         if (landed) {
           e.y = b.gy;
-          if (Math.abs(h.x - e.x) < 40 && h.onGround && !h.ko) { b.cage = 5; FX.text(h.x, h.y - 70, 'CAGED', '#f33'); if (Math.random() < D.quoteChance.miguelCage) b.say(e, D.quotes.miguelCage); }
-          else FX.text(e.x, e.y - 80, 'dodged!', '#fff');
+          if (Math.abs(h.x - e.x) < 40 && h.onGround && !h.ko) { b.cage = 5; void 0; if (Math.random() < D.quoteChance.miguelCage) b.say(e, D.quotes.miguelCage); }
+          else void 0;
           s.ph = 'hit'; s.tier = 'medium'; // caged or not, he goes on to hit the DeLorean
         }
       } else if (s.ph === 'swing') {
         e.y = b.gy - 30;
         if (approach(e, b.carEdge(e), dt, d.speed)) { s.ph = 'hit'; s.tier = 'heavy'; }
       } else if (s.ph === 'hit') {
-        if (approach(e, b.carEdge(e), dt, d.speed)) { e.y = b.gy; e.face = b.car.x >= e.x ? 1 : -1; e.anim = 'attack'; b.dmgCar(s.tier); FX.spark(b.carEdge(e), b.gy - 20, s.tier); FX.text(b.carEdge(e), b.gy - 60, 'SLASH!', '#f66'); s.ph = 'retreat'; }
+        if (approach(e, b.carEdge(e), dt, d.speed)) { e.y = b.gy; e.face = b.car.x >= e.x ? 1 : -1; e.anim = 'attack'; b.dmgCar(s.tier); FX.spark(b.carEdge(e), b.gy - 20, s.tier); void 0; s.ph = 'retreat'; }
       } else if (s.ph === 'retreat') {
         e.y = b.gy; if (approach(e, e.x < b.car.x ? PARK() : b.W - PARK(), dt, d.speed * 0.7)) { s.ph = 'edge'; s.t = d.restTime || 3; }
       }
@@ -348,7 +348,7 @@ window.Bosses = (function () {
     onHit(e, tier) { if (e.hidden) return false; return true; },
     dropAll(e) {
       const b = B(), s = e.st; for (const p of (s.pieces || [])) if (!p.dead) { p.dead = true; p.deathT = 0; }
-      s.n = 8; FX.text(e.x, b.gy - 120, 'PIECES DROPPED', '#ff0');
+      s.n = 8; void 0;
       s.ph = 'idle'; s.t = 4; e.hidden = false; e.anim = 'drop'; s.dropT = 0.8;
     }
   };
@@ -394,7 +394,7 @@ window.Bosses = (function () {
           const sx = e.x, sy = e.y - 50, dx = h.x - sx, dy = (h.y - 30) - sy, d = Math.hypot(dx, dy) || 1;
           b.addProj({ x: sx, y: sy, vx: dx / d * 210, vy: dy / d * 210, kind: 'zap', tier: 'light', r: 6, life: 3, onHero: () => {
             const forms = shuffle(['tiger', 'rabbit', 'mongoose']);
-            b.squad.forEach((hh, i) => { hh.animal = forms[i]; hh.animalT = 5; }); FX.puff(h.x, h.y); FX.text(h.x, h.y - 60, 'transformed!', '#f0f');
+            b.squad.forEach((hh, i) => { hh.animal = forms[i]; hh.animalT = 5; }); FX.puff(h.x, h.y); void 0;
           } });
         }
         if (e.blocked > 0) return;
@@ -412,7 +412,7 @@ window.Bosses = (function () {
       if (e.st.returned) return true;
       const amt = D.dmg[tier] * (src.mult != null ? src.mult : (src.h ? src.h.dmgMult : 1));
       if (e.hp - amt <= e.maxHp * 0.2) { // ring of fire: vanish for 10 s
-        e.hp = e.maxHp * 0.2; e.hidden = true; e.st.away = 10; e.windup = 0; FX.ring(e.x, e.y - 30, 40, '#f60'); FX.boom(e.x, e.y - 20, 30); FX.text(e.x, e.y - 80, 'vanished!', '#f80');
+        e.hp = e.maxHp * 0.2; e.hidden = true; e.st.away = 10; e.windup = 0; for (let i = 0; i < 8; i++) { FX.boom(e.x + (Math.random() - 0.5) * 50, e.y - 8 - Math.random() * 62, 20 + Math.random() * 26); if (i % 2) FX.puff(e.x + (Math.random() - 0.5) * 40, e.y - 20 - Math.random() * 40); } FX.ring(e.x, e.y - 30, 40, '#f60'); FX.ring(e.x, e.y - 30, 62, '#fc0'); FX.ring(e.x, e.y - 30, 84, '#f30'); // burst into flame (a fake-out death)
         return false;
       }
       return true;

@@ -37,7 +37,7 @@ window.Enemies = (function () {
     update(e, dt) {
       if (pre(e, dt)) return;
       const b = B();
-      if (e.id === 'bikethief') { if (!e.st.hopped && Math.abs(e.x - b.carEdge(e)) < 30) { e.st.hopped = true; FX.text(e.x, e.y - 50, 'hop!', '#fff'); } }
+      if (e.id === 'bikethief') { if (!e.st.hopped && Math.abs(e.x - b.carEdge(e)) < 30) { e.st.hopped = true; void 0; } }
       const sp = e.id === 'bikethief' && e.st.hopped ? e.def.slowAfterHop : e.def.speed;
       if (e.blocked > 0) { e.anim = 'move'; return; }
       if (approach(e, b.carEdge(e), dt, sp)) { faceCar(e); attackCycle(e, dt, e.def.rate, 0, () => b.dmgCar(e.def.tier, { half: e.half })); }
@@ -99,7 +99,7 @@ window.Enemies = (function () {
       if (pre(e, dt)) return;
       const b = B(), d = e.def, h = b.hero();
       if (!h.ko && Math.abs(h.x - e.x) < 34 && Math.abs(h.y - e.y) < 50 && b.swapT <= 0) {
-        attackCycle(e, dt, 1.2, 0.3, () => { if (Math.abs(h.x - e.x) < 40) { FX.text(h.x, h.y - 70, 'CLAMP!', '#f80'); (e.hurtIds = e.hurtIds || {})[h.id] = true; b.ko(h, 'rivet'); } });
+        attackCycle(e, dt, 1.2, 0.3, () => { if (Math.abs(h.x - e.x) < 40) { void 0; (e.hurtIds = e.hurtIds || {})[h.id] = true; b.ko(h, 'rivet'); } });
         return;
       }
       const tank = b.enemies.find(o => o.id === 'ogrok' && !o.dead && Math.sign(o.x - b.car.x) === Math.sign(e.x - b.car.x));
