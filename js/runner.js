@@ -37,7 +37,11 @@ window.Runner = (function () {
     R.debrisPool = []; for (const id in D.debris) if (R.worlds.includes(D.debris[id].world)) R.debrisPool.push(id);
     R.active = true;
   };
-  function add(type, lane, extra) { R.objs.push(Object.assign({ type, lane, d: FAR }, extra || {})); }
+  function add(type, lane, extra) {
+    const o = Object.assign({ type, lane, d: FAR }, extra || {});
+    if (type === 'cart' || type === 'vhs') { o.lane = Math.max(0, Math.min(2, Math.round(o.lane))); o.up = 0; } // pickups sit squarely in a lane, on the road
+    R.objs.push(o);
+  }
   let pairId = 0;
   function portalPair(en, ex, gap, withSentry) {
     const id = ++pairId;
@@ -84,7 +88,25 @@ window.Runner = (function () {
       add('debris', 1, { id: pick(R.debrisPool), d: FAR + 215 });
     }
   }
+  // a pickup never sits in front of an obstacle in its own lane (it would hide it): carts are dropped, tapes move to just behind it
+  const VIEW_GAP = 150;
   function spawnRow() {
+    const n0 = R.objs.length; spawnRowRaw();
+    const fresh = R.objs.slice(n0), obst = fresh.filter(o => o.type !== 'cart' && o.type !== 'vhs');
+    for (const p of fresh) {
+      if (p.type !== 'cart' && p.type !== 'vhs') continue;
+      const hid = obst.find(o => o.lane === p.lane && p.d < o.d + 30 && o.d - p.d < VIEW_GAP);
+      if (!hid) continue;
+      if (p.type === 'vhs') { p.d = hid.d + 110; if (obst.some(o => o !== hid && o.lane === p.lane && Math.abs(o.d - p.d) < 60)) p.dead = true; }
+      else p.dead = true;
+    }
+    for (let i = 0; i < n0; i++) { // older pickups still out in front of a brand-new obstacle in their lane go too
+      const q = R.objs[i]; if (q.type !== 'cart' && q.type !== 'vhs') continue;
+      if (obst.some(o => o.lane === q.lane && q.d < o.d + 30 && o.d - q.d < VIEW_GAP)) q.dead = true;
+    }
+    for (let i = R.objs.length - 1; i >= 0; i--) if (R.objs[i].dead) R.objs.splice(i, 1);
+  }
+  function spawnRowRaw() {
     const rc = D.runner, easy = R.t < rc.easyStretch;
     const lanes = [0, 1, 2].sort(() => Math.random() - 0.5);
     if (easy) {
