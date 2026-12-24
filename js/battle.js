@@ -191,7 +191,7 @@ window.Battle = (function () {
         const away = Math.sign(e.x - h.x) || (e.x < B.car.x ? -1 : 1); let x1 = e.x + away * be.dist;
         if (Math.sign(B.car.x - e.x) === Math.sign(x1 - e.x)) { const lim = B.carEdge(e); x1 = e.x < B.car.x ? Math.min(x1, lim) : Math.max(x1, lim); }
         x1 = Math.max(30, Math.min(B.W - 30, x1));
-        if (Math.abs(x1 - e.x) > 40) { e.jmp = { x0: e.x, x1, k: 0 }; e.face = -away; e.windup = 0; e.st.cancelled = true; FX.text(e.x, e.y - e.h - 10, 'hop!', '#fff'); }
+        if (Math.abs(x1 - e.x) > 40) { e.jmp = { x0: e.x, x1, k: 0 }; e.face = -away; e.windup = 0; e.st.cancelled = true; }
       }
     }
     if (e.hp <= 0) B.killEnemy(e, src);
