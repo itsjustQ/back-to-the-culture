@@ -69,7 +69,7 @@ window.Battle = (function () {
   function rollGroup() {
     const odds = D.waves.odds, P = B.pool; let tot = 0; const c = [];
     const ramp = Math.min(1, B.t / (D.waves.bigRampTime || 1));
-    const w = {}; for (const g in odds) w[g] = (g === 'elite' || g === 'mini') ? odds[g] * ramp : odds[g];
+    const w = {}; for (const g in odds) w[g] = B.wd.anyEnemy ? 0.25 : (g === 'elite' || g === 'mini') ? odds[g] * ramp : odds[g]; // final stage: flat 25% per group, no ramp
     if (B.waveN === 0) for (const g in w) if (!D.waves.firstWaveGroups.includes(g)) w[g] = 0;
     if (B.bossWorld) w.mini = 0; // no mini bosses on a boss level
     // groups the world's own cast has roll at full odds; groups only guests could fill roll at waves.guestGroupWeight of their odds
@@ -113,9 +113,9 @@ window.Battle = (function () {
         let id;
         if (fam) { id = fam[famIdx++ % fam.length]; }
         else {
-          id = B.wd.anyEnemy ? pick(B.anyPool) : pickFrom(h.g); if (!id) break;
+          id = pickFrom(h.g); if (!id) break;
           const famName = D.enemies[id].family;
-          if (famName && h.g === 'squad' && !B.wd.anyEnemy) { fam = Object.keys(D.enemies).filter(k => D.enemies[k].family === famName); famIdx = fam.indexOf(id) + 1; }
+          if (famName && h.g === 'squad') { fam = Object.keys(D.enemies).filter(k => D.enemies[k].family === famName && (!B.wd.anyEnemy || B.pool.home.squad.includes(k))); famIdx = fam.indexOf(id) + 1; }
         }
         list.push(id);
       }
