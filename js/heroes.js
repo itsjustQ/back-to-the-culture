@@ -361,14 +361,7 @@ window.Heroes = (function () {
     }
   };
   H.drawAgents = function (ctx, B) {
-    // Dad's folder swat: a manila folder swings in front of him
-    for (const o of B.squad) if (o.id === 'dad' && o.d.swatFx > 0 && o === B.hero()) {
-      const k = 1 - o.d.swatFx / 0.3, a = (-1.2 + k * 2.4) * o.face, fx = o.x + o.face * 24, fy = o.y - 36;
-      ctx.save(); ctx.translate(fx, fy); ctx.rotate(a * 0.9); ctx.scale(o.face, 1);
-      ctx.fillStyle = '#e8c870'; ctx.fillRect(0, -22, 18, 26); ctx.fillStyle = '#d4ae50'; ctx.fillRect(0, -22, 8, 3);
-      ctx.fillStyle = '#fff'; ctx.fillRect(3, -17, 11, 2); ctx.fillRect(3, -12, 11, 2);
-      ctx.restore();
-    }
+    // (Dad's folder swat is drawn by his own swat sprite; nothing extra is drawn here)
     for (const a of B.agents) {
       if (Assets.has('agent')) Assets.draw(ctx, 'agent', a.x, a.y + 16, 32, a.t, {});
       else { ctx.fillStyle = '#6ff'; ctx.beginPath(); ctx.arc(a.x, a.y, 7, 0, 7); ctx.fill(); ctx.fillStyle = '#033'; ctx.fillRect(a.x - 3, a.y - 2, 2, 2); ctx.fillRect(a.x + 1, a.y - 2, 2, 2); }
