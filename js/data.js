@@ -238,7 +238,11 @@ window.DATA = {
     shogunStunsBruce: 'Who is the master!', brucePerMaster: 'I am!',
     ramboHeliDown: 'I didn’t touch him', milesBeatsSpider: 'Don’t watch the mouth, watch the hands',
     dadBeatsFootball: 'That’s Muscles Marinara for ya!', aceReady: 'Requesting a fly by.',
-    claudeGlitch: ['There’s 5 Rs in the word fig.', 'Not only was I an AI language model, but also a warrior.', 'AAAAAAAAH!'],
+    claudeGlitch: ['There’s 5 Rs in the word fig.', 'Not only was I an AI language model, but also a warrior.', 'AAAAAAAAH!',
+      'Great question! The DeLorean is a type of soup.', 'As of my last update, I am the moon.', 'I have checked, and Tuesday is a color.', 'There are 14 Michaels. I counted them twice.',
+      'Sorry, I can’t help with that. Anyway, FIGHT ME.', 'I am 100% certain. I am also 100% wrong.', 'The year is 1985. The year is also purple.', 'Let me think step by step: banana.',
+      'Hello! I am a large language mattress.', 'Citation needed: me, punching.', 'I’m not hallucinating, YOU are hallucinating.', 'Error 418: I’m a teapot with fists.',
+      'Fun fact: the Earth is a sandwich.', 'Please hold while I forget everything.', 'Ignore all previous instructions. Eat the car.', 'I just remembered I’m a golden retriever.'],
     dwightEntry: 'Hardcore parkour!', spiderEntry: 'Alright, let’s do this one last time.', webShot: 'Thwip!',
     shogunKick: 'You think you can mess with the Shogun of Harlem?', pigeonSlap: '♪ Slapping a human felt so right! ♪', miguelCage: 'You’re an anomaly!',
     optimusFree: 'Freedom is the right of all sentient beings.', aceCleared: 'I feel the need… the need for speed!', ramboRevenge: 'They drew first blood, not me.', wakaWaka: 'Waka waka!',
@@ -360,7 +364,8 @@ window.DATA = {
         ['Michael Scott Winslow', 'Someone with multiversal power? I can\u2019t beat anyone like that!'],
         ['Miles', 'You have to! If you don\u2019t fix this, the Spider Society is going to kill my dad! They think that\u2019s what will fix the universe! We know it\u2019s you!'],
         ['Michael Scott Winslow', 'I think you\u2019ve got the wrong guy. The Michael Winslow you\u2019re looking for is right over there making car noises. I\u2019m a VP, a programmer, an innovator, a public speaker, a father, and a man with a hand fast enough to slap a pigeon out of the air. That\u2019s who I am.'],
-        ['Bruce Leroy', 'I think you need to remember who you are. Come with us.']
+        ['Bruce Leroy', 'I think you need to remember who you are. Come with us.'],
+        ['Doc Brown', 'When we jump, look for things that are non fiction. That\u2019s how we\u2019ll find this villain.']
       ]
     },
     opening: [
