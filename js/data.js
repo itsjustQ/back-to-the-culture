@@ -136,7 +136,7 @@ window.DATA = {
     jen:        { name: 'Pam', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'office', guest: ['street'], follows: 'mike', beh: 'melee', tier: 'light', rate: 2.2, speed: 130, color: '#a0708a' },
     kane_fighter: { name: 'Sho’nuff grunt', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'harlem', guest: ['street'], follows: 'glowfist', beh: 'melee', tier: 'medium', rate: 2.5, speed: 105, color: '#222' },
     leaper:     { name: 'Red Spider-Person', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'neocity', guest: ['anim', 'street'], follows: 'voltrunner', beh: 'hitrun', tier: 'medium', speed: 170, restTime: 4, maxAlive: { easy: 2, medium: 2, hard: 1 }, swing: true, color: '#c02020' },
-    goo_gunner: { name: 'Web Shooter', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'neocity', guest: ['anim', 'street'], follows: 'voltrunner', beh: 'shooter', tier: 'light', proj: 'goo', range: 230, rate: 3, speed: 60, color: '#5a8a2a' },
+    goo_gunner: { name: 'Web Shooter', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'neocity', guest: ['anim', 'street'], follows: 'voltrunner', traps: true, beh: 'shooter', tier: 'light', proj: 'goo', range: 230, rate: 3, speed: 60, color: '#5a8a2a' },
     spook_red:    { name: 'Blinky', family: 'spook', kinds: ['monster'], hp: 2, weight: 3, group: 'squad', home: 'maze', guest: ['arcade'], follows: 'chompy', beh: 'ghost', tier: 'medium', rate: 2.5, speed: 70, color: '#f33' },
     spook_pink:   { name: 'Pinky', family: 'spook', kinds: ['monster'], hp: 2, weight: 3, group: 'squad', home: 'maze', guest: ['arcade'], follows: 'chompy', beh: 'ghost', tier: 'medium', rate: 2.5, speed: 70, color: '#f9c' },
     spook_cyan:   { name: 'Inky', family: 'spook', kinds: ['monster'], hp: 2, weight: 3, group: 'squad', home: 'maze', guest: ['arcade'], follows: 'chompy', beh: 'ghost', tier: 'medium', rate: 2.5, speed: 70, color: '#3ff' },
@@ -179,7 +179,7 @@ window.DATA = {
     eaterpiece:  { name: 'Unicron Piece', kinds: ['robot'], hp: 3, weight: 4, group: 'spawned', beh: 'piece', tier: 'medium', speed: 50, w: 44, h: 44, drawH: 80, color: '#a050ff' },
     wizard:      { name: 'Manannan', drawH: 90, kinds: ['human'], hpRaw: 200, weight: 3, group: 'boss', beh: 'wizard', tier: 'medium', zapWait: 8, w: 44, h: 70, color: '#222' },
     hexking:     { name: 'Skeletor', drawH: 110, kinds: ['human'], hpRaw: 200, weight: 3, group: 'boss', beh: 'hexking', tier: 'medium', w: 48, h: 80, color: '#7020a0' },
-    overseer:    { name: 'Miguel O’Hara', drawH: 96, kinds: ['human'], hpRaw: 250, weight: 3, group: 'boss', beh: 'overseer', speed: 220, restTime: 12, w: 46, h: 72, color: '#9ab' },
+    overseer:    { name: 'Miguel O’Hara', traps: true, drawH: 96, kinds: ['human'], hpRaw: 250, weight: 3, group: 'boss', beh: 'overseer', speed: 220, restTime: 12, w: 46, h: 72, color: '#9ab' },
     splat:       { name: 'Yellow Devil', drawH: 140, kinds: ['robot'], hpRaw: 200, weight: 4, group: 'boss', beh: 'splat', tier: 'light', w: 90, h: 110, color: '#f80' }
   },
   // ---------- worlds ----------
@@ -240,10 +240,13 @@ window.DATA = {
     dadBeatsFootball: 'That’s Muscles Marinara for ya!', aceReady: 'Requesting a fly by.',
     claudeGlitch: ['There’s 5 Rs in the word fig.', 'Not only was I an AI language model, but also a warrior.', 'AAAAAAAAH!'],
     dwightEntry: 'Hardcore parkour!', spiderEntry: 'Alright, let’s do this one last time.', webShot: 'Thwip!',
-    shogunKick: 'You think you can mess with the Shogun of Harlem?', pigeonSlap: '♪ Slapping a human felt so right! ♪', miguelCage: 'You’re an anomaly!'
+    shogunKick: 'You think you can mess with the Shogun of Harlem?', pigeonSlap: '♪ Slapping a human felt so right! ♪', miguelCage: 'You’re an anomaly!',
+    optimusFree: 'Freedom is the right of all sentient beings.', aceCleared: 'I feel the need… the need for speed!', ramboRevenge: 'They drew first blood, not me.', wakaWaka: 'Waka waka!',
+    shogunEntry: 'Who am I?', shogunGoons: 'Sho’nuff!', megatronEntry: 'Peace through tyranny!', starscreamEntry: 'Pathetic fools! There is no escape!',
+    darkHelmetAttack: 'I don’t suppose this thing can go ludicrous speed.', skeletorHit: 'I must possess all, or I possess nothing.'
   },
   // chances (0 to 1) for lines that don't happen every time; claudeEvery = seconds between his glitch lines at most
-  quoteChance: { dwightEntry: 0.2, spiderEntry: 0.2, shogunKick: 0.2, miguelCage: 0.35, claudeGlitch: 0.3, claudeEvery: 3 },
+  quoteChance: { dwightEntry: 0.2, spiderEntry: 0.2, shogunKick: 0.2, miguelCage: 0.35, claudeGlitch: 0.3, claudeEvery: 3, starscreamEntry: 0.2, darkHelmetEvery: 8, skeletorEvery: 6 },
   text: {
     title: 'Back to the Culture',
     flash: 'Windows 11 does not support Flash',

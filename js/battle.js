@@ -152,8 +152,9 @@ window.Battle = (function () {
       face: side < 0 ? 1 : -1, t: 0, at: rnd(0, 0.5), stun: 0, flee: 0, windup: 0, dead: false, deathT: 0, st: {}, hitFlash: 0, air: !!def.alt };
     if (opts.hp) { e.hp = e.maxHp = opts.hp; }
     Object.assign(e, opts.extra || {});
-    const eq = { dale: ['dwightEntry', 'dwightEntry'], leaper: ['spiderEntry', 'spiderEntry'] }[id];
-    if (eq && Math.random() < D.quoteChance[eq[1]]) e.entryLine = D.quotes[eq[0]];
+    const eq = { dale: ['dwightEntry', 'dwightEntry'], leaper: ['spiderEntry', 'spiderEntry'], skyshriek: ['starscreamEntry', 'starscreamEntry'], tyrant: ['megatronEntry'], shogun: ['shogunEntry'] }[id];
+    if (eq && (eq[1] == null || Math.random() < D.quoteChance[eq[1]])) e.entryLine = D.quotes[eq[0]];
+    if (id === 'shogun') e.st.goons = 1.4;
     B.enemies.push(e);
     const beh = Enemies[def.beh] || Bosses[def.beh];
     if (beh && beh.init) beh.init(e);
@@ -173,6 +174,7 @@ window.Battle = (function () {
     if (!src.noBonus && src.good && src.good.some(k => e.kinds.includes(k)) && ti < 3) { ti++; bonus = true; }
     const t2 = D.tierOrder[ti];
     if (Bosses[e.def.beh] && Bosses[e.def.beh].onHit && Bosses[e.def.beh].onHit(e, t2, src) === false) return 0;
+    e.lastTier = t2;
     let amt = src.kill ? e.hp : D.dmg[t2] * (src.mult != null ? src.mult : (h ? h.dmgMult : 1));
     if (e.def.uninterruptible) { /* never cancelled */ } else
     if (t2 === 'heavy' && (src.mult == null || src.mult >= 1) && e.windup > 0) { e.windup = 0; e.st.cancelled = true; FX.text(e.x, e.y - e.h - 10, 'CANCEL', '#0ff'); }
@@ -207,6 +209,10 @@ window.Battle = (function () {
     if (beh && beh.onDeath) beh.onDeath(e, src || {});
     if (e.id === 'leaper' && src && src.h && src.h.id === 'voltrunner' && !src.h.isEcho) B.say(src.h, D.quotes.milesBeatsSpider);
     if (src && src.h && src.h.id === 'dad' && (e.id === 'linebacker' || e.id === 'quarterback')) B.say(src.h, D.quotes.dadBeatsFootball);
+    const kh = src && src.h && !src.h.isEcho ? src.h : null;
+    if (kh && kh.id === 'hauler' && e.def.traps) B.say(kh, D.quotes.optimusFree, 2.6);
+    if (kh && kh.id === 'commando' && e.hurtIds && e.hurtIds.commando) B.say(kh, D.quotes.ramboRevenge, 2.4);
+    if (kh && kh.id === 'chompy' && kh.d.powered && e.lastTier === 'heavy') B.say(kh, D.quotes.wakaWaka, 1.4);
     if (e.id === 'heli') { (B.gunners = B.gunners || []).push({ x: e.x + (e.face || 1) * 8, y: e.y - 40, vx: (e.face || 1) * 30 + rnd(-20, 20), vy: -90, t: 0, face: e.face || 1, land: 0 }); }
     FX.blip(180, 0.08);
   };
@@ -378,7 +384,8 @@ window.Battle = (function () {
     for (let i = B.enemies.length - 1; i >= 0; i--) {
       const e = B.enemies[i];
       e.t += dt; e.hitFlash = Math.max(0, e.hitFlash - dt);
-      if (e.entryLine && !e.dead && B.onScreen(e)) { B.say(e, e.entryLine, 2.2); e.entryLine = null; }
+      if (e.entryLine && !e.dead && B.onScreen(e)) { B.say(e, e.entryLine, 2.2); e.entryLine = null; if (e.st.goons) e.st.goonsOn = true; }
+      if (e.st.goonsOn && !e.dead) { e.st.goons -= dt; if (e.st.goons <= 0) { e.st.goonsOn = false; e.st.goons = 0; B.say({ x: e.x + (e.x < B.W / 2 ? 70 : -70), y: e.y, h: e.h }, D.quotes.shogunGoons, 1.6); } }
       if (e.dead) { e.deathT += dt; if (e.air) e.y = Math.min(B.gy, e.y + 160 * dt); if (e.deathT > 0.6) { e.gone = true; B.enemies.splice(i, 1); } continue; }
       if (e.hidden) { const bh = Bosses[e.def.beh]; if (bh && bh.update) bh.update(e, dt); continue; }
       if (e.stun > 0) { e.stun -= dt; continue; }
@@ -481,6 +488,7 @@ window.Battle = (function () {
   function heroTakesProj(h, p) {
     const w = B.heroWeight(h);
     const k = p.kind;
+    if (p.src && !(h.def.catchesBullets && !h.animal)) (p.src.hurtIds = p.src.hurtIds || {})[h.id] = true;
     if (k === 'bullet') {
       if (h.def.catchesBullets && !h.animal) { FX.text(h.x, h.y - h.h - 4, 'caught!', '#ffd23f'); h.anim = 'catch'; h.animT = 0; return; }
       if (w >= 4) { FX.spark(p.x, p.y, 'superlight'); return; }
@@ -639,6 +647,17 @@ window.Battle = (function () {
       ctx.fillStyle = '#f44'; ctx.fillRect(e.x - 12, e.y - e.h - 5, 24 * Math.max(0, e.hp / e.maxHp), 3);
     }
   }
+  // powered-up Pac-Man: just the classic plain yellow chomper (no eyes, limbs or face), then he returns to normal
+  function plainPac(ctx, h, alpha) {
+    h.d.powerAge = (h.d.powerAge == null ? 0 : h.d.powerAge) + 1 / 60;
+    const k = Math.min(1, h.d.powerAge / 0.3), r = 38 * (0.5 + 0.5 * k), cx = h.x, cy = h.y - r - 6 * k;
+    const active = h.busy > 0 || Math.abs(h.vx) > 5;
+    const m = active ? 0.06 + 0.5 * Math.abs(Math.sin(B.t * 13)) : 0.32; // mouth half-angle (rad)
+    ctx.save(); ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.fillStyle = '#ffd800';
+    ctx.translate(cx, cy); if (h.face < 0) ctx.scale(-1, 1);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, m, Math.PI * 2 - m); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
   function drawHero(ctx, h, alpha) {
     const giant = h.id === 'chompy' && h.d.powered;
     let size = giant ? 100 : h.animal ? D.animals[h.animal].size : 64;
@@ -673,7 +692,8 @@ window.Battle = (function () {
     if (h.id === 'djbooboo' && B.djLocked() && !h.isEcho) tint = 'rgba(255,0,0,.5)';
     if (h.ko) tint = 'rgba(0,0,0,.45)';
     const swapping = !h.isEcho && B.swapT > 0;
-    Assets.draw(ctx, key, h.x, h.y, size, h.animT, { flip: h.face < 0, color: h.def.color, label: h.animal ? h.animal : (h.def.short || (h.def.short = h.def.name.split(' ').pop())), rot: fx === 'ko' ? (h.face < 0 ? 1.4 : -1.4) : 0, w: giant ? 70 : h.animal ? D.animals[h.animal].w : 30, alpha: fx === 'flash' && Math.floor(B.t * 16) % 2 ? 0.35 : swapping ? 0.4 + 0.6 * (B.swapT / D.swapOut) : alpha, tint });
+    if (giant && !h.ko && anim !== 'shrink') { plainPac(ctx, h, swapping ? 0.4 + 0.6 * (B.swapT / D.swapOut) : alpha); }
+    else Assets.draw(ctx, key, h.x, h.y, size, h.animT, { flip: h.face < 0, color: h.def.color, label: h.animal ? h.animal : (h.def.short || (h.def.short = h.def.name.split(' ').pop())), rot: fx === 'ko' ? (h.face < 0 ? 1.4 : -1.4) : 0, w: giant ? 70 : h.animal ? D.animals[h.animal].w : 30, alpha: fx === 'flash' && Math.floor(B.t * 16) % 2 ? 0.35 : swapping ? 0.4 + 0.6 * (B.swapT / D.swapOut) : alpha, tint });
     if (h.pin > 0) { // wrapped in web: strands close in over the body, then it holds and shakes
       h.pinT = (h.pinT || 0) + 1 / 60; const f = Math.min(3, Math.floor(h.pinT / 0.08));
       const wob = f === 3 ? Math.sin(B.t * 40) * 1.2 : 0, bob = size * 0.55;

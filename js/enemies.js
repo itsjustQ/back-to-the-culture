@@ -96,7 +96,7 @@ window.Enemies = (function () {
       if (pre(e, dt)) return;
       const b = B(), d = e.def, h = b.hero();
       if (!h.ko && Math.abs(h.x - e.x) < 34 && Math.abs(h.y - e.y) < 50 && b.swapT <= 0) {
-        attackCycle(e, dt, 1.2, 0.3, () => { if (Math.abs(h.x - e.x) < 40) { FX.text(h.x, h.y - 70, 'CLAMP!', '#f80'); b.ko(h, 'rivet'); } });
+        attackCycle(e, dt, 1.2, 0.3, () => { if (Math.abs(h.x - e.x) < 40) { FX.text(h.x, h.y - 70, 'CLAMP!', '#f80'); (e.hurtIds = e.hurtIds || {})[h.id] = true; b.ko(h, 'rivet'); } });
         return;
       }
       const tank = b.enemies.find(o => o.id === 'ogrok' && !o.dead && Math.sign(o.x - b.car.x) === Math.sign(e.x - b.car.x));
@@ -312,7 +312,7 @@ window.Enemies = (function () {
       if (pre(e, dt)) return;
       const b = B(), d = e.def;
       if (e.blocked > 0 && !e.windup) return;
-      if (approach(e, b.carEdge(e), dt)) { faceCar(e); attackCycle(e, dt, d.rate, d.windup, () => { e.anim = 'swing'; b.dmgCar(d.tier, { half: e.half }); FX.ring(b.carEdge(e), b.gy - 20, 30, '#ccf'); }); }
+      if (approach(e, b.carEdge(e), dt)) { faceCar(e); attackCycle(e, dt, d.rate, d.windup, () => { e.anim = 'swing'; if (e.id === 'zorbo' && b.t - (e.st.sayT || -99) > D.quoteChance.darkHelmetEvery) { e.st.sayT = b.t; b.say(e, D.quotes.darkHelmetAttack, 2.8); } b.dmgCar(d.tier, { half: e.half }); FX.ring(b.carEdge(e), b.gy - 20, 30, '#ccf'); }); }
     }
   };
   // ---- pop singer: 3 s sing wind-up, then a long-range blast (medium) ----

@@ -89,7 +89,9 @@ window.Heroes = (function () {
       const f = B.flybys[i]; f.t += dt;
       if (!f.done && f.t > 0.55) {
         f.done = true;
-        for (const e of B.enemies) if (!e.dead && !e.hidden && B.onScreen(e)) B.hitEnemy(e, D.heroes.ace.flybyTier, { h: f.h, mult: f.mult });
+        let n = 0;
+        for (const e of B.enemies) if (!e.dead && !e.hidden && B.onScreen(e)) { B.hitEnemy(e, D.heroes.ace.flybyTier, { h: f.h, mult: f.mult }); n++; }
+        if (n && !f.h.isEcho && !B.enemies.some(e => !e.dead && !e.hidden && B.onScreen(e))) B.say(f.h, D.quotes.aceCleared, 2.4);
       }
       if (f.t > 1.2) B.flybys.splice(i, 1);
     }
@@ -168,6 +170,7 @@ window.Heroes = (function () {
           h.d.powered = 4; h.d.powerT = 8; setAnim(h, 'grow', 0.3); FX.blip(330, 0.2);
         }
       }
+      if (!h.d.powered) h.d.powerAge = 0;
       if (h.d.powered) { h.d.powerT -= dt; if (h.d.powerT <= 0) this.shrink(B, h); }
       // spooklings touching Pac-Man
       if (h.isEcho || h.ko) return;

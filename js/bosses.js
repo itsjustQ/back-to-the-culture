@@ -33,7 +33,7 @@ window.Bosses = (function () {
     update(e, dt) {
       const b = B(), h = b.hero();
       if (e.st.kb) { const kb = e.st.kb; kb.k += dt / 0.35; const k = Math.min(1, kb.k); kb.h.x = kb.from + (kb.to - kb.from) * (1 - (1 - k) * (1 - k)); kb.h.y = b.gy - Math.sin(k * Math.PI) * 38; if (k >= 1) { kb.h.y = b.gy; e.st.kb = null; } } // a kicked hero flies back
-      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, e.st.kick ? 90 : 70); if (e.st.kick) { e.st.kick = false; if (Math.random() < D.quoteChance.shogunKick) b.say(e, D.quotes.shogunKick); if (t) { e.st.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * D.shogunKick.dist)), k: 0 }; t.stun = Math.max(t.stun, D.shogunKick.stun); FX.text(t.x, t.y - 70, 'KICKED!', '#fff'); if (t.weight <= 2 && !t.ko) b.ko(t, 'kicked'); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); } else FX.text(e.x, e.y - 80, 'missed', '#aaa'); } else if (t && t.id === 'glowfist') { t.stun = 3; FX.text(t.x, t.y - 70, 'STUNNED', '#ff0'); e.st.masterAt = b.t; b.say(e, D.quotes.shogunStunsBruce); } else if (e.st.carPunch) b.dmgCar(e.def.tier); } e.st.cancelled = false; return; }
+      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, e.st.kick ? 90 : 70); if (e.st.kick) { e.st.kick = false; if (Math.random() < D.quoteChance.shogunKick) b.say(e, D.quotes.shogunKick); if (t) { e.st.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * D.shogunKick.dist)), k: 0 }; (e.hurtIds = e.hurtIds || {})[t.id] = true; t.stun = Math.max(t.stun, D.shogunKick.stun); FX.text(t.x, t.y - 70, 'KICKED!', '#fff'); if (t.weight <= 2 && !t.ko) b.ko(t, 'kicked'); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); } else FX.text(e.x, e.y - 80, 'missed', '#aaa'); } else if (t && t.id === 'glowfist') { t.stun = 3; FX.text(t.x, t.y - 70, 'STUNNED', '#ff0'); e.st.masterAt = b.t; b.say(e, D.quotes.shogunStunsBruce); } else if (e.st.carPunch) b.dmgCar(e.def.tier); } e.st.cancelled = false; return; }
       const near = heroNear(e, 60);
       if (near && near.id === 'glowfist' && (e.st.cd || 0) <= 0) { e.windup = 1; e.st.carPunch = false; e.st.cd = 3; e.anim = 'punch_windup'; return; }
       e.st.cd = (e.st.cd || 0) - dt; e.st.kcd = (e.st.kcd || 0) - dt;
@@ -46,7 +46,7 @@ window.Bosses = (function () {
   X.brothersean = {
     update(e, dt) {
       const b = B();
-      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 55); if (t) { t.stun = 1; FX.text(t.x, t.y - 70, 'SLAM!', '#f80'); } else FX.text(e.x, e.y - 80, 'missed', '#aaa'); } e.st.cancelled = false; return; }
+      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 55); if (t) { (e.hurtIds = e.hurtIds || {})[t.id] = true; t.stun = 1; FX.text(t.x, t.y - 70, 'SLAM!', '#f80'); } else FX.text(e.x, e.y - 80, 'missed', '#aaa'); } e.st.cancelled = false; return; }
       approach(e, b.W - PARK(), dt, e.def.speed); e.face = -1;
       e.st.sp = (e.st.sp || 1.5) - dt;
       if (e.st.sp <= 0) { e.st.sp = e.def.spawnEvery; e.anim = 'command'; b.spawnEnemy('husky', 1, 0, { x: e.x - 20 }); }
@@ -280,7 +280,7 @@ window.Bosses = (function () {
         const gap = Math.max(0, D.waves.baseGapAt0 * (1 - b.stars / D.waves.baseGapZeroAtStars));
         s.sum = gap + D.waves.perCost * 2 * crew.length + (b.mode.gapAdd || 0); // normal wave timing (doc), plus the mode's wave gap knob
       }
-      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { e.anim = 'bolt'; b.enemyShot(e, 'blast', 'medium', { speed: 380 }); } s.cancelled = false; return; }
+      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !s.cancelled) { e.anim = 'bolt'; b.say(e, D.quotes.skeletorHit, 2.8); b.enemyShot(e, 'blast', 'medium', { speed: 380 }); } s.cancelled = false; return; }
       s.bolt -= dt; if (s.bolt <= 0) { s.bolt = 7; e.windup = 3; e.anim = 'bolt_charge'; }
     }
   };
