@@ -3760,5 +3760,65 @@
   "frameW": 64,
   "frameH": 64,
   "status": "done"
+ },
+ "art/enemies/enemy_rumble_arrive.png": {
+  "frames": 4,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
+ },
+ "art/enemies/enemy_rumble_move.png": {
+  "frames": 4,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
+ },
+ "art/enemies/enemy_rumble_attack.png": {
+  "frames": 4,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
+ },
+ "art/enemies/enemy_rumble_hurt.png": {
+  "frames": 2,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
+ },
+ "art/enemies/enemy_rumble_defeated.png": {
+  "frames": 4,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
+ },
+ "art/enemies/enemy_razorbeak_arrive.png": {
+  "frames": 4,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
+ },
+ "art/enemies/enemy_razorbeak_move.png": {
+  "frames": 4,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
+ },
+ "art/enemies/enemy_razorbeak_attack.png": {
+  "frames": 4,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
+ },
+ "art/enemies/enemy_razorbeak_hurt.png": {
+  "frames": 2,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
+ },
+ "art/enemies/enemy_razorbeak_defeated.png": {
+  "frames": 4,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
  }
 }
