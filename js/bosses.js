@@ -412,7 +412,7 @@ window.Bosses = (function () {
       if (e.st.returned) return true;
       const amt = D.dmg[tier] * (src.mult != null ? src.mult : (src.h ? src.h.dmgMult : 1));
       if (e.hp - amt <= e.maxHp * 0.2) { // ring of fire: vanish for 10 s
-        e.hp = e.maxHp * 0.2; e.hidden = true; e.st.away = 10; e.windup = 0; for (let i = 0; i < 8; i++) { FX.boom(e.x + (Math.random() - 0.5) * 50, e.y - 8 - Math.random() * 62, 20 + Math.random() * 26); if (i % 2) FX.puff(e.x + (Math.random() - 0.5) * 40, e.y - 20 - Math.random() * 40); } FX.ring(e.x, e.y - 30, 40, '#f60'); FX.ring(e.x, e.y - 30, 62, '#fc0'); FX.ring(e.x, e.y - 30, 84, '#f30'); // burst into flame (a fake-out death)
+        e.hp = e.maxHp * 0.2; e.hidden = true; e.st.away = 10; e.windup = 0; if (Assets.has('fx_firering')) FX.anim(e.x, e.y + 6, 'fx_firering', 110, 0.9); else { FX.boom(e.x, e.y - 30, 34); FX.ring(e.x, e.y - 30, 50, '#f60'); } // ring of fire (a fake-out death): just the animation, no text
         return false;
       }
       return true;

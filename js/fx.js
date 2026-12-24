@@ -4,6 +4,7 @@ window.FX = (function () {
   const tierColor = { superlight: '#fff', light: '#ffe060', medium: '#ff9a30', heavy: '#ff3030' };
   function spark(x, y, tier, bonus) { list.push({ type: 'spark', x, y, t: 0, life: 0.25, tier, bonus, key: 'fx_hit_' + tier }); }
   function text(x, y, s, color, life) { list.push({ type: 'text', x, y, s: String(s), color: color || '#fff', t: 0, life: life || 0.9 }); }
+  function anim(x, y, key, h, life) { list.push({ type: 'anim', x, y, key, h: h || 96, t: 0, life: life || 0.8 }); } // plays a sprite strip once, anchored bottom-centre
   function boom(x, y, r) { list.push({ type: 'boom', x, y, r: r || 30, t: 0, life: 0.45 }); }
   function ring(x, y, r, color) { list.push({ type: 'ring', x, y, r, color: color || '#fff', t: 0, life: 0.35 }); }
   function line(x1, y1, x2, y2, color, life) { list.push({ type: 'line', x1, y1, x2, y2, color: color || '#fff', t: 0, life: life || 0.15 }); }
@@ -41,6 +42,8 @@ window.FX = (function () {
       } else if (f.type === 'line') {
         ctx.globalAlpha = 1 - k; ctx.strokeStyle = f.color; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(f.x1, f.y1); ctx.lineTo(f.x2, f.y2); ctx.stroke();
+      } else if (f.type === 'anim') {
+        if (Assets.has(f.key)) { const n = (Assets.info(f.key) || {}).frames || 1; Assets.draw(ctx, f.key, f.x, f.y, f.h, 0, { frame: Math.min(n - 1, Math.floor(k * n)) }); }
       } else if (f.type === 'puff') {
         ctx.globalAlpha = 1 - k; ctx.fillStyle = '#ccc';
         for (let a = 0; a < 5; a++) { ctx.beginPath(); ctx.arc(f.x + Math.cos(a * 1.3) * 12 * k, f.y - 20 + Math.sin(a * 1.3) * 12 * k, 8, 0, 7); ctx.fill(); }
@@ -81,5 +84,5 @@ window.FX = (function () {
       g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + (dur || 0.08)); o.stop(ac.currentTime + (dur || 0.08));
     } catch (e) {}
   }
-  return { spark, text, boom, ring, line, puff, say, update, clear, draw, drawBubbles, bubble, blip, tierColor };
+  return { spark, anim, text, boom, ring, line, puff, say, update, clear, draw, drawBubbles, bubble, blip, tierColor };
 })();
