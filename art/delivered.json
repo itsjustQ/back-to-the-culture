@@ -3820,5 +3820,11 @@
   "frameW": 64,
   "frameH": 64,
   "status": "done"
+ },
+ "art/heroes/hero_dad_shoulder.png": {
+  "frames": 6,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
  }
 }
