@@ -2591,6 +2591,78 @@
   "frameH": 64,
   "frames": 4
  },
+ "art/enemies/enemy_linebacker_move.png": {
+  "description": "Linebacker. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_linebacker_attack.png": {
+  "description": "Linebacker. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_linebacker_hurt.png": {
+  "description": "Linebacker. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 2
+ },
+ "art/enemies/enemy_linebacker_defeated.png": {
+  "description": "Linebacker. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_linebacker_arrive.png": {
+  "description": "Linebacker. arrive. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_linebacker_idle.png": {
+  "description": "Linebacker. idle. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_quarterback_move.png": {
+  "description": "Quarterback. move. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_quarterback_attack.png": {
+  "description": "Quarterback. attack. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_quarterback_hurt.png": {
+  "description": "Quarterback. hurt. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 2
+ },
+ "art/enemies/enemy_quarterback_defeated.png": {
+  "description": "Quarterback. defeated. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_quarterback_arrive.png": {
+  "description": "Quarterback. arrive. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
+ "art/enemies/enemy_quarterback_idle.png": {
+  "description": "Quarterback. idle. Side view, facing right.",
+  "frameW": 128,
+  "frameH": 96,
+  "frames": 4
+ },
  "art/enemies/enemy_bikethief_move.png": {
   "description": "bike thief kid on a stolen bike. move. Side view, facing right.",
   "frameW": 64,
@@ -3318,13 +3390,19 @@
   "frames": 4
  },
  "art/effects/fx_goo.png": {
-  "description": "goo glob",
+  "description": "spider web",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 4
+ },
+ "art/effects/fx_football.png": {
+  "description": "thrown football",
   "frameW": 32,
   "frameH": 32,
   "frames": 4
  },
  "art/effects/fx_goo_pin.png": {
-  "description": "goo pinning a hero",
+  "description": "web pinning a hero",
   "frameW": 32,
   "frameH": 32,
   "frames": 4
@@ -3671,6 +3749,30 @@
   "frameH": 64,
   "frames": 1
  },
+ "art/debris/debris_london_lightning.png": {
+  "description": "Runner obstacle: Lightning bolt (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_london_presscreen.png": {
+  "description": "Runner obstacle: Presentation screen (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_stadium_football.png": {
+  "description": "Runner obstacle: Football (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
+ "art/debris/debris_stadium_fbhelmet.png": {
+  "description": "Runner obstacle: Football helmet (front view)",
+  "frameW": 64,
+  "frameH": 64,
+  "frames": 1
+ },
  "art/debris/debris_jls_ferry.png": {
   "description": "Runner obstacle: Clipper ferry (front view)",
   "frameW": 64,
@@ -3871,6 +3973,30 @@
  },
  "art/titlecards/titlecard_jersey.png": {
   "description": "Title card: \"South Jersey, 1980s\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_stadium.png": {
+  "description": "Background: O'Shields-Stevenson Stadium. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_stadium.png": {
+  "description": "Title card: \"O'Shields-Stevenson Stadium, 1993\" (place and year only)",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/backgrounds/bg_london.png": {
+  "description": "Background: London presentation stage. Side-on, ground band at bottom 15%.",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1
+ },
+ "art/titlecards/titlecard_london.png": {
+  "description": "Title card: \"London, 2019\" (place and year only)",
   "frameW": 640,
   "frameH": 360,
   "frames": 1
