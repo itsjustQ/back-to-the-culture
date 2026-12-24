@@ -76,6 +76,36 @@ window.Screens = (function () {
       if (btn(ctx, 10, 10, 60, 22, 'BACK')) go(a.back || 'title');
     }
   };
+
+  // ---------- story stage: the speakers' sprites stand over a darkened background; the current speaker is bright and bobbing ----------
+  const STAGE_ALIAS = { 'Optimus': 'hauler', 'Optimus Prime': 'hauler', 'Maverick': 'ace', 'Rambo': 'commando', 'Bruce Leroy': 'glowfist', 'Leroy': 'glowfist', 'Pac-Man': 'chompy', 'Miles': 'voltrunner', 'Michael Winslow': 'vox', 'Michael Scott': 'mike', 'Claude': 'claude', 'DJ Boo Boo': 'djbooboo', 'Michael Scott Winslow': 'dad' };
+  function stageKey(name) {
+    if (name === 'Doc Brown') return { key: 'hero_docbrown_idle', h: 104 };
+    if (name === 'Boss Sean' || name === '???') return { key: 'boss_bosssean_idle', h: 150 };
+    const id = STAGE_ALIAS[name]; if (id && D.heroes[id]) return { key: D.heroes[id].sprite + '_idle', h: 104 };
+    return null;
+  }
+  // cast = the distinct speakers of the scene (in order of first line); '???' is Boss Sean until he speaks under his own name
+  function stageCast(lines) {
+    const cast = [], seen = {};
+    for (const l of lines) { let n = l[0]; if (n === '???') n = 'Boss Sean'; if (seen[n] || !stageKey(n)) continue; seen[n] = 1; cast.push(n); }
+    return cast;
+  }
+  function stageDraw(ctx, a, i, t, floorY) {
+    const lines = a.lines, cur = lines[Math.min(i, lines.length - 1)];
+    if (!a._cast) a._cast = stageCast(lines);
+    const cast = a._cast, who = cur[0] === '???' ? 'Boss Sean' : cur[0];
+    let named = false; for (let k = 0; k <= i && k < lines.length; k++) if (lines[k][0] === 'Boss Sean') named = true;
+    const boss = cast.indexOf('Boss Sean') >= 0, left = [], right = []; cast.filter(n => n !== 'Boss Sean').forEach((n, k) => (k % 2 ? right : left).push(n));
+    const place = (n, x, faceRight) => {
+      const sk = stageKey(n), on = who === n || who === 'Everybody', sil = n === 'Boss Sean' && !named;
+      const bob = on ? Math.abs(Math.sin(t * 5)) * 3 : 0, h = sk.h + (on ? 8 : 0);
+      Assets.draw(ctx, sk.key, x, floorY - bob, h, t, { flip: !faceRight, alpha: on ? 1 : 0.6, tint: sil ? '#000' : on ? null : 'rgba(0,0,20,.35)', fps: 6, label: n, w: h * 0.5 });
+    };
+    left.forEach((n, k) => place(n, 70 + k * 92, true));
+    right.forEach((n, k) => place(n, G.W - 70 - (boss ? 120 : 0) - k * 92, false));
+    if (boss) place('Boss Sean', G.W - 90, false);
+  }
   // ---------- text scenes (opening / ending; placeholders until written) ----------
   S.scene = {
     enter(a) { S.scene.a = a; S.scene.i = 0; S.scene.ct = 0; },
@@ -85,14 +115,17 @@ window.Screens = (function () {
       if (Array.isArray(a.lines[0])) { // dialogue: [speaker, line] pairs shown one at a time, previous line dimmed above
         const wrap = (s, w, size) => { ctx.font = 'bold ' + size + 'px monospace'; const out = []; let cur = ''; for (const wd of s.split(' ')) { const t = cur ? cur + ' ' + wd : wd; if (ctx.measureText(t).width > w && cur) { out.push(cur); cur = wd; } else cur = t; } out.push(cur); return out; };
         const i = Math.min(S.scene.i, a.lines.length - 1), cur = a.lines[i], col = D.text.speakerColors[cur[0]] || '#fff';
-        if (i > 0) { const pv = a.lines[i - 1]; wrap(pv[0] + ': ' + pv[1], 560, 10).slice(0, 3).forEach((l, k) => txt(ctx, l, G.W / 2, 50 + k * 14, 10, '#888')); }
-        ctx.fillStyle = 'rgba(0,0,0,.65)'; ctx.fillRect(G.W / 2 - 300, 120, 600, 150); ctx.strokeStyle = col; ctx.strokeRect(G.W / 2 - 300 + 0.5, 120.5, 599, 149);
-        txt(ctx, cur[0].toUpperCase(), G.W / 2 - 284, 146, 14, col, 'left');
-        wrap(cur[1], 560, 14).forEach((l, k) => txt(ctx, l, G.W / 2 - 284, 174 + k * 22, 14, '#fff', 'left'));
-        txt(ctx, (i + 1) + ' / ' + a.lines.length, G.W / 2 + 284, 262, 9, '#777', 'right');
+        ctx.fillStyle = 'rgba(0,0,12,.62)'; ctx.fillRect(0, 0, G.W, G.H);
+        const fs = cur[1].length > 250 ? 12 : 14, lh = fs + 6, ls = wrap(cur[1], 560, fs), bh = 38 + ls.length * lh, by = G.H - 10 - bh;
+        stageDraw(ctx, a, i, S.scene.ct, by - 2);
+        if (i > 0) { const pv = a.lines[i - 1]; wrap(pv[0] + ': ' + pv[1], 560, 10).slice(0, 2).forEach((l, k) => txt(ctx, l, G.W / 2, 24 + k * 14, 10, '#888')); }
+        ctx.fillStyle = 'rgba(0,0,0,.78)'; ctx.fillRect(G.W / 2 - 300, by, 600, bh); ctx.strokeStyle = col; ctx.strokeRect(G.W / 2 - 300 + 0.5, by + 0.5, 599, bh - 1);
+        txt(ctx, cur[0].toUpperCase(), G.W / 2 - 284, by + 22, 13, col, 'left');
+        ls.forEach((l, k) => txt(ctx, l, G.W / 2 - 284, by + 46 + k * lh, fs, '#fff', 'left'));
+        txt(ctx, (i + 1) + ' / ' + a.lines.length, G.W / 2 + 284, by + bh - 8, 9, '#777', 'right');
       } else
       for (let i = 0; i <= S.scene.i && i < a.lines.length; i++) txt(ctx, a.lines[i], G.W / 2, 60 + i * 26, i === S.scene.i ? 13 : 11, i === S.scene.i ? '#fff' : '#999');
-      txt(ctx, 'tap for the next line', G.W / 2, G.H - 14, 9, '#777');
+      if (!Array.isArray(a.lines[0])) txt(ctx, 'tap for the next line', G.W / 2, G.H - 14, 9, '#777');
       const shown = (performance.now() - S.wall0) / 1000 > 0.6;
       if (shown && btn(ctx, G.W - 80, 8, 70, 24, 'SKIP \u25b6\u25b6')) { a.next(); return; }
       if (shown && Input.keyPressed.Escape) { a.next(); return; }
@@ -223,7 +256,8 @@ window.Screens = (function () {
       const a = S.worldintro.a; Input.mode = 'menu'; Battle.draw(ctx);
       const cur = a.lines[S.worldintro.i], col = D.text.speakerColors[cur[0]] || '#fff';
       const wrap = (s, w, size) => { ctx.font = 'bold ' + size + 'px monospace'; const out = []; let c = ''; for (const wd of s.split(' ')) { const t2 = c ? c + ' ' + wd : wd; if (ctx.measureText(t2).width > w && c) { out.push(c); c = wd; } else c = t2; } out.push(c); return out; };
-      const fs = cur[1].length > 250 ? 12 : 14, lh = fs + 6, ls = wrap(cur[1], 560, fs), bh = 38 + ls.length * lh, by = Math.max(96, 262 - bh);
+      const fs = cur[1].length > 250 ? 12 : 14, lh = fs + 6, ls = wrap(cur[1], 560, fs), bh = 38 + ls.length * lh, by = G.H - 10 - bh;
+      ctx.fillStyle = 'rgba(0,0,12,.64)'; ctx.fillRect(0, 0, G.W, G.H); stageDraw(ctx, a, S.worldintro.i, (performance.now() - S.worldintro.t0) / 1000, by - 2);
       ctx.fillStyle = 'rgba(0,0,0,.78)'; ctx.fillRect(G.W / 2 - 300, by, 600, bh); ctx.strokeStyle = col; ctx.strokeRect(G.W / 2 - 300 + 0.5, by + 0.5, 599, bh - 1);
       txt(ctx, cur[0].toUpperCase(), G.W / 2 - 284, by + 22, 13, col, 'left');
       ls.forEach((l, k) => txt(ctx, l, G.W / 2 - 284, by + 46 + k * lh, fs, '#fff', 'left'));
