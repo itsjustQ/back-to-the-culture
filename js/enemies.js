@@ -266,13 +266,33 @@ window.Enemies = (function () {
     }
   };
   // ---- hit and run (Red Spider-People): dart in, medium, retreat to the edge, repeat ----
+  // They web-swing like Miles: a low arc from one spot to the next with a web line up to an anchor. A hero who can body-block them stops the swing; they swing back out to the edge.
+  function swingTo(e, tx, dt, sp) {
+    const b = B(), st = e.st;
+    if (!st.sw || st.sw.tx !== tx) st.sw = { x0: e.x, tx, k: 0, T: Math.max(0.45, Math.abs(tx - e.x) / sp), ax: e.x + (tx - e.x) * 0.65 };
+    const w = st.sw; w.k = Math.min(1, w.k + dt / w.T);
+    const k = w.k, ease = k * k * (3 - 2 * k);
+    e.x = w.x0 + (tx - w.x0) * ease; e.y = b.gy - Math.sin(k * Math.PI) * 36; e.face = tx >= w.x0 ? 1 : -1; e.anim = 'move'; e.hop = 0;
+    if (k >= 1) { st.sw = null; e.y = b.gy; return true; }
+    return false;
+  }
   E.hitrun = {
+    drawOver(ctx, e) {
+      const sw = e.st.sw; if (!sw) return;
+      const b = B(); ctx.save(); ctx.strokeStyle = 'rgba(245,248,255,.9)'; ctx.lineWidth = 1.5; ctx.beginPath();
+      ctx.moveTo(sw.ax, b.gy - 190); ctx.lineTo(e.x, e.y - e.h * 0.6); ctx.stroke(); ctx.restore();
+    },
     update(e, dt) {
       if (pre(e, dt)) return;
       const b = B(), d = e.def; e.st.ph = e.st.ph || 'in';
-      if (e.st.ph === 'in') { if (e.blocked > 0) { e.st.ph = 'out'; return; } if (approach(e, b.carEdge(e), dt)) { b.dmgCar(d.tier, { half: e.half }); e.st.ph = 'out'; e.anim = 'attack'; } }
-      else if (e.st.ph === 'out') { const edge = e.x < b.car.x ? 20 : b.W - 20; if (approach(e, edge, dt, d.speed * 1.2)) { e.st.ph = 'rest'; e.st.rt = d.restTime || 0; } }
-      else { e.st.rt -= dt; e.anim = 'idle'; if (e.st.rt <= 0) e.st.ph = 'in'; }
+      const sp = d.speed * 2.2;
+      if (e.st.ph === 'in') {
+        if (e.blocked > 0) { e.st.sw = null; e.y = b.gy; e.st.ph = 'out'; return; } // a hero is in the way: back off to the edge
+        if (swingTo(e, b.carEdge(e), dt, sp)) { b.dmgCar(d.tier, { half: e.half }); e.st.ph = 'out'; e.anim = 'attack'; }
+      } else if (e.st.ph === 'out') {
+        const edge = e.x < b.car.x ? 20 : b.W - 20;
+        if (swingTo(e, edge, dt, sp)) { e.st.ph = 'rest'; e.st.rt = d.restTime || 0; }
+      } else { e.y = b.gy; e.st.rt -= dt; e.anim = 'idle'; if (e.st.rt <= 0) e.st.ph = 'in'; }
     }
   };
   // ---- Dark Helmet: slow heavy ring-saber swing with a wind-up; locks out Michael Winslow while on screen ----

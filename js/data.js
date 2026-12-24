@@ -29,6 +29,8 @@ window.DATA = {
   knockout: { bulletsTier2: 1, bulletsTier3: 3 },
   // knockback: how far (px) a strike of that tier sends an enemy back. Light and superlight don't. Bosses and uninterruptible enemies are never knocked back.
   knockback: { medium: 30, heavy: 70 },
+  // Sho’nuff’s kick: how far (px) it sends a hero flying, how long the hero is stunned, wind-up (s), and seconds between kicks
+  shogunKick: { dist: 200, stun: 0.6, windup: 0.7, cooldown: 4 },
   physics: { gravity: 1500, groundY: 312, bgFloor: 312, // bgFloor: the floor row in a 640x360 background (worlds.<id>.bgFloor overrides)
              viewH: 360, minW: 560, maxW: 820 },
   // ---------- unlocks ----------
@@ -130,7 +132,7 @@ window.DATA = {
     dale:       { name: 'Dwight', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'office', guest: ['street'], follows: 'mike', beh: 'melee', tier: 'medium', reach: 40, rate: 2.5, speed: 120, immuneTo: ['mike'], hops: true, color: '#c9a227' },
     jen:        { name: 'Pam', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'office', guest: ['street'], follows: 'mike', beh: 'melee', tier: 'light', rate: 2.2, speed: 130, color: '#a0708a' },
     kane_fighter: { name: 'Sho’nuff grunt', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'harlem', guest: ['street'], follows: 'glowfist', beh: 'melee', tier: 'medium', rate: 2.5, speed: 105, color: '#222' },
-    leaper:     { name: 'Red Spider-Person', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'neocity', guest: ['anim', 'street'], follows: 'voltrunner', beh: 'hitrun', tier: 'medium', speed: 170, restTime: 4, maxAlive: { easy: 2, medium: 2, hard: 1 }, hops: true, color: '#c02020' },
+    leaper:     { name: 'Red Spider-Person', kinds: ['human'], hp: 3, weight: 3, group: 'squad', home: 'neocity', guest: ['anim', 'street'], follows: 'voltrunner', beh: 'hitrun', tier: 'medium', speed: 170, restTime: 4, maxAlive: { easy: 2, medium: 2, hard: 1 }, swing: true, color: '#c02020' },
     goo_gunner: { name: 'Web Shooter', kinds: ['human'], hp: 2, weight: 2, group: 'squad', home: 'neocity', guest: ['anim', 'street'], follows: 'voltrunner', beh: 'shooter', tier: 'light', proj: 'goo', range: 230, rate: 3, speed: 60, color: '#5a8a2a' },
     spook_red:    { name: 'Blinky', family: 'spook', kinds: ['monster'], hp: 2, weight: 3, group: 'squad', home: 'maze', guest: ['arcade'], follows: 'chompy', beh: 'ghost', tier: 'medium', rate: 2.5, speed: 70, color: '#f33' },
     spook_pink:   { name: 'Pinky', family: 'spook', kinds: ['monster'], hp: 2, weight: 3, group: 'squad', home: 'maze', guest: ['arcade'], follows: 'chompy', beh: 'ghost', tier: 'medium', rate: 2.5, speed: 70, color: '#f9c' },

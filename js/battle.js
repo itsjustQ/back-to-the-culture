@@ -375,7 +375,7 @@ window.Battle = (function () {
     }
     // body blocking by the active hero. Heavier hero: the enemy is held back. Equal weight: neither moves the other, both just stop.
     // Lighter hero: the enemy shoves the hero back toward the DeLorean.
-    if (!hh.ko && B.swapT <= 0) {
+    if (!hh.ko && B.swapT <= 0 && !(hh.d.drive && hh.d.drive.phase > 0)) { // (Optimus mid-drive plows through instead)
       const w = B.heroWeight(hh), bx = B.heroBox(hh);
       for (const e of B.enemies) {
         if (e.dead || e.hidden || e.noBlock) continue;

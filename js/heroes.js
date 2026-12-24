@@ -26,6 +26,18 @@ window.Heroes = (function () {
   H.melee = melee; H.shot = shot;
 
   // ---- Optimus Prime: 3 blaster shots (light) then truck spin-out (medium) on everything in range, then back to start ----
+  // Optimus's drive shoves every enemy ahead of the truck along with it, whatever its weight (bosses and fliers excepted)
+  function plow(B, h, dir) {
+    for (const e of B.enemies) {
+      if (e.dead || e.hidden || e.air || e.def.group === 'boss') continue;
+      if (e.y - e.h > h.y || e.y < h.y - 70) continue;
+      const gap = e.w / 2 + 30, rel = (e.x - h.x) * dir;
+      if (rel < -8 || rel > gap) continue;
+      let nx = h.x + dir * gap;
+      if (Math.sign(B.car.x - e.x) === Math.sign(nx - e.x)) { const lim = B.carEdge(e); nx = e.x < B.car.x ? Math.min(nx, lim) : Math.max(nx, lim); }
+      e.x = Math.max(6, Math.min(B.W - 6, nx)); e.kbV = 0; e.blocked = 0.1;
+    }
+  }
   H.hauler = {
     attack(B, h) {
       const d = h.def;
@@ -45,6 +57,7 @@ window.Heroes = (function () {
         if (h.animT > 0.15) { dr.phase = 1; setAnim(h, 'spin', 9); }
       } else if (dr.phase === 1) {
         h.x = Math.max(10, Math.min(B.W - 10, h.x + dr.dir * sp * dt)); dr.dist += sp * dt;
+        plow(B, h, dr.dir);
         for (const e of B.inRange(h.x, h.y - 20, 34, { dy: 50 })) if (!dr.hit.has(e)) {
           dr.hit.add(e); B.hitEnemy(e, d.spinTier, { h });
           if (e.def.stunnable && !h.isEcho) { e.stun = D.stunTyrant; e.windup = 0; }
@@ -52,7 +65,7 @@ window.Heroes = (function () {
         if (dr.dist >= d.spinRange || h.x <= 10 || h.x >= B.W - 10) { dr.phase = 2; h.anim = 'truck'; h.animT = 0; h.face = -dr.dir; }
       } else if (dr.phase === 2) {
         const dir = Math.sign(dr.x0 - h.x);
-        h.x += dir * sp * dt;
+        h.x += dir * sp * dt; plow(B, h, dir);
         if (dir === 0 || Math.sign(dr.x0 - h.x) !== dir) { h.x = dr.x0; dr.phase = 3; setAnim(h, 'transform_back'); }
       } else if (h.animT > 0.15) { h.d.drive = null; h.busy = 0; h.comboT = 0; }
     },
