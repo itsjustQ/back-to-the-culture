@@ -146,7 +146,7 @@ window.Enemies = (function () {
       e.face = e.st.dir; e.x += e.st.dir * d.speed * (b.walkMult || 1) * dt; e.y = b.gy - d.alt;
       // drop early enough that the bomb lands on the car roof
       const g = d.bombGravity || 300, h = (b.gy - b.car.h) - e.y, ft = (-40 + Math.sqrt(1600 + 2 * g * h)) / g, lead = 90 * ft;
-      if (!e.st.dropped && Math.abs(e.x + e.st.dir * lead - b.car.x) < 12) {
+      if (!e.st.dropped && (e.st.n || 0) >= (d.dryPasses || 0) && Math.abs(e.x + e.st.dir * lead - b.car.x) < 12) { // the first pass(es) are dry: no bomb
         e.st.dropped = true; e.anim = 'bombpass';
         b.addProj({ x: e.x, y: e.y, vx: e.st.dir * 90, vy: 40, gravity: g, kind: 'bomb', tier: d.tier, src: e, half: e.half, r: 6, life: 6 });
       }

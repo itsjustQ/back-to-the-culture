@@ -42,6 +42,7 @@ window.Input = (function () {
   }
   function onMove(ev) {
     const rec = ptrs[ev.pointerId]; if (!rec) return;
+    if (ev.pointerType === 'mouse' && ev.buttons === 0) { onUp(ev); return; } // release was missed
     const p = I.toVirtual(ev.clientX, ev.clientY); rec.x = p.x; rec.y = p.y;
     if (rec.kind === 'joy' && I.joy && I.joy.id === ev.pointerId) { I.joy.x = p.x; I.joy.y = p.y; }
     if (I.mode === 'runner' && rec.kind === 'tap') {
@@ -91,6 +92,18 @@ window.Input = (function () {
       my = Math.max(-1, Math.min(1, dy / R));
     }
     I.moveX = mx; I.moveY = my;
+    // buttons follow the fingers every frame: a finger that slides onto a button counts, one that slides off (or whose release got lost) lets go
+    if (I.mode === 'battle') {
+      const L = I.layout(), want = { attack: new Set(), jump: new Set(), swap: new Set() };
+      for (const id in ptrs) {
+        const rec = ptrs[id]; if (rec.kind === 'joy' || rec.kind === 'swiped') continue;
+        let hit = null;
+        for (const k in L) { const b = L[k]; if (Math.hypot(rec.x - b.x, rec.y - b.y) < b.r + 14) { hit = k; break; } }
+        if (hit) { rec.kind = 'btn'; rec.btn = hit; want[hit].add(+id); }
+        else if (rec.kind === 'btn') { rec.kind = 'tap-lost'; rec.btn = null; }
+      }
+      for (const k in want) { const B = I.btn[k]; if (!B.down && want[k].size) B.pressed = true; B.ids = want[k]; B.down = B.ids.size > 0 || B.kb; }
+    }
   };
   I.endFrame = function () { // clear edge events
     for (const k in I.btn) I.btn[k].pressed = false;

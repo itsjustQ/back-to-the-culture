@@ -108,14 +108,14 @@ window.Battle = (function () {
       let n;
       if (h.g === 'mini') { if (miniDone) continue; n = Math.floor(miniSum); miniDone = true; }
       else n = Math.round(h.size);
-      let fam = null, famIdx = 0;
+      let fam = null, famIdx = 0, halfId = null; // final stage: each half is ONE kind of enemy
       for (let i = 0; i < n; i++) {
         let id;
         if (fam) { id = fam[famIdx++ % fam.length]; }
         else {
-          id = pickFrom(h.g); if (!id) break;
+          id = B.wd.anyEnemy ? (halfId || (halfId = pickFrom(h.g))) : pickFrom(h.g); if (!id) break;
           const famName = D.enemies[id].family;
-          if (famName && h.g === 'squad') { fam = Object.keys(D.enemies).filter(k => D.enemies[k].family === famName && (!B.wd.anyEnemy || B.pool.home.squad.includes(k))); famIdx = fam.indexOf(id) + 1; }
+          if (famName && h.g === 'squad' && !B.wd.anyEnemy) { fam = Object.keys(D.enemies).filter(k => D.enemies[k].family === famName && (!B.wd.anyEnemy || B.pool.home.squad.includes(k))); famIdx = fam.indexOf(id) + 1; }
         }
         list.push(id);
       }
