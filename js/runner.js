@@ -242,8 +242,9 @@ window.Runner = (function () {
     // HUD
     ctx.fillStyle = '#fff'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'left';
     ctx.fillText('CART ' + R.got.cart + '   VHS ' + R.got.vhs + '   (+' + (R.got.cart * D.collectibleValue.cart + R.got.vhs * D.collectibleValue.vhs) + ')', 10, 18);
-    const nx = D.unlocks.find(u => !R.P.unlocked.includes(u.hero));
-    if (nx) { const need = nx.at - ((R.P.total || 0) + R.got.cart * D.collectibleValue.cart + R.got.vhs * D.collectibleValue.vhs); ctx.fillStyle = need <= 0 ? '#8f8' : '#9cf'; ctx.fillText(need <= 0 ? 'NEXT HERO: READY!' : 'NEXT HERO IN: ' + need, 10, 34); ctx.fillStyle = '#fff'; }
+    const have = (R.P.total || 0) + R.got.cart * D.collectibleValue.cart + R.got.vhs * D.collectibleValue.vhs; // heroes already earned this run don't count: it counts down to the next one after
+    const nx = D.unlocks.find(u => !R.P.unlocked.includes(u.hero) && u.at > have);
+    if (nx) { ctx.fillStyle = '#9cf'; ctx.fillText('NEXT HERO IN: ' + (nx.at - have), 10, 34); ctx.fillStyle = '#fff'; }
     ctx.textAlign = 'right'; ctx.fillText('DIST ' + R.score + (R.gateOpen ? ' / ' + D.runner.gate : ''), W - 10, 18);
     ctx.textAlign = 'center'; ctx.fillStyle = '#aaa'; ctx.font = '9px monospace';
     if (R.t < 3) ctx.fillText('swipe or tap left/right (arrow keys) to change lanes', W / 2, 36);
