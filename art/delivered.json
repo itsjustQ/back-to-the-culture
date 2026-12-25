@@ -3832,5 +3832,11 @@
   "frameW": 128,
   "frameH": 128,
   "status": "done"
+ },
+ "art/effects/fx_drone.png": {
+  "frames": 4,
+  "frameW": 64,
+  "frameH": 64,
+  "status": "done"
  }
 }
