@@ -43,6 +43,10 @@ window.Save = (function () {
     // the running playthrough, kept so closing the browser does not lose it (Continue on the title screen)
     saveCurrent(p) { readAll(); mem.current = clone(p); writeAll(); },
     loadCurrent() { const d = readAll(); return d.current ? sanitize(clone(d.current)) : null; },
+    // autosave taken the moment the final boss is reached, so losing that fight restarts it instead of rolling back to an old slot
+    saveAuto(p) { readAll(); mem.auto = clone(p); writeAll(); },
+    loadAuto() { const d = readAll(); return d.auto ? sanitize(clone(d.auto)) : null; },
+    clearAuto() { readAll(); delete mem.auto; writeAll(); },
     clearCurrent() { readAll(); delete mem.current; writeAll(); }
   };
 })();

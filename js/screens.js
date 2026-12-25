@@ -359,7 +359,7 @@ window.Screens = (function () {
       if (!P.bossesBeaten.includes(wd.boss)) P.bossesBeaten.push(wd.boss);
       if (P.world === 'jersey') P.endgame.seanBeaten = true;
       if (P.world === 'jls') P.endgame.pigeonBeaten = true;
-      if (P.world === 'amazon') { P.endgame.finished = true; persist(); return go('ending'); }
+      if (P.world === 'amazon') { P.endgame.finished = true; persist(); Save.clearAuto(); return go('ending'); }
     }
     P.rounds++; persist();
     if (P.world === 'jls') return go('scene', { lines: D.text.pigeonBeaten, art: 'ui_ending', next: () => go('breather') });
@@ -383,7 +383,13 @@ window.Screens = (function () {
       t += dt; Input.mode = 'menu';
       ctx.fillStyle = '#200'; ctx.fillRect(0, 0, G.W, G.H);
       txt(ctx, 'The DeLorean exploded!', G.W / 2, 100, 18, '#f66');
-      const P = G.P, has = P.lastSlot != null && Save.slotInfo(P.lastSlot);
+      const P = G.P, finalBoss = P.world === 'amazon' && Save.loadAuto();
+      if (finalBoss) { // lost the final fight: straight back to the start of it (autosaved when the gate was reached)
+        txt(ctx, 'Back to the final boss (autosave).', G.W / 2, 130, 10, '#fff');
+        if (t > 0.8 && btn(ctx, G.W / 2 - 80, 170, 160, 32, 'TRY AGAIN')) { G.P = Save.loadAuto(); persist(); S.preloadRound(G.P, S.fixedSquad(G.P) || G.P.squad); go('card'); }
+        return;
+      }
+      const has = P.lastSlot != null && Save.slotInfo(P.lastSlot);
       txt(ctx, has ? 'Going back to your last save (slot ' + (P.lastSlot + 1) + ').' : 'No save yet - starting over with the first three heroes.', G.W / 2, 130, 10, '#fff');
       if (t > 0.8 && btn(ctx, G.W / 2 - 80, 170, 160, 32, 'OK')) {
         if (has) G.P = Save.loadSlot(P.lastSlot); else { const m = P.mode; G.P = Save.fresh(m); G.P.seenOpening = true; }
@@ -411,7 +417,7 @@ window.Screens = (function () {
     persist();
     if (R.gateHit) {
       // 5000 reached: no run results, no reveal, no squad select. Straight to the Amazon intro dialogue, then the fight.
-      P.endgame.gateSeen = true; persist();
+      P.endgame.gateSeen = true; persist(); Save.saveAuto(P); // autosave for the final boss
       S.preloadRound(P, S.fixedSquad(P) || P.squad); return go('card'); // card -> Amazon intro dialogue -> fight
     }
     go('runresult', { before, newly, gate: R.gateHit });
