@@ -71,6 +71,29 @@ window.Bosses = (function () {
     ctx.strokeStyle = '#7a5a10'; ctx.lineWidth = 1; ctx.strokeRect(0.5, -33.5, 29, 41);
     ctx.restore();
   }
+  // the folder slap: any time a hero comes near, except while he is flying to or working on the car
+  function slap(e, dt) {
+    const b = B(), s = e.st;
+    const hh = b.hero(), h = !hh.ko && b.swapT <= 0 && Math.abs(hh.x - e.x) < 75 && Math.abs(hh.y - e.y) < 200 ? hh : null;
+    if (h && !e.windup && !s.swing && (s.slapCd || 0) <= 0) { e.windup = 1.6; e.face = h.x > e.x ? 1 : -1; s.target = h; }
+    s.slapCd = (s.slapCd || 0) - dt;
+    if (s.swing > 0) { // the folder swing: visible for a moment before and while the hero flies
+      s.swing -= dt; e.anim = 'slap'; e.y += (b.gy - e.y) * Math.min(1, dt * 6); return true;
+    }
+    if (e.windup > 0) {
+      e.windup -= dt; e.anim = 'slap_windup'; e.y += (b.gy - e.y) * Math.min(1, dt * 6);
+      if (e.windup <= 0) {
+        if (!s.cancelled) {
+          s.swing = 0.45; e.anim = 'slap'; const t = (Math.abs(b.hero().x - e.x) < 95 && !b.hero().ko ? b.hero() : null) || s.target;
+          if (t && Math.abs(t.x - e.x) < 130) { s.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * 260)), k: 0 }; b.say(e, D.quotes.pigeonSlap, 2.6); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); }
+          s.slapCd = (e.def.slapCd || 0);
+        }
+        s.cancelled = false;
+      }
+      return true;
+    }
+    return false;
+  }
   X.bosspigeon = {
     drawOver(ctx, e) {
       const s = e.st, f = e.face || 1, bx = e.x + f * 34, by = e.y - 62;
@@ -85,24 +108,7 @@ window.Bosses = (function () {
         e.y += (b.gy - e.y) * Math.min(1, dt * 3);
         const edgeX = e.x < b.car.x ? PARK() : b.W - PARK(); approach(e, edgeX, dt, e.def.speed);
         s.t -= dt;
-        const h = heroNear(e, 75);
-        if (h && !e.windup && !s.swing && (s.slapCd || 0) <= 0) { e.windup = 1.6; e.face = h.x > e.x ? 1 : -1; s.target = h; }
-        s.slapCd = (s.slapCd || 0) - dt;
-        if (s.swing > 0) { // the folder swing: visible for a moment before and while the hero flies
-          s.swing -= dt; e.anim = 'slap'; return;
-        }
-        if (e.windup > 0) {
-          e.windup -= dt; e.anim = 'slap_windup';
-          if (e.windup <= 0) {
-            if (!s.cancelled) {
-              s.swing = 0.45; e.anim = 'slap'; const t = heroNear(e, 95) || s.target;
-              if (t && Math.abs(t.x - e.x) < 130) { s.kb = { h: t, from: t.x, to: Math.max(20, Math.min(b.W - 20, t.x + (t.x > e.x ? 1 : -1) * 260)), k: 0 }; void 0; b.say(e, D.quotes.pigeonSlap, 2.6); FX.spark(t.x, t.y - 30, 'heavy'); b.jolt(); }
-              s.slapCd = 3;
-            }
-            s.cancelled = false;
-          }
-          return;
-        }
+        if (slap(e, dt)) return;
         if (s.t <= 0) { s.ph = 'fly'; }
       } else if (s.ph === 'fly') {
         e.y += ((b.gy - 150) - e.y) * Math.min(1, dt * 3);
@@ -120,6 +126,7 @@ window.Bosses = (function () {
         e.y += ((b.gy - 120) - e.y) * Math.min(1, dt * 3);
         const there = approach(e, s.dest, dt, e.def.speed);
         s.dropT = (s.dropT || 0) - dt; e.anim = s.dropT > 0 ? 'drop' : 'flap_off'; // approach() would show the walk sheet
+        if (!(s.dropT > 0) && slap(e, dt)) return;
         if (there) { s.ph = 'edge'; s.t = e.def.restTime || 3.5; }
       }
     }
