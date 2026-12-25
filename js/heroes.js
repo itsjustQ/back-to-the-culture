@@ -222,12 +222,25 @@ window.Heroes = (function () {
         return;
       }
       autoFace(B, h, 120);
+      if (h.combo === 0) { /* the ground combo opens by yanking the closest enemy in */
+        const pt = B.nearest(h.x, h.y - 30, d.pullRange || 260, { filter: e => !e.air && e.def.group !== 'boss' && !e.def.uninterruptible && Math.abs(e.x - h.x) > d.range + 14 });
+        if (pt) { h.face = pt.x >= h.x ? 1 : -1; h.d.pullQ = { e: pt, t: 0 }; setAnim(h, 'zip', 0.3); h.comboT = 0; FX.line(h.x, h.y - 36, pt.x, pt.y - pt.h / 2, '#14c8c8', 0.25); return; }
+      }
       const s = step(h) % 3; if (s === 2) h.combo = 0;
       setAnim(h, ['punch1', 'punch2', 'kick'][s], d.stepTime);
       melee(B, h, s === 2 ? 'medium' : 'light', d.range);
     },
     update(B, h, dt) {
-      const a = h.d.air, q = h.d.tapQ;
+      const a = h.d.air, q = h.d.tapQ, pq = h.d.pullQ;
+      if (pq) {
+        pq.t += dt; const e = pq.e;
+        if (!e || e.dead || pq.t > 0.5 || h.ko) h.d.pullQ = null;
+        else {
+          const tx = h.x + h.face * (e.w / 2 + 30), dx = tx - e.x;
+          if (Math.abs(dx) < 6) h.d.pullQ = null;
+          else { let nx = e.x + Math.sign(dx) * Math.min(Math.abs(dx), 900 * dt); if (Math.sign(B.car.x - e.x) === Math.sign(nx - e.x)) { const lim = B.carEdge(e); nx = e.x < B.car.x ? Math.min(nx, lim) : Math.max(nx, lim); } e.x = nx; e.kbV = 0; e.blocked = 0.1; }
+        }
+      }
       if (q) {
         a && (a.t = 0); h.vy = 0; q.t -= dt; q.spark -= dt;
         const hx = h.x + h.face * 26, hy = h.y - 34;
@@ -252,7 +265,7 @@ window.Heroes = (function () {
       }
       if (a) { a.t += dt; h.vy = 0; if (a.t > 1.2 || h.ko) { h.d.air = null; h.d.hover = false; } }
     },
-    onSwapOut(B, h) { h.d.air = null; h.d.hover = false; h.d.tapQ = null; }
+    onSwapOut(B, h) { h.d.air = null; h.d.hover = false; h.d.tapQ = null; h.d.pullQ = null; }
   };
 
   // ---- Michael Winslow: Rambo with sound effects. Six piercing sound-effect "bullets" (superlight, they pass through everything), then a wide cone "KA-BOOM!" (medium) ----

@@ -300,7 +300,16 @@ window.Screens = (function () {
     frame(ctx, dt) {
       Input.mode = 'battle';
       if (S.paused) { Battle.draw(ctx); return S.pauseMenu(ctx); }
-      if (Input.tapIn(G.W - 34, 0, 34, 26) || Input.keyPressed.Escape || Input.keyPressed.KeyP) { S.paused = true; return; }
+      if (!Battle.tut && (Input.tapIn(G.W - 34, 0, 34, 26) || Input.keyPressed.Escape || Input.keyPressed.KeyP)) { S.paused = true; return; }
+      if (!Battle.tut && Battle.active && !Battle.result && Battle.swapT <= 0 && !(Battle.hitStop > 0)) { const th = Battle.hero(); if (th && !th.isEcho && !Tutorial.seen(th.id)) { Battle.tut = { id: th.id, page: 0, age: 0 }; Tutorial.mark(th.id); } }
+      if (Battle.tut) { // first-use hero tutorial: the fight is paused and the screen goes dark
+        const tu = Battle.tut; tu.age += dt; Input.mode = 'menu'; Battle.draw(ctx); Tutorial.draw(ctx, tu, G.W, G.H, tu.age);
+        if (tu.age > 0.4 && (Input.taps.length || Input.keyPressed.Enter || Input.keyPressed.Space || Input.keyPressed.KeyJ || Input.keyPressed.KeyK || Input.keyPressed.KeyL)) {
+          FX.blip(660, 0.04); tu.page++; tu.age = 0.2; Input.reset();
+          if (tu.page >= Tutorial.PAGES[tu.id].length) { Battle.tut = null; Input.mode = 'battle'; }
+        }
+        return;
+      }
       Battle.update(dt); Battle.draw(ctx);
       if (Battle.result === 'win' && Battle.endT > (Battle.bossWorld ? 0.7 : 1.4)) S.roundWon();
       if (Battle.result === 'lose' && Battle.endT > 2.2) go('lost');

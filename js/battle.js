@@ -497,6 +497,7 @@ window.Battle = (function () {
       FX.spark(p.x, p.y, 'light');
       if (h.bullets >= need) B.ko(h, 'shot');
     } else if (k === 'cannon' || k === 'bomb' || k === 'bubble') {
+      if (h.id === 'chompy' && h.d.powered && k !== 'bubble') { FX.ring(p.x, p.y, 18, '#ff0'); FX.blip(260, 0.12); return; } /* powered Pac-Man swallows cannonballs and bombs */
       FX.boom(p.x, p.y, 20); B.ko(h, k);
     } else if (k === 'goo') {
       h.pin = 3; h.pinT = 0; void 0;
