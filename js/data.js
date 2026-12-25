@@ -6,7 +6,7 @@ window.DATA = {
   tierOrder: ['superlight', 'light', 'medium', 'heavy'],
   hpTiers: { 1: 9, 2: 18, 3: 30, 4: 60, 5: 120 },
   modes: {
-    easy:   { name: 'Easy',   carMult: 0.5,  stars: [0, 4], runnerStart: 260, firstWave: 12, walkMult: 0.6, gapAdd: 3, sizeMult: 0.6, pace: 1.3, bossPace: 1.8, worldSize: { neocity: 0.7 } },
+    easy:   { name: 'Easy',   carMult: 0.5,  stars: [0, 4], runnerStart: 260, runnerRamp: 0.6, runnerGap: 1.4, runnerScore: 1.5, runnerOneObstacle: true, firstWave: 12, walkMult: 0.6, gapAdd: 3, sizeMult: 0.6, pace: 1.3, bossPace: 1.8, worldSize: { neocity: 0.7 } },
     medium: { name: 'Medium', carMult: 0.75, stars: [2, 5], runnerStart: 320, firstWave: 12, walkMult: 0.6, gapAdd: 4, sizeMult: 0.8, pace: 1.05, bossPace: 1.6,
               worldSize: { desert: 1.5, worldeater: 1.4, hexmoor: 1.4, factory: 1.4, girders: 1.6, starfield: 1.6, harlem: 1.5, maze: 1.6, office: 1.3, jersey: 1.4, forest: 0.7, gearhold: 0.8, neocity: 0.4, carrier: 0.7 } },
     hard:   { name: 'Hard',   carMult: 1.0,  stars: [3, 6], runnerStart: 380, firstWave: 18, walkMult: 0.75, gapAdd: 3, sizeMult: 0.65, pace: 1.3, bossPace: 1.8,

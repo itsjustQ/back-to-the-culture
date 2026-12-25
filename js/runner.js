@@ -137,7 +137,7 @@ window.Runner = (function () {
     } else if (Math.random() < rc.vhsChance * 1.5) {
       vhsStunt();
     } else {
-      const n = Math.random() < Math.min(0.6, R.t / 90) ? 2 : 1, blocked = [];
+      const n = !R.mode.runnerOneObstacle && Math.random() < Math.min(0.6, R.t / 90) ? 2 : 1, blocked = [];
       for (let i = 0; i < n; i++) { add('debris', lanes[i], { id: pick(R.debrisPool) }); blocked.push(lanes[i]); }
       if (Math.random() < 0.8) cartTrail(25, blocked);
     }
@@ -151,8 +151,8 @@ window.Runner = (function () {
       return;
     }
     R.t += dt;
-    R.speed = Math.min(rc.maxSpeed, R.mode.runnerStart + rc.rampPerSec * R.t);
-    R.dist += R.speed * dt; R.score = Math.floor(R.dist * rc.scorePerUnit);
+    R.speed = Math.min(rc.maxSpeed, R.mode.runnerStart + rc.rampPerSec * (R.mode.runnerRamp || 1) * R.t);
+    R.dist += R.speed * dt; R.score = Math.floor(R.dist * rc.scorePerUnit * (R.mode.runnerScore || 1));
     for (const s of Input.swipes) R.lane = Math.max(0, Math.min(2, R.lane + s));
     const step = dt / rc.laneSwitchTime;
     R.laneF += Math.max(-step, Math.min(step, R.lane - R.laneF));
@@ -162,7 +162,7 @@ window.Runner = (function () {
     if (R.spawnT <= 0) {
       spawnRow();
       const k = Math.min(1, (R.speed - R.mode.runnerStart) / 700);
-      R.spawnT = rc.spawnGapStart - (rc.spawnGapStart - rc.spawnGapMin) * k + (R.t < rc.easyStretch ? -0.2 : 0);
+      R.spawnT = (rc.spawnGapStart - (rc.spawnGapStart - rc.spawnGapMin) * k) * (R.mode.runnerGap || 1) + (R.t < rc.easyStretch ? -0.2 : 0);
     }
     const myLane = Math.round(R.laneF);
     for (let i = R.objs.length - 1; i >= 0; i--) {
