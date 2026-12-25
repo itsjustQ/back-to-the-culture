@@ -251,6 +251,17 @@ window.DATA = {
   },
   // chances (0 to 1) for lines that don't happen every time; claudeEvery = seconds between his glitch lines at most
   shogunGoons: 4,
+  // Boss Sean (Amazon): every `tick` seconds he weighs the moves that are off cooldown (higher weight = likelier; `waitWeight` = do nothing)
+  bossSean: {
+    tick: 1, waitWeight: 1, miniMaxAlive: 2,
+    darkEvery: 15, darkBase: 3,                                           // dark hero: highest base weight
+    firedEvery: 5, firedBase: 0.3, firedGrow: 2, firedFull: 20,           // fired: weight grows with seconds on one hero (full at firedFull)
+    wasteEvery: 10, wasteFreeze: 3, wasteBase: 0.4, wasteGrow: 2,         // waste time: weight grows as the DeLorean's condition drops
+    replaceEvery: 5, replaceBase: 0.3, replaceGrow: 2, replacePowerFull: 10, // replace: weight grows with the weight-sum of enemies on screen
+    miniEvery: 20, miniBase: 0.5, miniGrow: 2, miniFull: 8,               // mini boss: weight grows as fewer villains are on screen
+    droneEvery: 20, carryTime: 0.9,                                       // Amazon drones: own timer, used whenever the hero is on his side
+    turnEvery: 10, turnTime: 6, turnRadius: 120                           // turn Winslow's agents: own timer, the agent nearest him and any near it
+  },
   brotherSeanAir: { first: 10, every: 20, tier: 'medium', pushScreens: 0.5, pushTime: 0.5, stun: 0.5 }, // Brother Sean's called-in jet strike
   quoteChance: { dwightEntry: 0.2, spiderEntry: 0.2, shogunKick: 0.2, miguelCage: 0.35, claudeGlitch: 0.3, claudeEvery: 3, starscreamEntry: 0.2, darkHelmetEvery: 8, skeletorEvery: 6 },
   text: {

@@ -127,36 +127,80 @@ window.Bosses = (function () {
   // ---- Boss Sean (Amazon offices): no damage himself; You're fired, dark hero, waste time, replace one with three, summons ----
   function hold(e, a) { e.st.hold = 0.8; e.st.ha = a; e.anim = a; }
   X.bosssean = {
-    init(e) { e.st.t = 3; e.at = 2; },
+    init(e) { e.st.cd = { fired: 3, dark: 8, waste: 6, replace: 4, mini: 10, drone: 6, turn: 5 }; e.st.tick = 1.5; e.st.heroT = 0; e.st.lastHero = null; },
+    // Amazon delivery drones carry the hero to the far side of the screen
+    drawOver(ctx, e) {
+      const c = e.st.carry; if (!c) return;
+      const h = c.h, k = c.k, drone = (x, y) => {
+        ctx.save(); ctx.translate(x, y); ctx.scale(1.8, 1.8); x = 0; y = 0;
+        ctx.fillStyle = '#2a2f36'; ctx.fillRect(x - 10, y - 3, 20, 6); ctx.fillStyle = '#9ab'; ctx.fillRect(x - 16, y - 6, 12, 2); ctx.fillRect(x + 4, y - 6, 12, 2);
+        ctx.fillStyle = '#c8975a'; ctx.fillRect(x - 6, y + 3, 12, 9); ctx.fillStyle = '#e6c48c'; ctx.fillRect(x - 1, y + 3, 2, 9); ctx.restore();
+      };
+      const hy = h.y - 64 - (k > 0 && k < 1 ? 0 : 0);
+      drone(h.x - 22, hy - 6 + Math.sin(e.t * 30) * 1.5); drone(h.x + 22, hy - 6 + Math.cos(e.t * 30) * 1.5);
+    },
     update(e, dt) {
-      const b = B();
+      const b = B(), S = D.bossSean, st = e.st;
       // Boss Sean is uninterruptible (no stun, flee or cancel). He stays back at his spot and keeps using his abilities.
       approach(e, b.W - PARK(), dt, e.def.speed); e.face = -1;
-      if (e.st.hold > 0) { e.st.hold -= dt; e.anim = e.st.ha; }
-      e.st.t -= dt;
-      if (e.st.t > 0) return;
-      e.st.t = e.def.every * (0.8 + R() * 0.4);
-      const moves = ['fired', 'dark', 'waste', 'replace', 'summon', 'summon'];
-      const m = moves[Math.floor(R() * moves.length)];
-      if (m === 'fired') { FX.say(e, D.text.fired, 1.6); hold(e, 'fired'); b.startSwap(true); }
-      else if (m === 'dark') { hold(e, 'summon_dark'); X.spawnDark(b, e); }
-      else if (m === 'waste') { hold(e, 'waste_time'); void 0; b.car.freeze = D.car.freezeDuration; }
-      else if (m === 'replace') {
-        const c = b.alive().filter(o => o.def.group !== 'boss' && !o.isDark && !o.weaker && typeof o.def.hp === 'number');
-        if (!c.length) return X.bosssean.summon(b, e);
-        const o = c[Math.floor(R() * c.length)]; hold(e, 'replace');
+      if (st.hold > 0) { st.hold -= dt; e.anim = st.ha; }
+      for (const k in st.cd) st.cd[k] = Math.max(0, st.cd[k] - dt);
+      const hero = b.hero();
+      // how long the player has stayed on one hero
+      if (hero.id !== st.lastHero) { st.lastHero = hero.id; st.heroT = 0; } else if (b.swapT <= 0 && !hero.ko) st.heroT += dt;
+
+      // ---- Amazon drones: carry the hero to the far side (own timer; used whenever the hero is on his side) ----
+      if (st.carry) {
+        const c = st.carry; c.k += dt / S.carryTime; const k = Math.min(1, c.k);
+        c.h.x = c.from + (c.to - c.from) * k; c.h.y = b.gy - Math.sin(k * Math.PI) * 70; c.h.stun = Math.max(c.h.stun, 0.25);
+        if (k >= 1) { c.h.y = b.gy; st.carry = null; FX.puff(c.h.x, c.h.y - 10); }
+      } else if (st.cd.drone <= 0 && hero.x > b.car.x && !hero.ko && b.swapT <= 0) {
+        st.cd.drone = S.droneEvery; hold(e, 'command'); FX.blip(420, 0.3, 0.04);
+        st.carry = { h: hero, from: hero.x, to: Math.max(30, b.car.x - b.car.w / 2 - 60), k: 0 };
+      }
+
+      // ---- turn Michael Scott Winslow's agents against him (own timer): the agent nearest Sean and every agent near it ----
+      if (st.cd.turn <= 0) {
+        const live = b.agents.filter(a => !(a.turnT > 0));
+        if (live.length) {
+          live.sort((p, q) => Math.abs(p.x - e.x) - Math.abs(q.x - e.x));
+          const lead = live[0]; let n = 0;
+          for (const a of live) if (Math.hypot(a.x - lead.x, a.y - lead.y) <= S.turnRadius) { a.turnT = S.turnTime; FX.puff(a.x, a.y); n++; }
+          st.cd.turn = S.turnEvery; if (!st.hold) hold(e, 'command'); FX.blip(260, 0.15, 0.04);
+        }
+      }
+
+      // ---- the main moves: every tick he weighs the moves that are off cooldown (plus "wait") and picks by weight ----
+      st.tick -= dt;
+      if (st.tick > 0 || st.hold > 0) return;
+      st.tick = S.tick;
+      const cand = [], add = (id, w) => { if (st.cd[id] <= 0 && w > 0) cand.push({ id, w }); };
+      const reps = b.alive().filter(o => o.def.group !== 'boss' && !o.isDark && !o.weaker && typeof o.def.hp === 'number');
+      const villains = b.alive().filter(o => o.def.group !== 'boss' && !o.isDark).length;
+      add('dark', S.darkBase);
+      add('fired', S.firedBase + S.firedGrow * Math.min(1, st.heroT / S.firedFull));
+      if (!(b.car.freeze > 0)) add('waste', S.wasteBase + S.wasteGrow * (1 - Math.max(0, Math.min(100, b.car.cond)) / 100));
+      if (reps.length) add('replace', S.replaceBase + S.replaceGrow * Math.min(1, reps.reduce((a, o) => a + o.weight, 0) / S.replacePowerFull));
+      add('mini', S.miniBase + S.miniGrow * (1 - Math.min(1, villains / S.miniFull)));
+      const total = cand.reduce((a, c) => a + c.w, 0) + S.waitWeight; let r = R() * total, pick = null;
+      for (const c of cand) { r -= c.w; if (r <= 0) { pick = c.id; break; } }
+      if (!pick) return;
+      st.cd[pick] = S[pick + 'Every'];
+      if (pick === 'fired') { FX.say(e, D.text.fired, 1.6); hold(e, 'fired'); b.startSwap(true); }
+      else if (pick === 'dark') { hold(e, 'summon_dark'); X.spawnDark(b, e); }
+      else if (pick === 'waste') { hold(e, 'waste_time'); b.car.freeze = S.wasteFreeze; }
+      else if (pick === 'replace') {
+        const o = reps[Math.floor(R() * reps.length)]; hold(e, 'replace');
         FX.puff(o.x, o.y);
         const hp = D.hpTiers[Math.max(1, o.def.hp - 1)];
         o.gone = true; b.enemies.splice(b.enemies.indexOf(o), 1);
         for (let i = 0; i < 3; i++) b.spawnEnemy(o.id, o.x < b.car.x ? -1 : 1, 0, { x: o.x + (i - 1) * 18, hp, extra: { weaker: true } });
-      } else X.bosssean.summon(b, e);
-    },
-    summon(b, e) {
-      hold(e, 'summon');
-      if (R() < 0.12) { // rarely: any non-boss enemy from earlier worlds
-        const ids = Object.keys(D.enemies).filter(k => ['swarm', 'squad', 'elite'].includes(D.enemies[k].group) && D.enemies[k].home !== 'amazon');
-        const id = ids[Math.floor(R() * ids.length)]; b.spawnEnemy(id, R() < 0.5 ? -1 : 1, 0);
-      } else { for (let i = 0; i < 2; i++) b.spawnEnemy(R() < 0.5 && b.underCap('popsinger') ? 'popsinger' : 'engineer', R() < 0.5 ? -1 : 1, i); }
+      } else if (pick === 'mini') {
+        hold(e, 'summon');
+        if (b.alive().filter(o => o.def.group === 'mini').length >= S.miniMaxAlive) return;
+        const ids = Object.keys(D.enemies).filter(k => D.enemies[k].group === 'mini');
+        b.spawnEnemy(ids[Math.floor(R() * ids.length)], R() < 0.5 ? -1 : 1, 0);
+      }
     }
   };
   // ---- dark hero: heads for the car, lands one combo (half damage), then turns and fights for you ~3 s ----

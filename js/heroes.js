@@ -373,6 +373,19 @@ window.Heroes = (function () {
     const d = D.heroes.dad;
     for (let i = B.agents.length - 1; i >= 0; i--) {
       const a = B.agents[i]; a.t += dt; a.zap -= dt;
+      if (a.turnT > 0) { // turned by Boss Sean: hunts the hero and the DeLorean for a few seconds
+        a.turnT -= dt;
+        const hero = B.hero(), car = B.car, ht = !hero.ko && B.swapT <= 0 && Math.abs(hero.x - a.x) < 170;
+        const tx = ht ? hero.x : (a.x < car.x ? car.x - car.w / 2 : car.x + car.w / 2), ty = ht ? hero.y - 40 : B.gy - car.h / 2;
+        const dx = tx - a.x, dy = ty - a.y, dist = Math.hypot(dx, dy), step = Math.min(dist, (d.agentSpeed || 90) * dt);
+        if (dist > 0.5) { a.x += dx / dist * step; a.y += dy / dist * step; }
+        if (a.zap <= 0 && dist < 34) {
+          a.zap = d.agentEvery; FX.puff(tx, ty); FX.blip(200, 0.04);
+          if (ht) hero.stun = Math.max(hero.stun, 0.5); else B.dmgCar('light', { half: true });
+        }
+        if (a.t >= a.life + 6) { B.agents.splice(i, 1); FX.puff(a.x, a.y + 20); }
+        continue;
+      }
       const tgt = B.nearest(a.x, a.y, 9999);
       // agents float (up, down or sideways) right up to their target and hit it in melee
       if (tgt) {
@@ -392,7 +405,7 @@ window.Heroes = (function () {
   H.drawAgents = function (ctx, B) {
     // (Dad's folder swat is drawn by his own swat sprite; nothing extra is drawn here)
     for (const a of B.agents) {
-      if (Assets.has('agent')) Assets.draw(ctx, 'agent', a.x, a.y + 16, 32, a.t, {});
+      if (Assets.has('agent')) Assets.draw(ctx, 'agent', a.x, a.y + 16, 32, a.t, { tint: a.turnT > 0 ? 'rgba(255,40,40,.55)' : null });
       else { ctx.fillStyle = '#6ff'; ctx.beginPath(); ctx.arc(a.x, a.y, 7, 0, 7); ctx.fill(); ctx.fillStyle = '#033'; ctx.fillRect(a.x - 3, a.y - 2, 2, 2); ctx.fillRect(a.x + 1, a.y - 2, 2, 2); }
     }
     if (B.flybys) for (const f of B.flybys) {
