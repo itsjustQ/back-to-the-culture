@@ -84,7 +84,7 @@ window.DATA = {
     spawnGapStart: 1.0, spawnGapMin: 0.38
   },
   // ---------- boss numbers ----------
-  bossHp: { wizard: 200, hexking: 200, splat: 200, shogun: 250, overseer: 250, brothersean: 350, bosspigeon: 400, bosssean: 500 },
+  bossHp: { wizard: 200, hexking: 200, splat: 200, shogun: 250, overseer: 250, brothersean: 350, bosspigeon: 400, bosssean: 750 },
   bossPark: 150,            // px from the screen edge where bosses stand (clear of the touch controls)
   worldeater: { chunks: 10, pieceEvery: 15, pieceHp: 30, pieceLife: 12 },
   // ---------- heroes ----------
@@ -174,7 +174,7 @@ window.DATA = {
     shogun:      { name: 'Sho’nuff', drawH: 96, kinds: ['human'], hpRaw: 250, weight: 4, group: 'boss', beh: 'shogun', tier: 'medium', speed: 70, w: 50, h: 76, color: '#b01010' },
     brothersean: { name: 'Brother Sean', drawH: 80, kinds: ['human'], hpRaw: 350, weight: 2, group: 'boss', beh: 'brothersean', speed: 40, spawnEvery: 7, w: 44, h: 68, color: '#447' },
     bosspigeon:  { name: 'Giant Boss Pigeon', drawH: 140, kinds: ['animal'], hpRaw: 400, weight: 4, group: 'boss', beh: 'bosspigeon', tier: 'heavy', speed: 160, restTime: 7, w: 110, h: 90, color: '#778' },
-    bosssean:    { name: 'Boss Sean', drawH: 90, kinds: ['human'], hpRaw: 500, weight: 4, group: 'boss', beh: 'bosssean', speed: 55, every: 4, uninterruptible: true, w: 50, h: 76, color: '#111' },
+    bosssean:    { name: 'Boss Sean', drawH: 90, kinds: ['human'], hpRaw: 750, weight: 4, group: 'boss', beh: 'bosssean', speed: 55, every: 4, uninterruptible: true, w: 50, h: 76, color: '#111' },
     worldeater:  { name: 'Unicron', kinds: ['robot'], hpRaw: 300, weight: 4, group: 'boss', beh: 'worldeater', w: 1, h: 1, color: '#60f' },
     eaterpiece:  { name: 'Unicron Piece', kinds: ['robot'], hp: 3, weight: 4, group: 'spawned', beh: 'piece', tier: 'medium', speed: 50, w: 44, h: 44, drawH: 80, color: '#a050ff' },
     wizard:      { name: 'Manannan', drawH: 90, kinds: ['human'], hpRaw: 200, weight: 3, group: 'boss', beh: 'wizard', tier: 'medium', zapWait: 8, w: 44, h: 70, color: '#222' },
@@ -253,7 +253,7 @@ window.DATA = {
   shogunGoons: 4,
   // Boss Sean (Amazon): every `tick` seconds he weighs the moves that are off cooldown (higher weight = likelier; `waitWeight` = do nothing)
   bossSean: {
-    tick: 1, waitWeight: 1, miniMaxAlive: 2,
+    tick: 3, waitWeight: 1, miniMaxAlive: 2,
     darkEvery: 15, darkBase: 3,                                           // dark hero: highest base weight
     firedEvery: 5, firedBase: 0.3, firedGrow: 2, firedFull: 20,           // fired: weight grows with seconds on one hero (full at firedFull)
     wasteEvery: 10, wasteFreeze: 3, wasteBase: 0.4, wasteGrow: 2,         // waste time: weight grows as the DeLorean's condition drops

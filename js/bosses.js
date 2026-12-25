@@ -127,11 +127,12 @@ window.Bosses = (function () {
   // ---- Boss Sean (Amazon offices): no damage himself; You're fired, dark hero, waste time, replace one with three, summons ----
   function hold(e, a) { e.st.hold = 0.8; e.st.ha = a; e.anim = a; }
   X.bosssean = {
-    init(e) { e.st.cd = { fired: 3, dark: 8, waste: 6, replace: 4, mini: 10, drone: 6, turn: 5 }; e.st.tick = 1.5; e.st.heroT = 0; e.st.lastHero = null; },
+    init(e) { e.st.cd = { fired: 3, dark: 8, waste: 6, replace: 4, mini: 10, drone: 6, turn: 5 }; e.st.tick = D.bossSean.tick; e.st.heroT = 0; e.st.lastHero = null; },
     // Amazon delivery drones carry the hero to the far side of the screen
     drawOver(ctx, e) {
       const c = e.st.carry; if (!c) return;
       const h = c.h, k = c.k, drone = (x, y) => {
+        if (Assets.has('fx_drone')) { Assets.draw(ctx, 'fx_drone', x, y + 34, 72, e.t, { frame: Math.floor(e.t * 14) % 4 }); return; }
         ctx.save(); ctx.translate(x, y); ctx.scale(1.8, 1.8); x = 0; y = 0;
         ctx.fillStyle = '#2a2f36'; ctx.fillRect(x - 10, y - 3, 20, 6); ctx.fillStyle = '#9ab'; ctx.fillRect(x - 16, y - 6, 12, 2); ctx.fillRect(x + 4, y - 6, 12, 2);
         ctx.fillStyle = '#c8975a'; ctx.fillRect(x - 6, y + 3, 12, 9); ctx.fillStyle = '#e6c48c'; ctx.fillRect(x - 1, y + 3, 2, 9); ctx.restore();
