@@ -318,6 +318,7 @@ window.Screens = (function () {
       txt(ctx, cur[0].toUpperCase(), G.W / 2 - 284, by + 22, 13, col, 'left');
       const wt = (performance.now() - S.worldintro.t0) / 1000, tn = twCount(cur[1], wt); twBlip(tn); twLines(ctx, ls, tn, G.W / 2 - 284, by + 46, lh, fs, '#fff'); S.worldintro.typing = tn < cur[1].length;
       if (a.lines.length > 1) txt(ctx, (S.worldintro.i + 1) + ' / ' + a.lines.length, G.W / 2 + 284, by + bh - 8, 9, '#777', 'right');
+      if (btn(ctx, G.W - 70, 8, 62, 22, 'SKIP', { size: 10 }) || Input.keyPressed.Escape) { Input.taps.length = 0; return a.next(); }
       if ((performance.now() - S.worldintro.t0) / 1000 > 0.4 && (Input.taps.length || Input.keyPressed.Enter || Input.keyPressed.Space || Input.btn.attack.pressed)) {
         if (S.worldintro.typing) { S.worldintro.t0 = performance.now() - 1e7; S.worldintro.typing = false; return; }
         S.worldintro.i++; S.worldintro.t0 = performance.now(); if (S.worldintro.i >= a.lines.length) a.next(); }
