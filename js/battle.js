@@ -113,7 +113,7 @@ window.Battle = (function () {
         let id;
         if (fam) { id = fam[famIdx++ % fam.length]; }
         else {
-          id = pickFrom(h.g); if (!id) break;
+          id = B.wd.anyEnemy ? (halfId || (halfId = pickFrom(h.g))) : pickFrom(h.g); if (!id) break;
           const famName = D.enemies[id].family;
           if (famName && h.g === 'squad') { /* families (the four ghosts) always come as a mixed group */ fam = Object.keys(D.enemies).filter(k => D.enemies[k].family === famName && (!B.wd.anyEnemy || B.pool.home.squad.includes(k))); famIdx = fam.indexOf(id) + 1; }
         }
