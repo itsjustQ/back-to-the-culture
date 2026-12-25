@@ -268,6 +268,20 @@ window.Heroes = (function () {
     onSwapOut(B, h) { h.d.air = null; h.d.hover = false; h.d.tapQ = null; h.d.pullQ = null; }
   };
 
+  function voxBlast(B, h, d, mult) { // the KA-BOOM cone (also borrowed by the Guardian)
+        const f = h.face, R = d.blastRange, cx = h.x + f * 14, cy = h.y - 36, k = 0.6;
+        for (const e of B.enemies) {
+          if (e.dead || e.hidden) continue;
+          const dx = (e.x - cx) * f; if (dx < -e.w / 2 || dx > R) continue;
+          if (Math.abs((e.y - e.h / 2) - cy) <= 26 + Math.max(0, dx) * k + e.h / 2) B.hitEnemy(e, 'medium', Object.assign({ h }, mult != null ? { mult } : {}));
+        }
+        B.addProj({ x: cx, y: cy, vx: 0, vy: 0, friendly: true, kind: 'cone', life: 0.45, r: 0, pierce: true, onHit() {}, draw(ctx, p) {
+          const a = Math.min(1, p.t / 0.12), fade = Math.max(0, 1 - p.t / 0.45); ctx.save(); ctx.translate(cx, cy); ctx.scale(f, 1);
+          ctx.globalAlpha = 0.55 * fade; ctx.fillStyle = '#fd6'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(R * a, -(26 + R * a * k)); ctx.lineTo(R * a, 26 + R * a * k); ctx.closePath(); ctx.fill();
+          ctx.globalAlpha = 0.8 * fade; ctx.strokeStyle = '#f84'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.globalAlpha = fade; ctx.font = 'bold 20px monospace'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#300'; ctx.strokeText('KA-BOOM!', R * 0.55, -6); ctx.fillStyle = '#ff4'; ctx.fillText('KA-BOOM!', R * 0.55, -6); ctx.restore(); } });
+        FX.blip(120, 0.25);
+  }
   // ---- Michael Winslow: Rambo with sound effects. Six piercing sound-effect "bullets" (superlight, they pass through everything), then a wide cone "KA-BOOM!" (medium) ----
   H.vox = {
     // every press of the attack button fires ONE sound (like Rambo's gun); the 7th press is the KA-BOOM cone
@@ -285,18 +299,7 @@ window.Heroes = (function () {
         FX.blip(900 + h.d.vn * 110, 0.03, 0.02);
       } else {
         h.d.vn = 0; setAnim(h, 'blast', d.blastTime); h.busy = d.blastTime;
-        const f = h.face, R = d.blastRange, cx = h.x + f * 14, cy = h.y - 36, k = 0.6;
-        for (const e of B.enemies) {
-          if (e.dead || e.hidden) continue;
-          const dx = (e.x - cx) * f; if (dx < -e.w / 2 || dx > R) continue;
-          if (Math.abs((e.y - e.h / 2) - cy) <= 26 + Math.max(0, dx) * k + e.h / 2) B.hitEnemy(e, 'medium', { h });
-        }
-        B.addProj({ x: cx, y: cy, vx: 0, vy: 0, friendly: true, kind: 'cone', life: 0.45, r: 0, pierce: true, onHit() {}, draw(ctx, p) {
-          const a = Math.min(1, p.t / 0.12), fade = Math.max(0, 1 - p.t / 0.45); ctx.save(); ctx.translate(cx, cy); ctx.scale(f, 1);
-          ctx.globalAlpha = 0.55 * fade; ctx.fillStyle = '#fd6'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(R * a, -(26 + R * a * k)); ctx.lineTo(R * a, 26 + R * a * k); ctx.closePath(); ctx.fill();
-          ctx.globalAlpha = 0.8 * fade; ctx.strokeStyle = '#f84'; ctx.lineWidth = 3; ctx.stroke();
-          ctx.globalAlpha = fade; ctx.font = 'bold 20px monospace'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#300'; ctx.strokeText('KA-BOOM!', R * 0.55, -6); ctx.fillStyle = '#ff4'; ctx.fillText('KA-BOOM!', R * 0.55, -6); ctx.restore(); } });
-        FX.blip(120, 0.25);
+        voxBlast(B, h, d, null);
       }
     },
     update(B, h, dt) { if (h.d.vn) { h.d.vIdle = (h.d.vIdle || 0) + dt; if (h.d.vIdle > 2.5) h.d.vn = 0; } },
@@ -350,6 +353,9 @@ window.Heroes = (function () {
     attack(B, h) {
       const d = h.def;
       h.d.step = ((h.d.step == null ? -1 : h.d.step) + 1) % 3; // folder slap -> shoulder check -> agent summon
+      if (h.d.step === 1 && h.d.gOpt) { // Optimus's power: this shoulder check plows everything back, then he returns
+        h.d.gOpt = false; autoFace(B, h, 200); setAnim(h, 'shoulder', 9); h.busy = 9; h.d.gdrive = { x0: h.x, dir: h.face, dist: 0, back: false }; FX.blip(200, 0.1); return;
+      }
       if (h.d.step === 1) {
         autoFace(B, h, 120);
         setAnim(h, 'shoulder', d.shoulderTime || 0.45);
@@ -366,6 +372,7 @@ window.Heroes = (function () {
           if (!t.dead && t.def.group !== 'boss') { t.flee = D.staggerTime; t.windup = 0; void 0; }
         }
         FX.blip(260, 0.05);
+        if (h.guardian && !h.isEcho) { h.d.swatN = (h.d.swatN || 0) + 1; if (h.d.swatN % D.guardian.everyNth === 0 && R() < D.guardian.chance) this.lottery(B, h); } /* every other folder swing is a lottery ticket */
       } else {
         setAnim(h, 'summon', d.summonTime || 0.45);
         const mine = B.agents.filter(a => a.owner === h.id);
@@ -374,8 +381,42 @@ window.Heroes = (function () {
         FX.puff(h.x, h.y - 60);
       }
     },
+    onSwapOut(B, h) { h.d.gdrive = null; h.busy = 0; },
+    // Guardian of the Multiverse (Amazon fight): a random hero's power per ticket
+    lottery(B, h) {
+      const G = D.guardian, pick = B.pick(['hauler', 'ace', 'commando', 'chompy', 'voltrunner', 'vox', 'mike']);
+      FX.ring(h.x, h.y - 40, 60, D.heroes[pick].color); FX.blip(700, 0.15, 0.03);
+      if (pick === 'hauler') h.d.gOpt = true;
+      else if (pick === 'ace') { B.flybys = B.flybys || []; B.flybys.push({ t: 0, dir: h.face, mult: h.dmgMult * 0.5, h, done: false }); FX.blip(300, 0.4, 0.04); }
+      else if (pick === 'commando') { for (const e of B.enemies) if (!e.dead && !e.hidden && e.air && e.def.group !== 'boss' && B.onScreen(e)) B.hitEnemy(e, 'heavy', { h, kill: true }); }
+      else if (pick === 'chompy') { h.d.gGrow = G.growTime; h.dmgMult = G.growDmg; }
+      else if (pick === 'voltrunner') {
+        const f = h.face, group = B.enemies.filter(e => !e.dead && !e.hidden && (e.x - h.x) * f > -e.w && Math.abs(e.x - h.x) <= D.heroes.voltrunner.tapRange).sort((p, r) => Math.abs(p.x - h.x) - Math.abs(r.x - h.x));
+        let px = h.x + f * 26, py = h.y - 34;
+        for (const e of group) {
+          const ex = e.x, ey = e.y - e.h / 2, n = 5; let lx = px, ly = py;
+          for (let i = 1; i <= n; i++) { const k = i / n, nx = px + (ex - px) * k, ny = py + (ey - py) * k + (i < n ? (Math.random() - 0.5) * 26 : 0); FX.line(lx, ly, nx, ny, i % 2 ? '#8ff' : '#fff', 0.35); lx = nx; ly = ny; }
+          FX.ring(ex, ey, 26, '#14c8c8'); B.hitEnemy(e, e === group[0] ? 'heavy' : 'medium', { h, mult: 0.5 * h.dmgMult }); px = ex; py = ey;
+        }
+        FX.blip(300, 0.2);
+      }
+      else if (pick === 'vox') { autoFace(B, h, 300); voxBlast(B, h, D.heroes.vox, 0.5 * h.dmgMult); }
+      else if (pick === 'mike') { h.d.gStress = G.stressTime; h.d.gStressT = 0; }
+    },
     update(B, h, dt) {
       if (h.d.swatFx > 0) h.d.swatFx -= dt;
+      if (h.guardian && !h.isEcho) {
+        const G = D.guardian; if (h.ko) h.d.gdrive = null;
+        h.d.glow = true;
+        if (h.d.gGrow > 0) { h.d.gGrow -= dt; if (h.d.gGrow <= 0) { h.d.gGrow = 0; h.dmgMult = 1; } }
+        if (h.d.gStress > 0) { h.d.gStress -= dt; h.d.gStressT += dt; if (h.d.gStressT >= G.stressEvery) { h.d.gStressT = 0; for (const e of B.enemies) if (!e.dead && !e.hidden && B.onScreen(e)) B.hitEnemy(e, 'superlight', { h }); } }
+        const dr = h.d.gdrive;
+        if (dr) {
+          h.busy = 9;
+          if (!dr.back) { const st = 460 * dt; h.x = Math.max(10, Math.min(B.W - 10, h.x + dr.dir * st)); dr.dist += st; plow(B, h, dr.dir); if (dr.dist >= G.optimusDist || h.x <= 10 || h.x >= B.W - 10) dr.back = true; }
+          else { const dir = Math.sign(dr.x0 - h.x); h.x += dir * 460 * dt; if (dir === 0 || Math.sign(dr.x0 - h.x) !== dir) { h.x = dr.x0; h.d.gdrive = null; h.busy = 0; } }
+        }
+      }
       if (h.isEcho || h.ko) return;
       const bx = B.heroBox(h);
       for (const e of B.enemies) if (!e.dead && e.def.mauls === 'dad' && e.x + e.w / 2 > bx.x1 && e.x - e.w / 2 < bx.x2 && e.y > bx.y1) { B.ko(h, 'husky'); setAnim(h, 'mauled'); break; }

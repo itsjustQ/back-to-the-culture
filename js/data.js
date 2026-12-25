@@ -84,6 +84,7 @@ window.DATA = {
     spawnGapStart: 1.0, spawnGapMin: 0.38
   },
   // ---------- boss numbers ----------
+  guardian: { title: 'Guardian of the Multiverse, Michael Scott Winslow', everyNth: 2, chance: 0.5, optimusDist: 240, growTime: 8, growDmg: 1.5, growSize: 1.5, stressTime: 10, stressEvery: 2 }, // Amazon fight: Michael Scott Winslow borrows the other heroes' powers
   bossHp: { wizard: 200, hexking: 200, splat: 200, shogun: 250, overseer: 250, brothersean: 350, bosspigeon: 400, bosssean: 750 },
   bossPark: 150,            // px from the screen edge where bosses stand (clear of the touch controls)
   worldeater: { chunks: 10, pieceEvery: 15, pieceHp: 30, pieceLife: 12 },
@@ -174,7 +175,7 @@ window.DATA = {
     shogun:      { name: 'Sho’nuff', drawH: 96, kinds: ['human'], hpRaw: 250, weight: 4, group: 'boss', beh: 'shogun', tier: 'medium', speed: 70, w: 50, h: 76, color: '#b01010' },
     brothersean: { name: 'Brother Sean', drawH: 80, kinds: ['human'], hpRaw: 350, weight: 2, group: 'boss', beh: 'brothersean', speed: 40, spawnEvery: 7, w: 44, h: 68, color: '#447' },
     bosspigeon:  { name: 'Giant Boss Pigeon', drawH: 140, kinds: ['animal'], hpRaw: 400, weight: 4, group: 'boss', beh: 'bosspigeon', tier: 'heavy', speed: 160, restTime: 7, w: 110, h: 90, color: '#778' },
-    bosssean:    { name: 'Boss Sean', drawH: 90, kinds: ['human'], hpRaw: 750, weight: 4, group: 'boss', beh: 'bosssean', speed: 55, every: 4, uninterruptible: true, w: 50, h: 76, color: '#111' },
+    bosssean:    { name: 'Boss Sean', drawH: 90, kinds: ['human'], hpRaw: 2000, hpByMode: { easy: 1000, medium: 2000, hard: 3000 }, weight: 4, group: 'boss', beh: 'bosssean', speed: 55, every: 4, uninterruptible: true, w: 50, h: 76, color: '#111' },
     worldeater:  { name: 'Unicron', kinds: ['robot'], hpRaw: 300, weight: 4, group: 'boss', beh: 'worldeater', w: 1, h: 1, color: '#60f' },
     eaterpiece:  { name: 'Unicron Piece', kinds: ['robot'], hp: 3, weight: 4, group: 'spawned', beh: 'piece', tier: 'medium', speed: 50, w: 44, h: 44, drawH: 80, color: '#a050ff' },
     wizard:      { name: 'Manannan', drawH: 90, kinds: ['human'], hpRaw: 200, weight: 3, group: 'boss', beh: 'wizard', tier: 'medium', zapWait: 8, w: 44, h: 70, color: '#222' },
@@ -297,7 +298,14 @@ window.DATA = {
         ['Michael Scott Winslow', 'Sean. Not my brother, my boss.'],
         ['Boss Sean', "I can’t have you walking around here, challenging me because you have experience, integrating any novel ideas, or doing things efficiently. What do you know about managing in a multi-trillion dollar company? You’re just a poor kid from Jersey. I’m shutting you down right here, right now, and I’m downsizing your team, again."],
         ['Doc Brown', "He locked us inside the DeLorean! We can’t break out to help you! It’s just you, DJ Boo Boo and Claude, Mike! Take him down!"],
-        ['Everybody', 'Take him down!']
+        ['Michael Scott', 'Save the multiverse please! I live there.'],
+        ['Michael Winslow', 'Go pew pew pew kaboom up in here!'],
+        ['Miles', 'Give him the shoulder touch!'],
+        ['Pac-Man', 'Leave no crumbs!'],
+        ['Bruce Leroy', 'You are the master!'],
+        ['Rambo', 'Remember who drew first blood!'],
+        ['Maverick', 'We have the need, the need for you to succeed!'],
+        ['Optimus', 'You\u2019ve got the touch! You\u2019ve got the power! We all stand with you.']
       ],
       jls: [['Michael Scott Winslow', 'I remember this day... That infamous moment...']],
       london: [['Michael Scott Winslow', 'As my uncle once said, "A true professional should be able to speak intelligently about any subject for 5 minutes."']],

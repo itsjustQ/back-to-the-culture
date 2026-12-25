@@ -127,6 +127,9 @@ window.Screens = (function () {
       const x0 = margin + k * sp, x = x0 + (carX - x0) * k2 * k2, on = who === nm || who === 'Everybody', bob = on ? Math.abs(Math.sin(t * 5)) * 3 : 0, h = (sk.h + (on ? 8 : 0)) * sc * (1 - k2 * 0.45);
       Assets.draw(ctx, sk.key, x, floorY - bob, h, t, { flip: !(x < carX), alpha: (on ? 1 : 0.6) * (1 - k2 * 0.8), tint: on ? null : 'rgba(0,0,20,.35)', fps: 6, label: nm, w: h * 0.5 });
     });
+    if (i > slamIdx && cast.indexOf(who) >= 0 && STAY_ON_STAGE.indexOf(who) < 0) { // a speaker inside the DeLorean: shown over the car roof
+      const sk = stageKey(who); if (sk) Assets.draw(ctx, sk.key, carX, floorY - 6 - Math.abs(Math.sin(t * 5)) * 3, sk.h * 0.7, t, { alpha: 0.85, fps: 6, label: who, w: 30 });
+    }
     if (i > slamIdx) { // Boss Sean walks on from the right
       let named = false; for (let q = 0; q <= i && q < lines.length; q++) if (lines[q][0] === 'Boss Sean') named = true;
       const e = i === slamIdx + 1 ? Math.min(1, t / 0.8) : 1, ease = 1 - (1 - e) * (1 - e), x = (G.W + 70) + (G.W - 90 - (G.W + 70)) * ease, on = who === 'Boss Sean';
@@ -299,7 +302,7 @@ window.Screens = (function () {
     const P = G.P;
     Battle.start(P, P.world, { squad: S.fixedSquad(P) || P.squad });
     const wi = D.text.worldIntros && D.text.worldIntros[P.world];
-    if (wi) return go('worldintro', { lines: wi, next: () => { Battle.titleBanner = { text: D.worlds[P.world].card, until: Battle.t + 3.2, dur: 3.2 }; go('battle'); } });
+    if (wi) return go('worldintro', { lines: wi, next: () => { Battle.titleBanner = { text: D.worlds[P.world].card, until: Battle.t + 3.2, dur: 3.2 }; if (P.world === 'amazon') Battle.titleBanner2 = { text: D.guardian.title, until: Battle.t + 6.4, dur: 3.2 }; go('battle'); } });
     go('battle');
   };
   // ---------- pause before the action: the round's background and squad, frozen, with a line of dialogue (then the title banner pops up and the round starts) ----------

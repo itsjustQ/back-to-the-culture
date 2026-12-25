@@ -12,7 +12,7 @@ window.Battle = (function () {
     const W = G.W, gy = D.physics.groundY;
     B.P = P; B.world = worldId; B.wd = D.worlds[worldId];
     B.mode = D.modes[P.mode] || D.modes.easy;
-    B.W = W; B.gy = gy; B.t = 0; B.titleBanner = null; B.result = null; B.endT = 0; B.paused = false;
+    B.W = W; B.gy = gy; B.t = 0; B.titleBanner = null; B.titleBanner2 = null; B.result = null; B.endT = 0; B.paused = false;
     B.car = { x: W / 2, w: D.car.width, h: D.car.height, cond: D.car.start, slows: [], freeze: 0, flash: 0, dmgFlash: 0 };
     B.enemies = []; B.gunners = []; B.projs = []; B.agents = []; B.echoes = []; B.cage = 0; B.bossDefs = []; B.enemyFlybys = [];
     B.shake = 0; B.hitStop = 0; B.carNums = [];
@@ -37,7 +37,7 @@ window.Battle = (function () {
     const def = D.heroes[id];
     return { id, def, x: 0, y: D.physics.groundY, vy: 0, vx: 0, face: 1, onGround: true, w: 28, h: 64, ko: false, koWhy: '', bullets: 0,
       stun: 0, pin: 0, animal: null, animalT: 0, combo: 0, comboT: 9, busy: 0, cd: 0, t: 0, anim: 'idle', animT: 0, fieldTime: 0,
-      dmgMult: 1, d: {}, isEcho: false };
+      dmgMult: 1, d: {}, isEcho: false, guardian: B.world === 'amazon' && id === 'dad' };
   };
   B.hero = function () { return B.squad[B.ai]; };
   B.heroWeight = function (h) {
@@ -146,7 +146,7 @@ window.Battle = (function () {
   B.spawnEnemy = function (id, side, idx, opts) {
     const def = modeDef(id); if (!def) return null;
     opts = opts || {};
-    const hp = def.hpRaw || (typeof def.hp === 'number' ? D.hpTiers[def.hp] : 18);
+    const hp = (def.hpByMode && def.hpByMode[B.P.mode]) || def.hpRaw || (typeof def.hp === 'number' ? D.hpTiers[def.hp] : 18);
     const e = { id, def, side, x: opts.x != null ? opts.x : (side < 0 ? -30 - (idx || 0) * 30 : B.W + 30 + (idx || 0) * 30),
       y: B.gy - (def.alt || 0), w: def.w || 34, h: def.h || 60, hp, maxHp: hp, weight: def.weight, kinds: def.kinds || [],
       face: side < 0 ? 1 : -1, t: 0, at: rnd(0, 0.5), stun: 0, flee: 0, windup: 0, dead: false, deathT: 0, st: {}, hitFlash: 0, air: !!def.alt };
@@ -247,7 +247,7 @@ window.Battle = (function () {
   };
   B.canAct = function (h) { return !h.ko && h.stun <= 0 && !(h.id === 'vox' && B.voxLocked) && !(h.id === 'djbooboo' && B.djLocked()); };
   B.djLocked = function () { const c = B.car.cond, d = D.heroes.djbooboo; return c >= d.lockLow && c <= d.lockHigh; };
-  B.heroBox = function (h) { const w = h.id === 'chompy' && h.d.powered ? 46 : (h.animal ? D.animals[h.animal].w : h.w), hh = h.id === 'chompy' && h.d.powered ? 96 : (h.animal ? D.animals[h.animal].h : h.h); return { x1: h.x - w / 2, x2: h.x + w / 2, y1: h.y - hh, y2: h.y }; };
+  B.heroBox = function (h) { const gk = h.d.gGrow > 0 ? D.guardian.growSize : 1, w = h.id === 'chompy' && h.d.powered ? 46 : (h.animal ? D.animals[h.animal].w : h.w * gk), hh = h.id === 'chompy' && h.d.powered ? 96 : (h.animal ? D.animals[h.animal].h : h.h * gk); return { x1: h.x - w / 2, x2: h.x + w / 2, y1: h.y - hh, y2: h.y }; };
   B.startSwap = function (forced) {
     if (B.swapT > 0) return;
     const h = B.hero();
@@ -488,16 +488,16 @@ window.Battle = (function () {
   function heroTakesProj(h, p) {
     const w = B.heroWeight(h);
     const k = p.kind;
-    if (p.src && !(h.def.catchesBullets && !h.animal)) (p.src.hurtIds = p.src.hurtIds || {})[h.id] = true;
+    if (p.src && !((h.def.catchesBullets || h.guardian) && !h.animal)) (p.src.hurtIds = p.src.hurtIds || {})[h.id] = true;
     if (k === 'bullet' || k === 'football') { // footballs count as bullets
-      if (h.def.catchesBullets && !h.animal) { void 0; h.anim = 'catch'; h.animT = 0; return; }
+      if ((h.def.catchesBullets || h.guardian) && !h.animal) { void 0; h.anim = 'catch'; h.animT = 0; return; }
       if (w >= 4) { FX.spark(p.x, p.y, 'superlight'); return; }
       h.bullets++;
       const need = w <= 2 ? D.knockout.bulletsTier2 : D.knockout.bulletsTier3;
       FX.spark(p.x, p.y, 'light');
       if (h.bullets >= need) B.ko(h, 'shot');
     } else if (k === 'cannon' || k === 'bomb' || k === 'bubble') {
-      if (h.id === 'chompy' && h.d.powered && k !== 'bubble') { FX.ring(p.x, p.y, 18, '#ff0'); FX.blip(260, 0.12); return; } /* powered Pac-Man swallows cannonballs and bombs */
+      if (((h.id === 'chompy' && h.d.powered) || h.d.gGrow > 0) && k !== 'bubble') { FX.ring(p.x, p.y, 18, '#ff0'); FX.blip(260, 0.12); return; } /* powered Pac-Man swallows cannonballs and bombs */
       FX.boom(p.x, p.y, 20); B.ko(h, k);
     } else if (k === 'goo') {
       h.pin = 3; h.pinT = 0; void 0;
@@ -561,8 +561,8 @@ window.Battle = (function () {
     FX.drawBubbles(ctx, W);
     ctx.restore();
     drawHUD(ctx);
-    if (B.titleBanner && B.t < B.titleBanner.until) { // place-and-year title that pops up at the bottom as the round starts
-      const k = B.titleBanner.until - B.t, a = Math.min(1, (B.titleBanner.dur - k) * 4, k), pop = Math.min(1, (B.titleBanner.dur - k) * 5), parts = B.titleBanner.text.split(', '), year = parts.pop();
+    for (const bn of [B.titleBanner, B.titleBanner2]) if (bn && B.t < bn.until && B.t >= bn.until - bn.dur) { // place-and-year title that pops up at the bottom as the round starts
+      const k = bn.until - B.t, a = Math.min(1, (bn.dur - k) * 4, k), pop = Math.min(1, (bn.dur - k) * 5), parts = bn.text.split(', '), year = parts.pop();
       const nm = parts.join(', ').toUpperCase(), oy = (1 - pop) * 30;
       ctx.save(); ctx.globalAlpha = Math.max(0, a); ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, G.H - 62 + oy, W, 40);
       ctx.font = 'bold 20px monospace'; const w1 = ctx.measureText(nm).width; ctx.font = 'bold 16px monospace'; const w2 = ctx.measureText(year).width, x0 = W / 2 - (w1 + 18 + w2) / 2;
@@ -676,6 +676,8 @@ window.Battle = (function () {
   function drawHero(ctx, h, alpha) {
     const giant = h.id === 'chompy' && h.d.powered;
     let size = giant ? 100 : h.animal ? D.animals[h.animal].size : 64;
+    if (h.d.gGrow > 0) size *= D.guardian.growSize;
+    if (h.guardian && !h.ko && !h.isEcho) { const ar = 40 * (h.d.gGrow > 0 ? D.guardian.growSize : 1); ctx.save(); ctx.globalAlpha = 0.28 + 0.1 * Math.sin(B.t * 6); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(h.x, h.y - size * 0.5, ar * 0.7, ar, 0, 0, 7); ctx.fill(); ctx.globalAlpha *= 0.6; ctx.strokeStyle = '#fff6b0'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); }
     if (h.id === 'hauler' && (h.anim === 'truck' || h.anim === 'spin')) size = 150; // truck mode is a real truck: bigger than the DeLorean
     let key, anim = h.anim, fx = null;
     if (h.animal) {
