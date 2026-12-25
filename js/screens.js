@@ -112,8 +112,33 @@ window.Screens = (function () {
     for (const l of lines) { let n = l[0]; if (n === '???') n = 'Boss Sean'; if (seen[n] || !stageKey(n)) continue; seen[n] = 1; cast.push(n); }
     return cast;
   }
+  // Scenes with a *SLAM* line (the Amazon offices): the crowd is spread across the screen with no Boss Sean, on the slam everyone but the fighters is shoved into the DeLorean, then Sean walks on
+  const STAY_ON_STAGE = ['Michael Scott Winslow', 'DJ Boo Boo', 'Claude'];
+  function stageSlam(ctx, a, i, t, floorY, slamIdx) {
+    const lines = a.lines, cur = lines[Math.min(i, lines.length - 1)], who = cur[0] === '???' ? 'Boss Sean' : cur[0];
+    if (!a._cast) { const sp0 = stageCast(lines).filter(n => n !== 'Boss Sean' && STAY_ON_STAGE.indexOf(n) < 0); a._cast = STAY_ON_STAGE.concat(sp0); }
+    const cast = a._cast, n = cast.length, margin = 56, sp = n > 1 ? (G.W - margin * 2) / (n - 1) : 0, sc = Math.min(1, sp / 62);
+    const carX = (window.Battle && Battle.car && Battle.car.x) || G.W / 2;
+    if (i === slamIdx && !a._slamSfx) { a._slamSfx = 1; FX.blip(70, 0.4, 0.06); }
+    cast.forEach((nm, k) => {
+      const sk = stageKey(nm); if (!sk) return;
+      const leaving = STAY_ON_STAGE.indexOf(nm) < 0;
+      let k2 = 0; if (leaving) { if (i > slamIdx) return; if (i === slamIdx) k2 = Math.min(1, t / 0.6); if (k2 >= 1) return; }
+      const x0 = margin + k * sp, x = x0 + (carX - x0) * k2 * k2, on = who === nm || who === 'Everybody', bob = on ? Math.abs(Math.sin(t * 5)) * 3 : 0, h = (sk.h + (on ? 8 : 0)) * sc * (1 - k2 * 0.45);
+      Assets.draw(ctx, sk.key, x, floorY - bob, h, t, { flip: !(x < carX), alpha: (on ? 1 : 0.6) * (1 - k2 * 0.8), tint: on ? null : 'rgba(0,0,20,.35)', fps: 6, label: nm, w: h * 0.5 });
+    });
+    if (i > slamIdx) { // Boss Sean walks on from the right
+      let named = false; for (let q = 0; q <= i && q < lines.length; q++) if (lines[q][0] === 'Boss Sean') named = true;
+      const e = i === slamIdx + 1 ? Math.min(1, t / 0.8) : 1, ease = 1 - (1 - e) * (1 - e), x = (G.W + 70) + (G.W - 90 - (G.W + 70)) * ease, on = who === 'Boss Sean';
+      const sk = stageKey('Boss Sean'), h = sk.h + (on ? 8 : 0);
+      Assets.draw(ctx, sk.key, x, floorY - (on ? Math.abs(Math.sin(t * 5)) * 3 : 0), h, t, { flip: true, alpha: on ? 1 : 0.6, tint: !named ? '#000' : on ? null : 'rgba(0,0,20,.35)', fps: 6, label: 'Boss Sean', w: h * 0.5 });
+    }
+    if (i === slamIdx && t < 0.35) { ctx.fillStyle = 'rgba(255,255,255,' + (0.7 * (1 - t / 0.35)).toFixed(2) + ')'; ctx.fillRect(0, 0, G.W, G.H); }
+  }
   function stageDraw(ctx, a, i, t, floorY) {
     const lines = a.lines, cur = lines[Math.min(i, lines.length - 1)];
+    if (a._slamIdx === undefined) a._slamIdx = lines.findIndex(l => l[0] === 'SFX' && /slam/i.test(l[1]));
+    if (a._slamIdx >= 0) return stageSlam(ctx, a, i, t, floorY, a._slamIdx);
     if (!a._cast) a._cast = stageCast(lines);
     const cast = a._cast, who = cur[0] === '???' ? 'Boss Sean' : cur[0];
     let named = false; for (let k = 0; k <= i && k < lines.length; k++) if (lines[k][0] === 'Boss Sean') named = true;

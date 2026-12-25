@@ -386,9 +386,9 @@ window.Heroes = (function () {
     const d = D.heroes.dad;
     for (let i = B.agents.length - 1; i >= 0; i--) {
       const a = B.agents[i]; a.t += dt; a.zap -= dt;
-      if (a.turnT > 0) { // turned by Boss Sean: hunts the hero and the DeLorean for a few seconds
+      if (a.turnT > 0) { // turned by Boss Sean: goes straight for the DeLorean for a few seconds
         a.turnT -= dt;
-        const hero = B.hero(), car = B.car, ht = !hero.ko && B.swapT <= 0 && Math.abs(hero.x - a.x) < 170;
+        const hero = B.hero(), car = B.car, ht = false;
         const tx = ht ? hero.x : (a.x < car.x ? car.x - car.w / 2 : car.x + car.w / 2), ty = ht ? hero.y - 40 : B.gy - car.h / 2;
         const dx = tx - a.x, dy = ty - a.y, dist = Math.hypot(dx, dy), step = Math.min(dist, (d.agentSpeed || 90) * dt);
         if (dist > 0.5) { a.x += dx / dist * step; a.y += dy / dist * step; }
