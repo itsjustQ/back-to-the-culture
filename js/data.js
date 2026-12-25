@@ -429,7 +429,7 @@ window.DATA = {
       { art: 'ending_10', text: 'laughing,' },
       { art: 'ending_11', text: 'working hard,' },
       { art: 'ending_12', text: 'and living their dreams.' },
-      { art: 'ending_01', text: 'What else will he fight to keep true to itself?', big: 'Merry Christmas Dad!' }
+      { art: 'ending_01', text: 'What else will he fight to keep true to itself?', big: 'Merry Christmas Dad!', sub: 'My Hero' }
     ],
     ending: [
       'Boss Sean is beaten. The deletions stop.',

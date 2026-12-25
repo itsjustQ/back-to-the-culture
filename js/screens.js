@@ -203,7 +203,7 @@ window.Screens = (function () {
       for (const w of words) { const t2 = c ? c + ' ' + w : w; if (ctx.measureText(t2).width > G.W - 60 && c) { lines.push(c); c = w; } else c = t2; } lines.push(c);
       const tn = twCount(cur.text, Math.max(0, E.t - 0.4)); twBlip(tn); E.typing = tn < cur.text.length; let left = tn;
       lines.forEach((l, i) => { ctx.font = 'bold 13px monospace'; const wl = ctx.measureText(l).width, part = left > 0 ? l.slice(0, left) : ''; left -= l.length + 1; if (part) txt(ctx, part, G.W / 2 - wl / 2, ph + 24 + i * 18, 13, '#fff', 'left'); });
-      if (cur.big && E.t > 1.2) { ctx.save(); ctx.globalAlpha = Math.min(1, (E.t - 1.2) / 0.8); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(px, ph / 2 - 34, pw, 62); txt(ctx, cur.big.toUpperCase(), G.W / 2, ph / 2 + 12, 30, '#ffd23f'); ctx.restore(); }
+      if (cur.big && E.t > 1.2) { ctx.save(); ctx.globalAlpha = Math.min(1, (E.t - 1.2) / 0.8); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(px, ph / 2 - 34, pw, cur.sub ? 90 : 62); txt(ctx, cur.big.toUpperCase(), G.W / 2, ph / 2 + 12, 30, '#ffd23f'); if (cur.sub) txt(ctx, cur.sub.toUpperCase(), G.W / 2, ph / 2 + 44, 20, '#fff6b0'); ctx.restore(); }
       txt(ctx, (E.i + 1) + ' / ' + sl.length, G.W - 12, G.H - 8, 8, '#555', 'right');
       const shown = (performance.now() - S.wall0) / 1000 > 0.6;
       if (shown && btn(ctx, G.W - 80, 8, 70, 24, 'SKIP \u25b6\u25b6')) { go('title'); return; }
