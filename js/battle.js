@@ -677,7 +677,8 @@ window.Battle = (function () {
     const giant = h.id === 'chompy' && h.d.powered;
     let size = giant ? 100 : h.animal ? D.animals[h.animal].size : 64;
     if (h.d.gGrow > 0) size *= D.guardian.growSize;
-    if (h.guardian && !h.ko && !h.isEcho) { const ar = 40 * (h.d.gGrow > 0 ? D.guardian.growSize : 1); ctx.save(); ctx.globalAlpha = 0.28 + 0.1 * Math.sin(B.t * 6); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(h.x, h.y - size * 0.5, ar * 0.7, ar, 0, 0, 7); ctx.fill(); ctx.globalAlpha *= 0.6; ctx.strokeStyle = '#fff6b0'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); }
+    if (h.guardian && !h.ko && !h.isEcho && Assets.has('fx_guardian_glow')) Assets.draw(ctx, 'fx_guardian_glow', h.x, h.y, size, B.t, { fps: 8, alpha: 0.95 });
+    else if (h.guardian && !h.ko && !h.isEcho) { const ar = 40 * (h.d.gGrow > 0 ? D.guardian.growSize : 1); ctx.save(); ctx.globalAlpha = 0.28 + 0.1 * Math.sin(B.t * 6); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(h.x, h.y - size * 0.5, ar * 0.7, ar, 0, 0, 7); ctx.fill(); ctx.globalAlpha *= 0.6; ctx.strokeStyle = '#fff6b0'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); }
     if (h.id === 'hauler' && (h.anim === 'truck' || h.anim === 'spin')) size = 150; // truck mode is a real truck: bigger than the DeLorean
     let key, anim = h.anim, fx = null;
     if (h.animal) {

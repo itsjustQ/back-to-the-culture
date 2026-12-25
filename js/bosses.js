@@ -173,7 +173,7 @@ window.Bosses = (function () {
         if (live.length) {
           live.sort((p, q) => Math.abs(p.x - e.x) - Math.abs(q.x - e.x));
           const lead = live[0]; let n = 0;
-          for (const a of live) if (Math.hypot(a.x - lead.x, a.y - lead.y) <= S.turnRadius) { a.turnT = S.turnTime; FX.puff(a.x, a.y); n++; }
+          for (const a of live) if (Math.hypot(a.x - lead.x, a.y - lead.y) <= S.turnRadius) { X.spawnRogue(b, a); n++; }
           st.cd.turn = S.turnEvery; if (!st.hold) hold(e, 'command'); FX.blip(260, 0.15, 0.04);
         }
       }
@@ -246,6 +246,33 @@ window.Bosses = (function () {
       const key = hasDark ? sp + '_dark' : Assets.resolve(sp, e.st.combo ? D.heroes[e.hero].main : 'walk', D.heroes[e.hero].main).key;
       Assets.draw(ctx, key, e.x, e.y, 64, e.t, { flip: e.face < 0, color: '#203', label: 'DARK', w: 30, tint: hasDark ? null : 'rgba(30,0,50,.6)' });
       return true;
+    }
+  };
+  // a turned AI agent is a real (weak, flying) enemy: it heads for the DeLorean and zaps it until it runs out of time, and your attacks can take it down
+  X.spawnRogue = function (b, a) {
+    const S = D.bossSean, dd = D.heroes.dad, i = b.agents.indexOf(a); if (i >= 0) b.agents.splice(i, 1);
+    FX.puff(a.x, a.y);
+    const def = { name: 'Turned Agent', kinds: ['robot'], hpRaw: S.agentHp, weight: 1, group: 'spawned', beh: 'rogueagent', speed: dd.agentSpeed || 90, w: 26, h: 32, color: '#c33' };
+    const e = { id: 'rogue_agent', def, side: a.x < b.car.x ? -1 : 1, x: a.x, y: Math.min(b.gy - 24, a.y + 16), w: 26, h: 32, hp: def.hpRaw, maxHp: def.hpRaw, weight: 1, kinds: ['robot'], face: a.x < b.car.x ? 1 : -1, t: 0, at: 0, stun: 0, flee: 0, windup: 0, dead: false, deathT: 0, st: { zap: 0.4, life: S.turnTime + 6 }, hitFlash: 0, air: true, half: true };
+    b.enemies.push(e); return e;
+  };
+  X.rogueagent = {
+    update(e, dt) {
+      const b = B(), d = D.heroes.dad;
+      if (e.stun > 0) { e.stun -= dt; return; }
+      e.st.life -= dt; e.st.zap -= dt;
+      if (e.st.life <= 0) { FX.puff(e.x, e.y - 16); e.dead = true; e.deathT = 0.59; return; }
+      const car = b.car, tx = e.x < car.x ? car.x - car.w / 2 : car.x + car.w / 2, ty = b.gy - 30;
+      const dx = tx - e.x, dy = ty - e.y, dist = Math.hypot(dx, dy), step = Math.min(dist, e.def.speed * dt);
+      e.face = dx >= 0 ? 1 : -1;
+      if (dist > 0.5) { e.x += dx / dist * step; e.y += dy / dist * step; }
+      if (e.st.zap <= 0 && dist < 34) { e.st.zap = d.agentEvery; FX.puff(tx, ty); FX.blip(200, 0.04); b.dmgCar('light', { half: true }); }
+    },
+    draw(ctx, e) {
+      ctx.save(); if (e.dead) ctx.globalAlpha = Math.max(0, 1 - e.deathT / 0.6);
+      if (Assets.has('agent')) Assets.draw(ctx, 'agent', e.x, e.y, 32, e.t, { flip: e.face < 0, tint: e.hitFlash > 0 ? 'rgba(255,255,255,.6)' : 'rgba(255,40,40,.55)' });
+      else { ctx.fillStyle = '#c33'; ctx.fillRect(e.x - 13, e.y - 32, 26, 32); }
+      ctx.restore(); return true;
     }
   };
   X.turn = function (b, e) {

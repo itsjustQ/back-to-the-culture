@@ -261,7 +261,7 @@ window.DATA = {
     replaceEvery: 5, replaceBase: 0.3, replaceGrow: 2, replacePowerFull: 10, // replace: weight grows with the weight-sum of enemies on screen
     miniEvery: 20, miniBase: 0.5, miniGrow: 2, miniFull: 8,               // mini boss: weight grows as fewer villains are on screen
     droneEvery: 20, carryTime: 0.9,                                       // Amazon drones: own timer, used whenever the hero is on his side
-    turnEvery: 10, turnTime: 6, turnRadius: 120                           // turn Winslow's agents: own timer, the agent nearest him and any near it
+    turnEvery: 10, turnTime: 6, turnRadius: 120, agentHp: 14                           // turn Winslow's agents: own timer, the agent nearest him and any near it
   },
   brotherSeanAir: { first: 10, every: 20, tier: 'medium', pushScreens: 0.5, pushTime: 0.5, stun: 0.5 }, // Brother Sean's called-in jet strike
   quoteChance: { dwightEntry: 0.2, spiderEntry: 0.2, shogunKick: 0.2, miguelCage: 0.35, claudeGlitch: 0.3, claudeEvery: 3, starscreamEntry: 0.2, darkHelmetEvery: 8, skeletorEvery: 6 },
