@@ -204,8 +204,8 @@ window.DATA = {
     hexmoor:   { name: 'Eternia', card: 'Eternia, 1983', type: 'anim', owner: null, cast: [], boss: 'hexking', summoner: true, sky: '#304060', ground: '#4a4a3a', debris: ['sword', 'castle'] },
     valewick:  { name: 'King’s Quest', card: 'Daventry, 1990', type: 'anim', owner: null, cast: ['squirrel', 'sorcerer'], boss: 'wizard', sky: '#88c0e8', ground: '#4a8a3a', debris: ['oldpc', 'cookie'] },
     factory:   { name: 'Mega Man stage', platformAlpha: 0.3, card: 'Mega Man, 1988', type: 'anim', owner: null, cast: ['floatbot', 'fanbot', 'bubbler'], boss: 'splat', sky: '#284858', ground: '#3a4a5a', platforms: [[0.12, 230, 0.16], [0.72, 230, 0.16]], debris: ['console', 'armblaster'] },
-    maze:      { name: 'Pac-Man maze', card: 'Pac-Man, 1980', type: 'arcade', owner: 'chompy', cast: ['spook_red', 'spook_pink', 'spook_cyan', 'spook_orange'], sky: '#000010', ground: '#1a1aa0', debris: ['cab_maze', 'cherries'] },
-    girders:   { name: 'Donkey Kong girders', platformAlpha: 0.3, card: 'Donkey Kong, 1981', type: 'arcade', owner: null, cast: ['bear', 'ember'], sky: '#000', ground: '#c03050', platforms: [[0.05, 235, 0.25], [0.7, 235, 0.25]], debris: ['cab_girders', 'girder'] },
+    maze:      { name: 'Pac-Man maze', platformAlpha: 0, platforms: [[0.673, 269, 0.218], [0.763, 245, 0.08]], card: 'Pac-Man, 1980', type: 'arcade', owner: 'chompy', cast: ['spook_red', 'spook_pink', 'spook_cyan', 'spook_orange'], sky: '#000010', ground: '#1a1aa0', debris: ['cab_maze', 'cherries'] },
+    girders:   { name: 'Donkey Kong girders', platformAlpha: 0, card: 'Donkey Kong, 1981', type: 'arcade', owner: null, cast: ['bear', 'ember'], sky: '#000', ground: '#c03050', platforms: [[0.24, 230, 0.33], [0.70, 250, 0.29]], debris: ['cab_girders', 'girder'] },
     starfield: { name: 'Galaga starfield', bgFloor: 304, card: 'Galaga, 1981', type: 'arcade', owner: null, cast: ['bug_diver', 'bug_shooter'], sky: '#000008', ground: '#222', debris: ['cab_starfield', 'ship'] }
   },
   startWorld: 'desert',
@@ -263,7 +263,7 @@ window.DATA = {
     droneEvery: 20, carryTime: 0.9,                                       // Amazon drones: own timer, used whenever the hero is on his side
     turnEvery: 10, turnTime: 6, turnRadius: 120, agentHp: 14                           // turn Winslow's agents: own timer, the agent nearest him and any near it
   },
-  seanLines: { entrance: 'Look at you, not the little wimp anymore.', stun: ['This is going to make you a tougher man.', 'You\u2019re such a mama\u2019s boy.', 'Stop wearing my clothes.'], husky: 'Sic him, Crystal.', flyby: 'I brought back a few tricks from the Air Force.', bikeHit: 'Stand up for yourself, Michael.', bikeLine: 'I\u2019m never giving your bike back.', bikeEvery: 6 }, // Brother Sean and the bike thief: lines tied to moments
+  seanLines: { entrance: 'Look at you, not the little wimp anymore.', stun: ['This is going to make you a tougher man.', 'You\u2019re such a mama\u2019s boy.', 'Stop wearing my clothes.'], husky: 'Sic him, Crystal.', flyby: 'I brought back a few tricks from the Air Force.', bikeHit: 'Stand up for yourself, Michael.', bikeLine: 'I\u2019m never giving your bike back.', bikeEvery: 6, checkHero: 'I\u2019m not scared of you. Um, I\u2019m not scared of you anymore, Sean.', checkReply: 'You don\u2019t have to be scared to get your ass kicked.' }, // Brother Sean and the bike thief: lines tied to moments
   brotherSeanAir: { first: 10, every: 20, tier: 'medium', pushScreens: 0.5, pushTime: 0.5, stun: 0.5 }, // Brother Sean's called-in jet strike
   quoteChance: { dwightEntry: 0.2, spiderEntry: 0.2, shogunKick: 0.2, miguelCage: 0.35, claudeGlitch: 0.3, claudeEvery: 3, starscreamEntry: 0.2, darkHelmetEvery: 8, skeletorEvery: 6 },
   text: {

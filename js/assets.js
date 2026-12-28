@@ -136,8 +136,12 @@ window.Assets = (function () {
     const s = (fit === 'contain' ? Math.min(W / a.frameW, H / a.frameH) : Math.max(W / a.frameW, H / a.frameH) * (1 + (pad || 0))), w = a.frameW * s, h = a.frameH * s;
     if (fit === 'contain') { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
     let y = fit === 'contain' ? (H - h) / 2 : H - h;
-    if (floor) y = Math.min(0, Math.max(H - h, floor[1] - floor[0] * h / a.frameH));
+    if (floor) y = Math.min(0, floor[1] - floor[0] * h / a.frameH); // may rise above the bottom edge: the gap under the picture is filled below
     ctx.drawImage(a.img, 0, 0, a.frameW, a.frameH, Math.round((W - w) / 2 + (ox || 0)), Math.round(y), Math.round(w), Math.round(h));
+    if (y + h < H - 0.5 && fit !== 'contain') { // picture raised above the bottom edge: stretch its last rows down to fill the gap
+      const sx = 8, sy = Math.round(y + h) - 1, sh = Math.max(1, Math.round(8 * a.frameH / h));
+      ctx.drawImage(a.img, 0, a.frameH - sh, a.frameW, sh, Math.round((W - w) / 2 + (ox || 0)), sy, Math.round(w), Math.ceil(H - sy));
+    }
     ctx.restore();
     return true;
   }

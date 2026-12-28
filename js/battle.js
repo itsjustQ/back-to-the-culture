@@ -17,7 +17,7 @@ window.Battle = (function () {
     B.enemies = []; B.gunners = []; B.projs = []; B.agents = []; B.echoes = []; B.cage = 0; B.bossDefs = []; B.enemyFlybys = [];
     B.shake = 0; B.hitStop = 0; B.carNums = [];
     B.platforms = []; B.carTop = { x1: 0, x2: 0, y: 0 }; B.bgGrad = null; B.bgFloor = null;
-    for (const p of (B.wd.platforms || [])) B.platforms.push({ x1: p[0] * W, x2: (p[0] + p[2]) * W, y: p[1] });
+    for (const p of (B.wd.platforms || [])) B.platforms.push({ x1: p[0] * W, x2: (p[0] + p[2]) * W, y: p[1] + (gy - 312) }); /* platform heights were laid out for ground 312 */
     B.squadIds = (opts.squad || P.squad).slice(0, 3);
     B.squad = B.squadIds.map(id => B.makeHero(id));
     B.ai = 0; B.swapT = 0; B.spooksScared = 0;

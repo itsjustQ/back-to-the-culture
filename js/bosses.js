@@ -56,7 +56,7 @@ window.Bosses = (function () {
           void 0; FX.blip(300, 0.4, 0.04);
         }
       }
-      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 55); if (t) { (e.hurtIds = e.hurtIds || {})[t.id] = true; t.stun = 1; e.st.stunN = (e.st.stunN || 0); b.say(e, D.seanLines.stun[e.st.stunN++ % D.seanLines.stun.length], 2.6); } else void 0; } e.st.cancelled = false; return; }
+      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 55); if (t) { (e.hurtIds = e.hurtIds || {})[t.id] = true; t.stun = 1; if (e.st.checked) { e.st.checked = false; e.st.lineT = b.t; b.say(e, D.seanLines.checkReply, 3); } else if (b.t - (e.st.lineT || -99) > 4) { e.st.lineT = b.t; const L = D.seanLines.stun; b.say(e, L[Math.floor(Math.random() * L.length)], 2.6); } } else void 0; } e.st.cancelled = false; return; }
       approach(e, b.W - PARK(), dt, e.def.speed); e.face = -1;
       e.st.sp = (e.st.sp || 1.5) - dt;
       if (e.st.sp <= 0) { e.st.sp = e.def.spawnEvery; e.anim = 'command'; b.spawnEnemy('husky', 1, 0, { x: e.x - 20 }); b.say(e, D.seanLines.husky, 2); }
