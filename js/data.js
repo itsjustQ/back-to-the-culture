@@ -33,7 +33,7 @@ window.DATA = {
   bossEvade: { hits: 3, window: 1.1, dist: 170, time: 0.55, height: 50, cooldown: 3, skip: ['worldeater', 'splat', 'bosspigeon'] },
   // Sho’nuff’s kick: how far (px) it sends a hero flying, how long the hero is stunned, wind-up (s), and seconds between kicks
   shogunKick: { dist: 200, stun: 0.6, windup: 0.7, cooldown: 4 },
-  physics: { gravity: 1500, groundY: 312, bgFloor: 312, // bgFloor: the floor row in a 640x360 background (worlds.<id>.bgFloor overrides)
+  physics: { gravity: 1500, groundY: 268, bgFloor: 312, // bgFloor: the floor row in a 640x360 background (worlds.<id>.bgFloor overrides)
              viewH: 360, minW: 560, maxW: 820 },
   // ---------- unlocks ----------
   starters: ['hauler', 'ace', 'commando'],
@@ -173,7 +173,7 @@ window.DATA = {
     engineer:   { name: 'Software Engineer', kinds: ['human', 'robot'], hp: 2, weight: 2, group: 'squad', home: 'amazon', guest: [], beh: 'shooter', tier: 'light', proj: 'hotfix', range: 220, rate: 3, speed: 55, color: '#48c' },
     // ---- bosses (group boss; own health; never guest or follow) ----
     shogun:      { name: 'Sho’nuff', drawH: 96, kinds: ['human'], hpRaw: 250, weight: 4, group: 'boss', beh: 'shogun', tier: 'medium', speed: 70, w: 50, h: 76, color: '#b01010' },
-    brothersean: { name: 'Brother Sean', drawH: 80, kinds: ['human'], hpRaw: 350, weight: 2, group: 'boss', beh: 'brothersean', speed: 40, spawnEvery: 7, w: 44, h: 68, color: '#447' },
+    brothersean: { name: 'Brother Sean', drawH: 124, kinds: ['human'], hpRaw: 350, weight: 2, group: 'boss', beh: 'brothersean', speed: 40, spawnEvery: 7, w: 58, h: 104, color: '#447' },
     bosspigeon:  { name: 'Giant Boss Pigeon', drawH: 140, kinds: ['animal'], hpRaw: 400, weight: 4, group: 'boss', beh: 'bosspigeon', tier: 'heavy', speed: 160, restTime: 7, w: 110, h: 90, color: '#778' },
     bosssean:    { name: 'Boss Sean', drawH: 90, kinds: ['human'], hpRaw: 2000, hpByMode: { easy: 1000, medium: 2000, hard: 3000 }, weight: 4, group: 'boss', beh: 'bosssean', speed: 55, every: 4, uninterruptible: true, w: 50, h: 76, color: '#111' },
     worldeater:  { name: 'Unicron', kinds: ['robot'], hpRaw: 300, weight: 4, group: 'boss', beh: 'worldeater', w: 1, h: 1, color: '#60f' },
@@ -263,6 +263,7 @@ window.DATA = {
     droneEvery: 20, carryTime: 0.9,                                       // Amazon drones: own timer, used whenever the hero is on his side
     turnEvery: 10, turnTime: 6, turnRadius: 120, agentHp: 14                           // turn Winslow's agents: own timer, the agent nearest him and any near it
   },
+  seanLines: { entrance: 'Look at you, not the little wimp anymore.', stun: ['This is going to make you a tougher man.', 'You\u2019re such a mama\u2019s boy.', 'Stop wearing my clothes.'], husky: 'Sic him, Crystal.', flyby: 'I brought back a few tricks from the Air Force.', bikeHit: 'Stand up for yourself, Michael.', bikeLine: 'I\u2019m never giving your bike back.', bikeEvery: 6 }, // Brother Sean and the bike thief: lines tied to moments
   brotherSeanAir: { first: 10, every: 20, tier: 'medium', pushScreens: 0.5, pushTime: 0.5, stun: 0.5 }, // Brother Sean's called-in jet strike
   quoteChance: { dwightEntry: 0.2, spiderEntry: 0.2, shogunKick: 0.2, miguelCage: 0.35, claudeGlitch: 0.3, claudeEvery: 3, starscreamEntry: 0.2, darkHelmetEvery: 8, skeletorEvery: 6 },
   text: {

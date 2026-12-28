@@ -46,19 +46,20 @@ window.Bosses = (function () {
   X.brothersean = {
     update(e, dt) {
       const b = B();
+      if (!e.st.entered) { e.st.entered = true; b.say(e, D.seanLines.entrance, 3); } // Brother Sean's entrance line
       // Air Force jet strike: every 20 s, once the hero is on his side of the car (right of it)
       e.st.air = (e.st.air == null ? D.brotherSeanAir.first : e.st.air) - dt;
       if (e.st.air <= 0 && !e.windup) {
         const h = b.hero();
         if (!h.ko && b.swapT <= 0 && h.x > b.car.x) {
-          e.st.air = D.brotherSeanAir.every; e.anim = 'command'; b.enemyFlybys.push({ t: 0, dir: e.x > b.W / 2 ? -1 : 1, src: e, done: false });
+          e.st.air = D.brotherSeanAir.every; e.anim = 'command'; b.say(e, D.seanLines.flyby, 3); b.enemyFlybys.push({ t: 0, dir: e.x > b.W / 2 ? -1 : 1, src: e, done: false });
           void 0; FX.blip(300, 0.4, 0.04);
         }
       }
-      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 55); if (t) { (e.hurtIds = e.hurtIds || {})[t.id] = true; t.stun = 1; void 0; } else void 0; } e.st.cancelled = false; return; }
+      if (e.windup > 0) { e.windup -= dt; if (e.windup <= 0 && !e.st.cancelled) { const t = heroNear(e, 55); if (t) { (e.hurtIds = e.hurtIds || {})[t.id] = true; t.stun = 1; e.st.stunN = (e.st.stunN || 0); b.say(e, D.seanLines.stun[e.st.stunN++ % D.seanLines.stun.length], 2.6); } else void 0; } e.st.cancelled = false; return; }
       approach(e, b.W - PARK(), dt, e.def.speed); e.face = -1;
       e.st.sp = (e.st.sp || 1.5) - dt;
-      if (e.st.sp <= 0) { e.st.sp = e.def.spawnEvery; e.anim = 'command'; b.spawnEnemy('husky', 1, 0, { x: e.x - 20 }); }
+      if (e.st.sp <= 0) { e.st.sp = e.def.spawnEvery; e.anim = 'command'; b.spawnEnemy('husky', 1, 0, { x: e.x - 20 }); b.say(e, D.seanLines.husky, 2); }
       if (heroNear(e, 50)) { e.windup = 0.9; e.anim = 'grab_windup'; }
     }
   };

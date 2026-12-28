@@ -40,7 +40,7 @@ window.Enemies = (function () {
       if (e.id === 'bikethief') { if (!e.st.hopped && Math.abs(e.x - b.carEdge(e)) < 30) { e.st.hopped = true; void 0; } }
       const sp = e.id === 'bikethief' && e.st.hopped ? e.def.slowAfterHop : e.def.speed;
       if (e.blocked > 0) { e.anim = 'move'; return; }
-      if (approach(e, b.carEdge(e), dt, sp)) { faceCar(e); attackCycle(e, dt, e.def.rate, 0, () => b.dmgCar(e.def.tier, { half: e.half })); }
+      if (approach(e, b.carEdge(e), dt, sp)) { faceCar(e); attackCycle(e, dt, e.def.rate, 0, () => { b.dmgCar(e.def.tier, { half: e.half }); if (e.id === 'bikethief') { const L = D.seanLines, bs = b.enemies.find(o => o.id === 'brothersean' && !o.dead); if (bs && (b.t - (b.bikeLineT || -99)) > L.bikeEvery) { b.bikeLineT = b.t; b.say(e, L.bikeLine, 2.2); b.say(bs, L.bikeHit, 2.6); } } }); }
     }
   };
   // ---- tackler: runs at the car, crouches (heavy hits cancel it), then lunges into it ----
@@ -70,7 +70,7 @@ window.Enemies = (function () {
       if (pre(e, dt)) return;
       const b = B();
       e.y = b.gy - 4 - Math.abs(Math.sin(e.t * 2 + e.x)) * 6;
-      if (b.spooksScared) { const h = b.hero(); const away = e.x < h.x ? -1 : 1; e.x += away * e.def.speed * 1.2 * dt; e.face = away; e.x = Math.max(-40, Math.min(b.W + 40, e.x)); return; }
+      if (b.spooksScared) { const h = b.hero(); const away = e.x < h.x ? -1 : 1; e.x += away * e.def.speed * 1.2 * dt; e.face = away; e.x = Math.max(18, Math.min(b.W - 18, e.x)); return; }
       if (e.blocked > 0) return;
       if (approach(e, b.carEdge(e), dt)) attackCycle(e, dt, e.def.rate, 0, () => b.dmgCar(e.def.tier, { half: e.half }));
     }
