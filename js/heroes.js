@@ -360,7 +360,7 @@ window.Heroes = (function () {
         autoFace(B, h, 120);
         setAnim(h, 'shoulder', d.shoulderTime || 0.45);
         h.x = Math.max(20, Math.min(B.W - 20, h.x + h.face * (d.shoulderLunge || 0)));
-        const t = B.enemies.find(e => e.id === 'brothersean' && !e.dead && !e.hidden && B.onScreen(e) && Math.sign(e.x - h.x) === h.face && Math.abs(e.x - (h.x + h.face * 20)) < d.shoulderRange && Math.abs(e.y - h.y) < 150) /* Sean counts at any height, as long as he is level enough with the hero */ || B.nearest(h.x + h.face * 20, h.y - 30, d.shoulderRange, { face: h.face }); /* Brother Sean is checked first when he is in reach, so a closer husky cannot take the hit */
+        const t = B.enemies.find(e => e.id === 'brothersean' && !e.dead && !e.hidden && B.onScreen(e) && Math.sign(e.x - h.x) === h.face && Math.abs(e.x - (h.x + h.face * 20)) < d.shoulderRange) /* Sean counts at any height: only the sideways reach matters */ || B.nearest(h.x + h.face * 20, h.y - 30, d.shoulderRange, { face: h.face }); /* Brother Sean is checked first when he is in reach, so a closer husky cannot take the hit */
         if (t) { B.hitEnemy(t, d.shoulderTier, { h, good: d.shoulderGood }); void 0; FX.spark(t.x, t.y - t.h / 2, 'medium');  if (t.id === 'brothersean') { B.say(h, D.seanLines.checkHero, 3); t.st.checked = true; } }
         FX.blip(200, 0.06);
       } else if (h.d.step === 0) {
